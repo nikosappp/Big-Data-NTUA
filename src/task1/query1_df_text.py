@@ -13,7 +13,7 @@ def main():
     spark.sparkContext.setLogLevel("ERROR")
 
     # 1. Read the Parquet dataset
-    reviews_df = spark.read.parquet("file:///home/nikolaos/ergasia_spark/parquet/yelp_review.parquet")
+    reviews_df = spark.read.parquet("file:///tmp/ergasia_spark/parquet/yelp_review.parquet")
 
     # Cache the whole reviews table, including text (lazy: stored in executor memory on the first action)
     reviews_df.cache()
@@ -86,7 +86,6 @@ def main():
     # 5. Keep the application alive to inspect the Storage tab (http://localhost:4040)
     input("Check the Storage tab, then press Enter to exit...")
 
-    reviews_df.unpersist()
     spark.stop()
 
 if __name__ == "__main__":

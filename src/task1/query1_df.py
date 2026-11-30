@@ -13,7 +13,7 @@ def main():
     spark.sparkContext.setLogLevel("ERROR")
 
     # 1. Read the Parquet dataset
-    reviews_df = spark.read.parquet("file:///home/nikolaos/ergasia_spark/parquet/yelp_review.parquet")
+    reviews_df = spark.read.parquet("file:///tmp/ergasia_spark/parquet/yelp_review.parquet")
 
     # 2. Apply initial filters and create the length_category column
     filtered_df = reviews_df.filter(
