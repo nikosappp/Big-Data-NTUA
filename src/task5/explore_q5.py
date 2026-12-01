@@ -5,7 +5,7 @@ Run with few resources, e.g.:
 """
 from pyspark.sql import SparkSession
 
-PARQUET = "file:///home/nikolaos/ergasia_spark/parquet/"
+PARQUET = "file:///tmp/ergasia_spark/parquet/"
 
 spark = SparkSession.builder.appName("Explore_Q5").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")

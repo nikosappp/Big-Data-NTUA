@@ -17,7 +17,7 @@ import sys
 import time
 from pyspark.sql import SparkSession
 
-PARQUET = "file:///home/nikolaos/ergasia_spark/parquet/"
+PARQUET = "file:///tmp/ergasia_spark/parquet/"
 VALID_MODES = {"run", "explain", "stats"}
 METRICS = [("density", "(a) restaurants / 1000 residents"),
            ("avg_price", "(b) avg price range (1-4)"),

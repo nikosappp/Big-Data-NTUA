@@ -4,7 +4,7 @@ from pyspark.sql import functions as F
 spark = SparkSession.builder.appName("Explore_Q3").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
 
-P = "file:///home/nikolaos/ergasia_spark/parquet/"
+P = "file:///tmp/ergasia_spark/parquet/"
 users = spark.read.parquet(P + "yelp_user.parquet")
 
 # 1. Τι στήλες και τύπους έχει το user

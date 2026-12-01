@@ -17,7 +17,7 @@ import sys
 import time
 from pyspark.sql import SparkSession
 
-PARQUET = "file:///home/nikolaos/ergasia_spark/parquet/"
+PARQUET = "file:///tmp/ergasia_spark/parquet/"
 VALID_HINTS = {"none", "broadcast", "merge", "shuffle_hash", "shuffle_replicate_nl"}
 VALID_MODES = {"run", "explain", "sample"}
 SAMPLE_FRACTION = 0.001

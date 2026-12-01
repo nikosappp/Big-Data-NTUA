@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Query 6 - (β) πλησιέστερες κατηγορίες Yelp (vector_avg + NEAREST BY)
+# 4 executors x (1 core, 2 GB), driver 2 GB
+# Χρήση: ./run_q6b.sh 1      (μετά 2, μετά 3 — κάθε φορά νέα εφαρμογή)
+
+RUN="${1:-1}"
+
+SCRIPT=~/ergasia_spark/src/task6/query6b.py
+OUT=~/ergasia_spark/logs/out6b_run${RUN}.txt
+
+mkdir -p ~/ergasia_spark/logs
+
+$SPARK_HOME/bin/spark-submit \
+  --master spark://192.168.2.16:7077 \
+  --driver-memory 2g \
+  --executor-cores 1 \
+  --executor-memory 2g \
+  --total-executor-cores 4 \
+  --conf spark.eventLog.enabled=true \
+  --conf spark.eventLog.dir=file:///Users/nonedelizisi/ergasia_spark/spark-events \
+  --conf spark.eventLog.logBlockUpdates.enabled=true \
+  --conf spark.driver.port=5050 \
+  --conf spark.blockManager.port=5051 \
+  --conf spark.scheduler.minRegisteredResourcesRatio=1.0 \
+  --conf spark.scheduler.maxRegisteredResourcesWaitingTime=120s \
+  "$SCRIPT" 2>&1 | tee "$OUT"
