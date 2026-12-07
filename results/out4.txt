@@ -1,0 +1,1909 @@
+Last login: Tue Dec  1 13:46:58 on ttys000
+nonedelizisi@192 ~ % cd ergasia_spark/src/task4
+nonedelizisi@192 task4 % λσ
+zsh: command not found: λσ
+nonedelizisi@192 task4 % ls
+query4with.py		query4without.py	run_q4_scaling.sh	run_q4_with.sh		run_q4_without.sh
+nonedelizisi@192 task4 % chmod +x
+usage:	chmod [-fhv] [-R [-H | -L | -P]] [-a | +a | =a  [i][# [ n]]] mode|entry file ...
+	chmod [-fhv] [-R [-H | -L | -P]] [-E | -C | -N | -i | -I] file ...
+nonedelizisi@192 task4 % chmod +x run_q4_scaling.sh
+nonedelizisi@192 task4 % chmod +x run_q4_with.sh   
+nonedelizisi@192 task4 % chmod +x run_q4_without.sh
+nonedelizisi@192 task4 % ./run_q4_with.sh   
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/01 13:48:19 INFO SparkContext: Running Spark version 4.2.0
+26/12/01 13:48:19 INFO SparkContext: OS info Mac OS X, 26.6.2, aarch64
+26/12/01 13:48:19 INFO SparkContext: Java version 21.0.12.1
+26/12/01 13:48:19 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 13:48:19 INFO ResourceUtils: ==============================================================
+26/12/01 13:48:19 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/01 13:48:19 INFO ResourceUtils: ==============================================================
+26/12/01 13:48:19 INFO SparkContext: Submitted application: Query4_With_Nearest_By
+26/12/01 13:48:19 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 13:48:19 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 13:48:19 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 13:48:19 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 13:48:19 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 13:48:19 INFO Utils: Successfully started service 'sparkDriver' on port 5050.
+26/12/01 13:48:19 INFO SparkEnv: Registering MapOutputTracker
+26/12/01 13:48:19 INFO SparkEnv: Registering BlockManagerMaster
+26/12/01 13:48:19 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 13:48:19 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 13:48:19 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 13:48:19 INFO DiskBlockManager: Created local directory at /private/var/folders/3r/76myhp6j3xn3486_h2qx0w3c0000gn/T/blockmgr-4f225e01-2a89-4194-8708-50b22bd6df52
+26/12/01 13:48:19 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 13:48:19 INFO JettyUtils: Start Jetty 192.168.2.16:4040 for SparkUI
+26/12/01 13:48:19 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/01 13:48:19 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 13:48:19 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/01 13:48:19 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 13:48:19 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 13:48:19 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 13:48:19 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 13:48:19 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 13:48:19 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 13:48:19 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://192.168.2.16:7077...
+26/12/01 13:48:19 WARN StandaloneAppClient$ClientEndpoint: Failed to connect to master 192.168.2.16:7077
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:70)
+	at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:44)
+	at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:359)
+	at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+	at org.apache.spark.rpc.RpcEnv.setupEndpointRefByURI(RpcEnv.scala:102)
+	at org.apache.spark.rpc.RpcEnv.setupEndpointRef(RpcEnv.scala:110)
+	at org.apache.spark.deploy.client.StandaloneAppClient$ClientEndpoint$$anon$1.run(StandaloneAppClient.scala:110)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.IOException: Failed to connect to /192.168.2.16:7077
+	at org.apache.spark.network.client.TransportClientFactory.createClient(TransportClientFactory.java:304)
+	at org.apache.spark.network.client.TransportClientFactory.createClient(TransportClientFactory.java:224)
+	at org.apache.spark.network.client.TransportClientFactory.createClient(TransportClientFactory.java:236)
+	at org.apache.spark.rpc.netty.NettyRpcEnv.createClient(NettyRpcEnv.scala:207)
+	at org.apache.spark.rpc.netty.Outbox$$anon$1.call(Outbox.scala:202)
+	at org.apache.spark.rpc.netty.Outbox$$anon$1.call(Outbox.scala:198)
+	... 4 more
+Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: finishConnect(..) failed with error(-61): Connection refused: /192.168.2.16:7077
+Caused by: java.net.ConnectException: finishConnect(..) failed with error(-61): Connection refused
+	at io.netty.channel.unix.Errors.newConnectException0(Errors.java:166)
+	at io.netty.channel.unix.Errors.handleConnectErrno(Errors.java:131)
+	at io.netty.channel.unix.Socket.finishConnect(Socket.java:361)
+	at io.netty.channel.kqueue.AbstractKQueueChannel$AbstractKQueueUnsafe.doFinishConnect(AbstractKQueueChannel.java:689)
+	at io.netty.channel.kqueue.AbstractKQueueChannel$AbstractKQueueUnsafe.finishConnect(AbstractKQueueChannel.java:669)
+	at io.netty.channel.kqueue.AbstractKQueueChannel$AbstractKQueueUnsafe.shutdownInput(AbstractKQueueChannel.java:478)
+	at io.netty.channel.kqueue.AbstractKQueueChannel$AbstractKQueueUnsafe.readEOF(AbstractKQueueChannel.java:520)
+	at io.netty.channel.kqueue.AbstractKQueueChannel$AbstractKQueueUnsafe.handle(AbstractKQueueChannel.java:418)
+	at io.netty.channel.kqueue.KQueueIoHandler$DefaultKqueueIoRegistration.handle(KQueueIoHandler.java:473)
+	at io.netty.channel.kqueue.KQueueIoHandler.processReady(KQueueIoHandler.java:214)
+	at io.netty.channel.kqueue.KQueueIoHandler.run(KQueueIoHandler.java:276)
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+^C%                                                                                                                                                                                                       nonedelizisi@192 task4 % jps
+66826 Jps
+nonedelizisi@192 task4 % $SPARK_HOME/sbin/start-master.sh
+starting org.apache.spark.deploy.master.Master, logging to /Users/nonedelizisi/spark/logs/spark-nonedelizisi-org.apache.spark.deploy.master.Master-1-192.168.2.16.out
+nonedelizisi@192 task4 % ipconfig getifaddr en0
+192.168.2.16
+nonedelizisi@192 task4 % $SPARK_HOME/sbin/start-worker.sh spark://192.168.2.16:7077
+starting org.apache.spark.deploy.worker.Worker, logging to /Users/nonedelizisi/spark/logs/spark-nonedelizisi-org.apache.spark.deploy.worker.Worker-1-192.168.2.16.out
+nonedelizisi@192 task4 % $SPARK_HOME/sbin/start-history-server.sh
+starting org.apache.spark.deploy.history.HistoryServer, logging to /Users/nonedelizisi/spark/logs/spark-nonedelizisi-org.apache.spark.deploy.history.HistoryServer-1-192.168.2.16.out
+nonedelizisi@192 task4 % jps
+66977 HistoryServer
+66944 Worker
+66988 Jps
+66910 Master
+nonedelizisi@192 task4 % ./run_q4_with.sh                                          
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/01 13:51:02 INFO SparkContext: Running Spark version 4.2.0
+26/12/01 13:51:02 INFO SparkContext: OS info Mac OS X, 26.6.2, aarch64
+26/12/01 13:51:02 INFO SparkContext: Java version 21.0.12.1
+26/12/01 13:51:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 13:51:02 INFO ResourceUtils: ==============================================================
+26/12/01 13:51:02 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/01 13:51:02 INFO ResourceUtils: ==============================================================
+26/12/01 13:51:02 INFO SparkContext: Submitted application: Query4_With_Nearest_By
+26/12/01 13:51:02 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 13:51:02 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 13:51:02 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 13:51:02 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 13:51:02 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 13:51:03 INFO Utils: Successfully started service 'sparkDriver' on port 5050.
+26/12/01 13:51:03 INFO SparkEnv: Registering MapOutputTracker
+26/12/01 13:51:03 INFO SparkEnv: Registering BlockManagerMaster
+26/12/01 13:51:03 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 13:51:03 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 13:51:03 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 13:51:03 INFO DiskBlockManager: Created local directory at /private/var/folders/3r/76myhp6j3xn3486_h2qx0w3c0000gn/T/blockmgr-5cc5b359-3d2b-46da-8a9d-c14053b60e34
+26/12/01 13:51:03 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 13:51:03 INFO JettyUtils: Start Jetty 192.168.2.16:4040 for SparkUI
+26/12/01 13:51:03 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/01 13:51:03 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 13:51:03 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/01 13:51:03 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 13:51:03 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 13:51:03 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 13:51:03 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 13:51:03 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 13:51:03 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 13:51:03 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://192.168.2.16:7077...
+26/12/01 13:51:03 INFO TransportClientFactory: Successfully created connection to /192.168.2.16:7077 after 9 ms (0 ms spent in bootstraps)
+26/12/01 13:51:03 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261201135103-0000
+26/12/01 13:51:03 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 5051.
+26/12/01 13:51:03 INFO NettyBlockTransferService: Server created on 192.168.2.16:5051
+26/12/01 13:51:03 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/01 13:51:03 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 13:51:03 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5051 with 1048.8 MiB RAM, BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 13:51:03 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 13:51:03 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 13:51:03 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201135103-0000/0 on worker-20261201135022-192.168.2.16-50496 (192.168.2.16:50496) with 1 core(s)
+26/12/01 13:51:03 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201135103-0000/0 on hostPort 192.168.2.16:50496 with 1 core(s), 2.0 GiB RAM
+26/12/01 13:51:03 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201135103-0000/1 on worker-20261201135022-192.168.2.16-50496 (192.168.2.16:50496) with 1 core(s)
+26/12/01 13:51:03 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201135103-0000/1 on hostPort 192.168.2.16:50496 with 1 core(s), 2.0 GiB RAM
+26/12/01 13:51:03 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201135103-0000/2 on worker-20261201135056-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 13:51:03 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201135103-0000/2 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 13:51:03 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201135103-0000/3 on worker-20261201135056-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 13:51:03 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201135103-0000/3 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 13:51:03 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201135103-0000/1 is now RUNNING
+26/12/01 13:51:03 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201135103-0000/0 is now RUNNING
+26/12/01 13:51:03 INFO RollingEventLogFilesWriter: Logging events to file:/Users/nonedelizisi/ergasia_spark/spark-events/eventlog_v2_app-20261201135103-0000/events_1_app-20261201135103-0000.zstd
+26/12/01 13:51:03 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201135103-0000/2 is now RUNNING
+26/12/01 13:51:03 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201135103-0000/3 is now RUNNING
+26/12/01 13:51:04 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:50510) with ID 0, ResourceProfileId 0
+26/12/01 13:51:04 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5052 with 1048.8 MiB RAM, BlockManagerId(0, 192.168.2.16, 5052, None)
+26/12/01 13:51:04 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:50513) with ID 1, ResourceProfileId 0
+26/12/01 13:51:05 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5053 with 1048.8 MiB RAM, BlockManagerId(1, 192.168.2.16, 5053, None)
+26/12/01 13:51:18 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:48214) with ID 3, ResourceProfileId 0
+26/12/01 13:51:18 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:48224) with ID 2, ResourceProfileId 0
+26/12/01 13:51:18 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 1.0
+26/12/01 13:51:18 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5051 with 1048.8 MiB RAM, BlockManagerId(3, 192.168.2.3, 5051, None)
+26/12/01 13:51:18 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5052 with 1048.8 MiB RAM, BlockManagerId(2, 192.168.2.3, 5052, None)
+
+========== EXECUTION PLAN ==========
+
+== Physical Plan ==
+AdaptiveSparkPlan (51)
++- Sort (50)
+   +- Exchange (49)
+      +- BroadcastNestedLoopJoin Cross BuildRight (48)
+         :- HashAggregate (23)
+         :  +- Exchange (22)
+         :     +- HashAggregate (21)
+         :        +- HashAggregate (20)
+         :           +- Exchange (19)
+         :              +- HashAggregate (18)
+         :                 +- Project (17)
+         :                    +- Filter (16)
+         :                       +- Generate (15)
+         :                          +- Filter (14)
+         :                             +- SortAggregate (13)
+         :                                +- Sort (12)
+         :                                   +- Exchange (11)
+         :                                      +- SortAggregate (10)
+         :                                         +- Sort (9)
+         :                                            +- BroadcastNestedLoopJoin Inner BuildRight (8)
+         :                                               :- Project (3)
+         :                                               :  +- Filter (2)
+         :                                               :     +- Scan parquet  (1)
+         :                                               +- BroadcastExchange (7)
+         :                                                  +- Project (6)
+         :                                                     +- Filter (5)
+         :                                                        +- Scan parquet  (4)
+         +- BroadcastExchange (47)
+            +- HashAggregate (46)
+               +- Exchange (45)
+                  +- HashAggregate (44)
+                     +- HashAggregate (43)
+                        +- Exchange (42)
+                           +- HashAggregate (41)
+                              +- Project (40)
+                                 +- Filter (39)
+                                    +- Generate (38)
+                                       +- Filter (37)
+                                          +- SortAggregate (36)
+                                             +- Sort (35)
+                                                +- Exchange (34)
+                                                   +- SortAggregate (33)
+                                                      +- Sort (32)
+                                                         +- BroadcastNestedLoopJoin Inner BuildRight (31)
+                                                            :- Project (26)
+                                                            :  +- Filter (25)
+                                                            :     +- Scan parquet  (24)
+                                                            +- BroadcastExchange (30)
+                                                               +- Project (29)
+                                                                  +- Filter (28)
+                                                                     +- Scan parquet  (27)
+
+
+(1) Scan parquet 
+Output [8]: [business_id#0, state#4, postal_code#5, latitude#6, longitude#7, stars#8, is_open#10, categories#12]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(is_open), IsNotNull(categories), EqualTo(state,PA), EqualTo(is_open,1), StringContains(categories,Restaurants), IsNotNull(latitude), IsNotNull(longitude), IsNotNull(stars), IsNotNull(postal_code)]
+ReadSchema: struct<business_id:string,state:string,postal_code:string,latitude:double,longitude:double,stars:double,is_open:int,categories:string>
+
+(2) Filter
+Input [8]: [business_id#0, state#4, postal_code#5, latitude#6, longitude#7, stars#8, is_open#10, categories#12]
+Condition : (((((((((isnotnull(state#4) AND isnotnull(is_open#10)) AND isnotnull(categories#12)) AND (state#4 = PA)) AND (is_open#10 = 1)) AND Contains(categories#12, Restaurants)) AND isnotnull(latitude#6)) AND isnotnull(longitude#7)) AND isnotnull(stars#8)) AND isnotnull(postal_code#5))
+
+(3) Project
+Output [6]: [business_id#0, postal_code#5, latitude#6, longitude#7, stars#8, uuid(Some(5383960688529433803)) AS __qid#373]
+Input [8]: [business_id#0, state#4, postal_code#5, latitude#6, longitude#7, stars#8, is_open#10, categories#12]
+
+(4) Scan parquet 
+Output [8]: [business_id#276, state#280, postal_code#281, latitude#282, longitude#283, stars#284, is_open#286, categories#288]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(is_open), IsNotNull(categories), EqualTo(state,PA), EqualTo(is_open,1), StringContains(categories,Restaurants), IsNotNull(latitude), IsNotNull(longitude), IsNotNull(stars), IsNotNull(postal_code)]
+ReadSchema: struct<business_id:string,state:string,postal_code:string,latitude:double,longitude:double,stars:double,is_open:int,categories:string>
+
+(5) Filter
+Input [8]: [business_id#276, state#280, postal_code#281, latitude#282, longitude#283, stars#284, is_open#286, categories#288]
+Condition : (((((((((isnotnull(state#280) AND isnotnull(is_open#286)) AND isnotnull(categories#288)) AND (state#280 = PA)) AND (is_open#286 = 1)) AND Contains(categories#288, Restaurants)) AND isnotnull(latitude#282)) AND isnotnull(longitude#283)) AND isnotnull(stars#284)) AND isnotnull(postal_code#281))
+
+(6) Project
+Output [5]: [business_id#276, postal_code#281, latitude#282, longitude#283, stars#284]
+Input [8]: [business_id#276, state#280, postal_code#281, latitude#282, longitude#283, stars#284, is_open#286, categories#288]
+
+(7) BroadcastExchange
+Input [5]: [business_id#276, postal_code#281, latitude#282, longitude#283, stars#284]
+Arguments: IdentityBroadcastMode, [plan_id=143]
+
+(8) BroadcastNestedLoopJoin
+Join type: Inner
+Join condition: None
+
+(9) Sort
+Input [11]: [business_id#0, postal_code#5, latitude#6, longitude#7, stars#8, __qid#373, business_id#276, postal_code#281, latitude#282, longitude#283, stars#284]
+Arguments: [__qid#373 ASC NULLS FIRST], false, 0
+
+(10) SortAggregate
+Input [11]: [business_id#0, postal_code#5, latitude#6, longitude#7, stars#8, __qid#373, business_id#276, postal_code#281, latitude#282, longitude#283, stars#284]
+Keys [1]: [__qid#373]
+Functions [6]: [partial_first(business_id#0, false), partial_first(postal_code#5, false), partial_first(latitude#6, false), partial_first(longitude#7, false), partial_first(stars#8, false), partial_min_by(named_struct(business_id, business_id#276, postal_code, postal_code#281, latitude, latitude#282, longitude, longitude#283, stars, stars#284), (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#282 - latitude#6)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#6)) * COS(RADIANS(latitude#282))) * pow(SIN((RADIANS((longitude#283 - longitude#7)) / 2.0)), 2.0)))))), 6, true, 0, 0)]
+Aggregate Attributes [13]: [first#443, valueSet#444, first#445, valueSet#446, first#447, valueSet#448, first#449, valueSet#450, first#451, valueSet#452, values#453, orderings#454, heapIndices#455]
+Results [14]: [__qid#373, first#456, valueSet#457, first#458, valueSet#459, first#460, valueSet#461, first#462, valueSet#463, first#464, valueSet#465, values#466, orderings#467, heapIndices#468]
+
+(11) Exchange
+Input [14]: [__qid#373, first#456, valueSet#457, first#458, valueSet#459, first#460, valueSet#461, first#462, valueSet#463, first#464, valueSet#465, values#466, orderings#467, heapIndices#468]
+Arguments: hashpartitioning(__qid#373, 200), ENSURE_REQUIREMENTS, [plan_id=149]
+
+(12) Sort
+Input [14]: [__qid#373, first#456, valueSet#457, first#458, valueSet#459, first#460, valueSet#461, first#462, valueSet#463, first#464, valueSet#465, values#466, orderings#467, heapIndices#468]
+Arguments: [__qid#373 ASC NULLS FIRST], false, 0
+
+(13) SortAggregate
+Input [14]: [__qid#373, first#456, valueSet#457, first#458, valueSet#459, first#460, valueSet#461, first#462, valueSet#463, first#464, valueSet#465, values#466, orderings#467, heapIndices#468]
+Keys [1]: [__qid#373]
+Functions [6]: [first(business_id#0, false), first(postal_code#5, false), first(latitude#6, false), first(longitude#7, false), first(stars#8, false), min_by(named_struct(business_id, business_id#276, postal_code, postal_code#281, latitude, latitude#282, longitude, longitude#283, stars, stars#284), (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#282 - latitude#6)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#6)) * COS(RADIANS(latitude#282))) * pow(SIN((RADIANS((longitude#283 - longitude#7)) / 2.0)), 2.0)))))), 6, true, 0, 0)]
+Aggregate Attributes [6]: [first(business_id#0)()#376, first(postal_code#5)()#377, first(latitude#6)()#378, first(longitude#7)()#379, first(stars#8)()#380, min_by(named_struct(business_id, business_id#276, postal_code, postal_code#281, latitude, latitude#282, longitude, longitude#283, stars, stars#284), (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#282 - latitude#6)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#6)) * COS(RADIANS(latitude#282))) * pow(SIN((RADIANS((longitude#283 - longitude#7)) / 2.0)), 2.0)))))), 6, true, 0, 0)#374]
+Results [6]: [first(business_id#0)()#376 AS business_id#266, first(postal_code#5)()#377 AS postal_code#267, first(latitude#6)()#378 AS latitude#268, first(longitude#7)()#379 AS longitude#269, first(stars#8)()#380 AS stars#270, min_by(named_struct(business_id, business_id#276, postal_code, postal_code#281, latitude, latitude#282, longitude, longitude#283, stars, stars#284), (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#282 - latitude#6)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#6)) * COS(RADIANS(latitude#282))) * pow(SIN((RADIANS((longitude#283 - longitude#7)) / 2.0)), 2.0)))))), 6, true, 0, 0)#374 AS __nearest_matches__#375]
+
+(14) Filter
+Input [6]: [business_id#266, postal_code#267, latitude#268, longitude#269, stars#270, __nearest_matches__#375]
+Condition : (((size(__nearest_matches__#375, false) > 0) AND isnotnull(__nearest_matches__#375)) AND isnotnull(business_id#266))
+
+(15) Generate
+Input [6]: [business_id#266, postal_code#267, latitude#268, longitude#269, stars#270, __nearest_matches__#375]
+Arguments: inline(__nearest_matches__#375), [business_id#266, postal_code#267, latitude#268, longitude#269, stars#270], false, [business_id#271, postal_code#272, latitude#273, longitude#274, stars#275]
+
+(16) Filter
+Input [10]: [business_id#266, postal_code#267, latitude#268, longitude#269, stars#270, business_id#271, postal_code#272, latitude#273, longitude#274, stars#275]
+Condition : (isnotnull(business_id#271) AND NOT (business_id#266 = business_id#271))
+
+(17) Project
+Output [5]: [business_id#266, postal_code#267, stars#270, stars#275 AS neighbor_stars#255, (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#273 - latitude#268)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#268)) * COS(RADIANS(latitude#273))) * pow(SIN((RADIANS((longitude#274 - longitude#269)) / 2.0)), 2.0)))))) AS distance_km#256]
+Input [10]: [business_id#266, postal_code#267, latitude#268, longitude#269, stars#270, business_id#271, postal_code#272, latitude#273, longitude#274, stars#275]
+
+(18) HashAggregate
+Input [5]: [business_id#266, postal_code#267, stars#270, neighbor_stars#255, distance_km#256]
+Keys [3]: [business_id#266, postal_code#267, knownfloatingpointnormalized(normalizenanandzero(stars#270)) AS stars#270]
+Functions [2]: [partial_avg(distance_km#256), partial_avg(neighbor_stars#255)]
+Aggregate Attributes [4]: [sum#435, count#436L, sum#437, count#438L]
+Results [7]: [business_id#266, postal_code#267, stars#270, sum#439, count#440L, sum#441, count#442L]
+
+(19) Exchange
+Input [7]: [business_id#266, postal_code#267, stars#270, sum#439, count#440L, sum#441, count#442L]
+Arguments: hashpartitioning(business_id#266, postal_code#267, stars#270, 200), ENSURE_REQUIREMENTS, [plan_id=158]
+
+(20) HashAggregate
+Input [7]: [business_id#266, postal_code#267, stars#270, sum#439, count#440L, sum#441, count#442L]
+Keys [3]: [business_id#266, postal_code#267, stars#270]
+Functions [2]: [avg(distance_km#256), avg(neighbor_stars#255)]
+Aggregate Attributes [2]: [avg(distance_km#256)#290, avg(neighbor_stars#255)#291]
+Results [4]: [postal_code#267, stars#270, avg(distance_km#256)#290 AS avg_neighbor_distance#249, avg(neighbor_stars#255)#291 AS avg_neighbor_stars#250]
+
+(21) HashAggregate
+Input [4]: [postal_code#267, stars#270, avg_neighbor_distance#249, avg_neighbor_stars#250]
+Keys [1]: [postal_code#267]
+Functions [4]: [partial_count(1), partial_avg(avg_neighbor_distance#249), partial_avg(stars#270), partial_avg(avg_neighbor_stars#250)]
+Aggregate Attributes [7]: [count#421L, sum#422, count#423L, sum#424, count#425L, sum#426, count#427L]
+Results [8]: [postal_code#267, count#428L, sum#429, count#430L, sum#431, count#432L, sum#433, count#434L]
+
+(22) Exchange
+Input [8]: [postal_code#267, count#428L, sum#429, count#430L, sum#431, count#432L, sum#433, count#434L]
+Arguments: hashpartitioning(postal_code#267, 200), ENSURE_REQUIREMENTS, [plan_id=162]
+
+(23) HashAggregate
+Input [8]: [postal_code#267, count#428L, sum#429, count#430L, sum#431, count#432L, sum#433, count#434L]
+Keys [1]: [postal_code#267]
+Functions [4]: [count(1), avg(avg_neighbor_distance#249), avg(stars#270), avg(avg_neighbor_stars#250)]
+Aggregate Attributes [4]: [count(1)#292L, avg(avg_neighbor_distance#249)#293, avg(stars#270)#294, avg(avg_neighbor_stars#250)#295]
+Results [5]: [postal_code#267, count(1)#292L AS restaurant_count#240L, avg(avg_neighbor_distance#249)#293 AS avg_distance_km#241, avg(stars#270)#294 AS avg_restaurant_stars#242, avg(avg_neighbor_stars#250)#295 AS avg_neighbor_stars#243]
+
+(24) Scan parquet 
+Output [8]: [business_id#359, state#363, postal_code#364, latitude#365, longitude#366, stars#367, is_open#369, categories#371]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(is_open), IsNotNull(categories), EqualTo(state,PA), EqualTo(is_open,1), StringContains(categories,Restaurants), IsNotNull(latitude), IsNotNull(longitude), IsNotNull(stars), IsNotNull(postal_code)]
+ReadSchema: struct<business_id:string,state:string,postal_code:string,latitude:double,longitude:double,stars:double,is_open:int,categories:string>
+
+(25) Filter
+Input [8]: [business_id#359, state#363, postal_code#364, latitude#365, longitude#366, stars#367, is_open#369, categories#371]
+Condition : (((((((((isnotnull(state#363) AND isnotnull(is_open#369)) AND isnotnull(categories#371)) AND (state#363 = PA)) AND (is_open#369 = 1)) AND Contains(categories#371, Restaurants)) AND isnotnull(latitude#365)) AND isnotnull(longitude#366)) AND isnotnull(stars#367)) AND isnotnull(postal_code#364))
+
+(26) Project
+Output [6]: [business_id#359, postal_code#364, latitude#365, longitude#366, stars#367, uuid(Some(-8880404269317031011)) AS __qid#381]
+Input [8]: [business_id#359, state#363, postal_code#364, latitude#365, longitude#366, stars#367, is_open#369, categories#371]
+
+(27) Scan parquet 
+Output [8]: [business_id#330, state#334, postal_code#335, latitude#336, longitude#337, stars#338, is_open#340, categories#342]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(is_open), IsNotNull(categories), EqualTo(state,PA), EqualTo(is_open,1), StringContains(categories,Restaurants), IsNotNull(latitude), IsNotNull(longitude), IsNotNull(stars), IsNotNull(postal_code)]
+ReadSchema: struct<business_id:string,state:string,postal_code:string,latitude:double,longitude:double,stars:double,is_open:int,categories:string>
+
+(28) Filter
+Input [8]: [business_id#330, state#334, postal_code#335, latitude#336, longitude#337, stars#338, is_open#340, categories#342]
+Condition : (((((((((isnotnull(state#334) AND isnotnull(is_open#340)) AND isnotnull(categories#342)) AND (state#334 = PA)) AND (is_open#340 = 1)) AND Contains(categories#342, Restaurants)) AND isnotnull(latitude#336)) AND isnotnull(longitude#337)) AND isnotnull(stars#338)) AND isnotnull(postal_code#335))
+
+(29) Project
+Output [5]: [business_id#330, postal_code#335, latitude#336, longitude#337, stars#338]
+Input [8]: [business_id#330, state#334, postal_code#335, latitude#336, longitude#337, stars#338, is_open#340, categories#342]
+
+(30) BroadcastExchange
+Input [5]: [business_id#330, postal_code#335, latitude#336, longitude#337, stars#338]
+Arguments: IdentityBroadcastMode, [plan_id=164]
+
+(31) BroadcastNestedLoopJoin
+Join type: Inner
+Join condition: None
+
+(32) Sort
+Input [11]: [business_id#359, postal_code#364, latitude#365, longitude#366, stars#367, __qid#381, business_id#330, postal_code#335, latitude#336, longitude#337, stars#338]
+Arguments: [__qid#381 ASC NULLS FIRST], false, 0
+
+(33) SortAggregate
+Input [11]: [business_id#359, postal_code#364, latitude#365, longitude#366, stars#367, __qid#381, business_id#330, postal_code#335, latitude#336, longitude#337, stars#338]
+Keys [1]: [__qid#381]
+Functions [4]: [partial_first(business_id#359, false), partial_first(postal_code#364, false), partial_first(stars#367, false), partial_min_by(named_struct(business_id, business_id#330, postal_code, postal_code#335, latitude, latitude#336, longitude, longitude#337, stars, stars#338), (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#336 - latitude#365)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#365)) * COS(RADIANS(latitude#336))) * pow(SIN((RADIANS((longitude#337 - longitude#366)) / 2.0)), 2.0)))))), 6, true, 0, 0)]
+Aggregate Attributes [9]: [first#485, valueSet#486, first#487, valueSet#488, first#489, valueSet#490, values#491, orderings#492, heapIndices#493]
+Results [10]: [__qid#381, first#494, valueSet#495, first#496, valueSet#497, first#498, valueSet#499, values#500, orderings#501, heapIndices#502]
+
+(34) Exchange
+Input [10]: [__qid#381, first#494, valueSet#495, first#496, valueSet#497, first#498, valueSet#499, values#500, orderings#501, heapIndices#502]
+Arguments: hashpartitioning(__qid#381, 200), ENSURE_REQUIREMENTS, [plan_id=170]
+
+(35) Sort
+Input [10]: [__qid#381, first#494, valueSet#495, first#496, valueSet#497, first#498, valueSet#499, values#500, orderings#501, heapIndices#502]
+Arguments: [__qid#381 ASC NULLS FIRST], false, 0
+
+(36) SortAggregate
+Input [10]: [__qid#381, first#494, valueSet#495, first#496, valueSet#497, first#498, valueSet#499, values#500, orderings#501, heapIndices#502]
+Keys [1]: [__qid#381]
+Functions [4]: [first(business_id#359, false), first(postal_code#364, false), first(stars#367, false), min_by(named_struct(business_id, business_id#330, postal_code, postal_code#335, latitude, latitude#336, longitude, longitude#337, stars, stars#338), (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#336 - latitude#365)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#365)) * COS(RADIANS(latitude#336))) * pow(SIN((RADIANS((longitude#337 - longitude#366)) / 2.0)), 2.0)))))), 6, true, 0, 0)]
+Aggregate Attributes [4]: [first(business_id#359)()#384, first(postal_code#364)()#385, first(stars#367)()#388, min_by(named_struct(business_id, business_id#330, postal_code, postal_code#335, latitude, latitude#336, longitude, longitude#337, stars, stars#338), (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#336 - latitude#365)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#365)) * COS(RADIANS(latitude#336))) * pow(SIN((RADIANS((longitude#337 - longitude#366)) / 2.0)), 2.0)))))), 6, true, 0, 0)#382]
+Results [4]: [first(business_id#359)()#384 AS business_id#320, first(postal_code#364)()#385 AS postal_code#321, first(stars#367)()#388 AS stars#324, min_by(named_struct(business_id, business_id#330, postal_code, postal_code#335, latitude, latitude#336, longitude, longitude#337, stars, stars#338), (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#336 - latitude#365)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#365)) * COS(RADIANS(latitude#336))) * pow(SIN((RADIANS((longitude#337 - longitude#366)) / 2.0)), 2.0)))))), 6, true, 0, 0)#382 AS __nearest_matches__#383]
+
+(37) Filter
+Input [4]: [business_id#320, postal_code#321, stars#324, __nearest_matches__#383]
+Condition : (((size(__nearest_matches__#383, false) > 0) AND isnotnull(__nearest_matches__#383)) AND isnotnull(business_id#320))
+
+(38) Generate
+Input [4]: [business_id#320, postal_code#321, stars#324, __nearest_matches__#383]
+Arguments: inline(__nearest_matches__#383), [business_id#320, postal_code#321, stars#324], false, [business_id#325, postal_code#326, latitude#327, longitude#328, stars#329]
+
+(39) Filter
+Input [8]: [business_id#320, postal_code#321, stars#324, business_id#325, postal_code#326, latitude#327, longitude#328, stars#329]
+Condition : (isnotnull(business_id#325) AND NOT (business_id#320 = business_id#325))
+
+(40) Project
+Output [4]: [business_id#320, postal_code#321, stars#324, stars#329 AS neighbor_stars#309]
+Input [8]: [business_id#320, postal_code#321, stars#324, business_id#325, postal_code#326, latitude#327, longitude#328, stars#329]
+
+(41) HashAggregate
+Input [4]: [business_id#320, postal_code#321, stars#324, neighbor_stars#309]
+Keys [3]: [business_id#320, postal_code#321, knownfloatingpointnormalized(normalizenanandzero(stars#324)) AS stars#324]
+Functions [1]: [partial_avg(neighbor_stars#309)]
+Aggregate Attributes [2]: [sum#481, count#482L]
+Results [5]: [business_id#320, postal_code#321, stars#324, sum#483, count#484L]
+
+(42) Exchange
+Input [5]: [business_id#320, postal_code#321, stars#324, sum#483, count#484L]
+Arguments: hashpartitioning(business_id#320, postal_code#321, stars#324, 200), ENSURE_REQUIREMENTS, [plan_id=179]
+
+(43) HashAggregate
+Input [5]: [business_id#320, postal_code#321, stars#324, sum#483, count#484L]
+Keys [3]: [business_id#320, postal_code#321, stars#324]
+Functions [1]: [avg(neighbor_stars#309)]
+Aggregate Attributes [1]: [avg(neighbor_stars#309)#345]
+Results [2]: [stars#324, avg(neighbor_stars#309)#345 AS avg_neighbor_stars#304]
+
+(44) HashAggregate
+Input [2]: [stars#324, avg_neighbor_stars#304]
+Keys: []
+Functions [1]: [partial_corr(stars#324, avg_neighbor_stars#304)]
+Aggregate Attributes [6]: [n#401, xAvg#402, yAvg#403, ck#404, xMk#405, yMk#406]
+Results [6]: [n#407, xAvg#408, yAvg#409, ck#410, xMk#411, yMk#412]
+
+(45) Exchange
+Input [6]: [n#407, xAvg#408, yAvg#409, ck#410, xMk#411, yMk#412]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=183]
+
+(46) HashAggregate
+Input [6]: [n#407, xAvg#408, yAvg#409, ck#410, xMk#411, yMk#412]
+Keys: []
+Functions [1]: [corr(stars#324, avg_neighbor_stars#304)]
+Aggregate Attributes [1]: [corr(stars#324, avg_neighbor_stars#304)#358]
+Results [1]: [corr(stars#324, avg_neighbor_stars#304)#358 AS pearson_correlation#297]
+
+(47) BroadcastExchange
+Input [1]: [pearson_correlation#297]
+Arguments: IdentityBroadcastMode, [plan_id=186]
+
+(48) BroadcastNestedLoopJoin
+Join type: Cross
+Join condition: None
+
+(49) Exchange
+Input [6]: [postal_code#267, restaurant_count#240L, avg_distance_km#241, avg_restaurant_stars#242, avg_neighbor_stars#243, pearson_correlation#297]
+Arguments: rangepartitioning(restaurant_count#240L DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=189]
+
+(50) Sort
+Input [6]: [postal_code#267, restaurant_count#240L, avg_distance_km#241, avg_restaurant_stars#242, avg_neighbor_stars#243, pearson_correlation#297]
+Arguments: [restaurant_count#240L DESC NULLS LAST], true, 0
+
+(51) AdaptiveSparkPlan
+Output [6]: [postal_code#267, restaurant_count#240L, avg_distance_km#241, avg_restaurant_stars#242, avg_neighbor_stars#243, pearson_correlation#297]
+Arguments: isFinalPlan=false
+
+
+
+========== QUERY 4 WITH NEAREST BY ==========
+
+Postal Code    Count       Avg Distance             Avg Stars                Avg Neighbor             
+----------------------------------------------------------------------------------------------------
+19107          323         0.04361345835667434      3.764705882352941        3.7731682146542864       
+19147          260         0.07910599924062195      3.9673076923076924       3.93076923076923         
+19104          247         0.09282493089360824      3.574898785425101        3.598380566801622        
+19103          240         0.0546508805181782       3.810416666666667        3.799583333333332        
+19148          181         0.12800521785235847      3.712707182320442        3.7005524861878443       
+19106          139         0.07232872912785149      3.762589928057554        3.7561151079136708       
+19123          130         0.09437416749761764      3.7807692307692307       3.8761538461538456       
+19020          119         0.3557011139518965       3.2983193277310923       3.2445378151260487       
+19406          116         0.21432710641619793      3.310344827586207        3.279310344827586        
+19102          105         0.053158021742788615     3.557142857142857        3.62                     
+19130          105         0.12013572778978121      3.876190476190476        3.858095238095238        
+19380          96          0.34441144167289844      3.609375                 3.587499999999998        
+19145          96          0.1483105969295214       3.6927083333333335       3.711458333333334        
+19146          95          0.14408079222304457      3.836842105263158        3.9031578947368417       
+19125          95          0.14594529550286817      3.963157894736842        3.8957894736842107       
+19382          91          0.44067983520475873      3.5824175824175826       3.6087912087912097       
+18901          91          0.2857776897204648       3.631868131868132        3.659340659340659        
+19063          90          0.2697164693343279       3.6944444444444446       3.6588888888888897       
+19446          90          0.2501896762371823       3.6333333333333333       3.5922222222222215       
+19401          88          0.23099687990911558      3.6761363636363638       3.6329545454545458       
+19460          85          0.32869602297775496      3.488235294117647        3.5105882352941187       
+19464          84          0.449023511143639        3.3988095238095237       3.3035714285714306       
+19341          84          0.20738291161920172      3.3511904761904763       3.3202380952380963       
+19047          82          0.3477311088449749       3.3719512195121952       3.4390243902439046       
+19067          82          0.3423762868565367       3.591463414634146        3.5378048780487816       
+19087          77          0.17416069381907212      3.7012987012987013       3.702597402597403        
+19149          76          0.1526905613768569       3.210526315789474        3.1671052631578944       
+19403          74          0.36857068689780276      3.574324324324324        3.552702702702703        
+19355          73          0.3106829672096087       3.6301369863013697       3.624657534246575        
+19134          73          0.2409506464783347       3.5684931506849313       3.478082191780822        
+19128          72          0.21335474338619276      3.5416666666666665       3.559722222222221        
+19143          72          0.17323394415036886      3.6527777777777777       3.6472222222222217       
+18974          71          0.39216421011117863      3.464788732394366        3.411267605633804        
+19428          71          0.2273671439927984       3.5140845070422535       3.487323943661971        
+19082          70          0.18013820273018924      3.45                     3.508571428571429        
+19120          70          0.218079278964789        3.2642857142857142       3.3314285714285723       
+19053          70          0.31957007108760394      3.407142857142857        3.401428571428572        
+19122          69          0.12405653826933824      3.891304347826087        3.966666666666666        
+19003          69          0.10958473806388079      3.7971014492753623       3.8449275362318835       
+19153          68          0.1885973818334994       2.7720588235294117       2.8161764705882355       
+18940          66          0.31312982662004674      3.6666666666666665       3.6257575757575755       
+19335          65          0.3697542503398658       3.4923076923076923       3.475384615384616        
+19114          65          0.2577245450039933       3.2846153846153845       3.2569230769230764       
+19348          64          0.4356032584744173       3.734375                 3.709375                 
+19090          64          0.20581893353760042      3.265625                 3.178124999999999        
+19064          64          0.21945096011946685      3.2734375                3.239062500000001        
+19426          62          0.4214789864198046       3.6048387096774195       3.6709677419354834       
+19468          62          0.2982156730797253       3.4516129032258065       3.4967741935483874       
+19454          62          0.2352722528906474       3.403225806451613        3.4725806451612886       
+19002          59          0.13439042911691482      3.7457627118644066       3.6644067796610176       
+19111          58          0.23937274879947296      3.1551724137931036       3.020689655172414        
+19124          56          0.3563314058232177       3.0357142857142856       3.126785714285713        
+19083          56          0.20120536250338097      3.625                    3.589285714285715        
+19342          55          0.4089990582113231       3.6                      3.485454545454544        
+18938          54          0.2373731027266491       3.6481481481481484       3.7740740740740737       
+19127          53          0.08302092541257887      3.8962264150943398       3.843396226415094        
+19010          53          0.12323914418935408      3.660377358490566        3.6792452830188678       
+19135          53          0.21789073062255843      3.2735849056603774       3.247169811320755        
+19115          52          0.13911047630333753      3.3653846153846154       3.371153846153847        
+19140          51          0.25539597794229757      3.323529411764706        3.229411764705882        
+19144          51          0.2522164581526637       3.196078431372549        3.209803921568627        
+19038          50          0.24036779288235585      3.74                     3.6620000000000017       
+19116          50          0.24275949018090193      3.56                     3.590000000000001        
+18966          49          0.31718811024686333      3.663265306122449        3.7020408163265306       
+19026          49          0.22140453714351385      3.663265306122449        3.683673469387757        
+19044          47          0.29273025496313093      3.3617021276595747       3.419148936170213        
+19131          47          0.30872375050558554      2.8191489361702127       2.912765957446808        
+19046          44          0.2024265341023912       3.602272727272727        3.6636363636363636       
+19136          43          0.3091892065718623       3.4651162790697674       3.4441860465116263       
+19152          43          0.20908202740100654      3.4186046511627906       3.3674418604651173       
+18976          42          0.24899626360704172      3.5                      3.4880952380952386       
+19073          41          0.3002636644631782       3.597560975609756        3.4975609756097557       
+19139          39          0.2039857485532593       3.230769230769231        3.392307692307692        
+19151          38          0.20559729193384782      2.9078947368421053       3.0184210526315796       
+19118          38          0.2012772464866823       3.710526315789474        3.778947368421054        
+19014          37          0.27606938167220696      3.5405405405405403       3.508108108108108        
+19061          37          0.35265515078814186      3.4324324324324325       3.375675675675676        
+19422          37          0.43287821229235146      3.5                      3.5756756756756753       
+19001          36          0.24383035955058485      3.5                      3.544444444444445        
+19040          36          0.22275072756048223      3.888888888888889        3.7999999999999994       
+19018          36          0.283659411495067        3.4166666666666665       3.291666666666667        
+19007          36          0.47498867542017664      3.5277777777777777       3.622222222222223        
+19008          35          0.22389510881657418      3.3857142857142857       3.442857142857143        
+19121          34          0.18481473197333867      3.323529411764706        3.3911764705882352       
+19050          34          0.2951323692123338       3.3529411764705883       3.2764705882352945       
+19004          33          0.2644124643633262       3.4242424242424243       3.366666666666667        
+19006          33          0.353675223440563        3.6515151515151514       3.5757575757575752       
+19033          32          0.18902321479513606      3.65625                  3.559375                 
+19027          31          0.19716798484081866      3.7903225806451615       3.8774193548387097       
+19312          30          0.17370801382135304      3.7666666666666666       3.7066666666666666       
+19030          30          0.2292838024807547       3.3833333333333333       3.356666666666667        
+19057          30          0.3844797610797713       3.65                     3.4866666666666664       
+18964          30          0.2934109471067181       3.533333333333333        3.443333333333334        
+19119          30          0.19532009218491195      3.816666666666667        3.863333333333334        
+19301          29          0.2422627597960326       3.6724137931034484       3.5689655172413794       
+19438          29          0.6813038045229614       3.6206896551724137       3.513793103448276        
+18944          29          0.9782007502863503       3.689655172413793        3.6965517241379304       
+19015          28          0.16502391545875403      3.0                      2.8821428571428567       
+19056          28          0.2594991251736846       3.0535714285714284       3.282142857142857        
+19132          27          0.3018230780213966       3.1481481481481484       3.0555555555555554       
+19150          27          0.18774433881369282      3.0185185185185186       2.8925925925925924       
+19142          27          0.2790739179654199       3.2962962962962963       3.3925925925925915       
+18914          26          0.5304035794719917       3.5961538461538463       3.5423076923076926       
+19462          26          0.32076284549066203      3.25                     3.1153846153846154       
+19154          26          0.27373903051404685      3.019230769230769        2.9192307692307695       
+19440          25          0.35639197270395867      3.68                     3.816                    
+18951          24          0.4899575016491286       3.9791666666666665       4.15                     
+18954          24          0.15639252094467673      3.6666666666666665       3.629166666666667        
+19512          23          0.3101564176025292       3.891304347826087        3.78695652173913         
+19465          23          0.7577146488223805       3.6956521739130435       3.630434782608696        
+19013          23          0.502434324972702        3.347826086956522        3.3130434782608704       
+19036          22          0.335586854725104        3.4318181818181817       3.3590909090909093       
+19141          22          0.32783967927734703      2.8863636363636362       3.0090909090909093       
+19138          20          0.22003209460555045      2.95                     2.9549999999999996       
+19425          20          0.5512914569587153       3.8                      3.7449999999999997       
+19072          19          0.13388570613981593      3.763157894736842        3.78421052631579         
+19129          18          0.21815687219161325      3.5555555555555554       3.4722222222222228       
+19473          18          0.631561626175889        3.6944444444444446       3.688888888888889        
+19055          18          0.2835988966936307       3.1944444444444446       3.244444444444444        
+19317          18          0.548995403429085        3.6666666666666665       3.677777777777777        
+19023          18          0.40210049805954107      3.4722222222222223       3.411111111111111        
+19076          17          0.1295562335453661       3.6176470588235294       3.5647058823529414       
+19525          16          0.6148364684609995       2.8125                   2.9375                   
+19029          16          0.3653051858190749       3.84375                  3.9749999999999996       
+19095          15          0.339456517709343        2.933333333333333        2.873333333333334        
+18902          15          0.3077526603611309       3.9                      3.386666666666667        
+19078          15          0.3563251834569757       3.533333333333333        3.5133333333333328       
+19444          15          0.19911388061975513      3.8                      3.8399999999999994       
+19096          15          0.1917718019581599       3.7                      3.466666666666667        
+19021          15          0.3823486039328127       3.6666666666666665       3.6866666666666665       
+19311          14          1.1367118224465735       3.25                     3.428571428571428        
+19054          14          0.4981376298595987       3.7857142857142856       3.7214285714285715       
+19372          14          0.24125937635084857      2.9642857142857144       3.1142857142857143       
+19031          14          0.19106083954022668      3.4285714285714284       3.442857142857143        
+18960          14          1.151519711073769        3.75                     3.7428571428571424       
+18969          14          0.8902909067342256       3.9642857142857144       3.9571428571428564       
+19032          14          0.20269919668117425      3.75                     3.5500000000000003       
+19094          14          0.28209948146617486      3.392857142857143        3.2142857142857144       
+19133          14          0.3487143698317276       3.1785714285714284       3.1999999999999997       
+18936          13          0.3029853420144868       3.423076923076923        3.2                      
+19081          13          0.21641911920797163      3.8076923076923075       3.930769230769231        
+19405          13          0.2946068636555945       3.6153846153846154       3.63076923076923         
+19025          13          0.3956853316862356       3.1538461538461537       2.9769230769230766       
+18947          12          1.2352293654574467       3.5416666666666665       3.641666666666666        
+18929          12          0.39366494145349035      3.7083333333333335       3.7249999999999996       
+19475          12          0.7460409472721562       3.6666666666666665       3.625                    
+19137          12          0.49395742825530076      3.125                    2.8083333333333336       
+19474          12          0.2408707381057313       3.8333333333333335       3.816666666666667        
+18073          11          0.9770921716227082       3.0454545454545454       2.8636363636363638       
+18931          10          0.1106018218964484       3.65                     3.4899999999999998       
+19126          10          0.24812222060619976      3.65                     3.5800000000000005       
+19034          10          0.5182145881733049       3.6                      3.5                      
+19070          9           0.09675723496230153      3.0555555555555554       3.011111111111111        
+19477          9           0.21898672326479363      3.2777777777777777       3.3666666666666663       
+18917          9           0.34987231027188753      3.611111111111111        3.566666666666667        
+19060          9           0.2388070797381189       3.7777777777777777       3.933333333333333        
+19043          9           0.1976021646827525       2.7777777777777777       3.0444444444444443       
+18915          9           0.399261223556222        3.3333333333333335       3.3999999999999995       
+19333          8           0.36709622395217406      3.75                     3.8000000000000003       
+19085          8           0.3377123032100132       3.875                    3.7875                   
+18912          8           0.23741894405425817      3.75                     3.7499999999999996       
+19456          8           0.3022751051065242       3.25                     3.3124999999999996       
+19320          8           0.9075323811942277       3.125                    3.0500000000000003       
+19443          7           0.15928826902562104      3.2857142857142856       3.2571428571428567       
+19012          7           0.4288298105604344       3.7142857142857144       3.542857142857143        
+19022          6           0.4484803029344259       3.3333333333333335       3.4000000000000004       
+19112          6           0.513563087797995        3.5                      3.366666666666667        
+19075          6           0.26477278283062433      3.5                      3.5                      
+19079          6           0.4208648867419482       2.75                     3.233333333333334        
+18054          6           1.3577357992343557       4.25                     4.05                     
+19074          5           0.33714928083449686      3.7                      3.6                      
+18977          5           1.943593112871346        4.0                      4.0                      
+19176          5           0.18327802877424695      3.7                      3.5799999999999996       
+19041          4           0.39131034346822313      3.625                    3.7250000000000005       
+19343          4           3.390106527940876        3.875                    3.4                      
+18949          4           0.3357897544918207       3.5                      3.2249999999999996       
+19066          4           0.19739494389771384      3.375                    3.2249999999999996       
+18074          4           1.695410748294553        4.0                      3.9                      
+19357          3           1.280416673749435        3.3333333333333335       3.733333333333333        
+18928          3           0.700323826278269        4.0                      3.9                      
+19486          3           1.0544316233668964       3.8333333333333335       4.066666666666666        
+19374          3           1.8461561811712013       3.6666666666666665       3.3000000000000003       
+19470          3           3.025355012507285        3.8333333333333335       3.933333333333333        
+19442          2           1.3659940610945998       4.5                      3.8                      
+19383          2           0.4252923806776914       4.0                      3.6                      
+19409          2           0.457618563012592        3.75                     3.65                     
+18084          2           0.8720273290715452       4.0                      4.1                      
+18962          2           0.8716179947607616       4.0                      4.1                      
+18932          2           0.2121750483690847       3.0                      4.0                      
+19195          2           0.044890535734518844     3.5                      3.75                     
+19490          2           2.1017087678673683       3.5                      4.2                      
+19492          2           1.3568115507285416       3.75                     3.95                     
+19019          2           0.4955896119301846       4.0                      3.65                     
+19113          2           1.1191450136954622       2.25                     3.6500000000000004       
+19453          2           0.7075995257156054       4.5                      4.2                      
+18925          1           0.02463086376713795      4.5                      3.8                      
+19353          1           0.5613510625824387       3.5                      4.0                      
+18913          1           4.33228644935124         3.5                      3.8                      
+19421          1           3.8623440530241466       4.0                      3.8                      
+19331          1           0.2536342405224297       2.5                      3.6                      
+19395          1           0.8529619252972033       5.0                      3.3                      
+18979          1           0.17396751528905358      2.0                      3.3                      
+19423          1           1.4066542335888275       4.5                      3.7                      
+19437          1           1.9800017430646377       4.5                      3.3                      
+18076          1           2.1629246381612415       4.5                      3.7                      
+19092          1           0.13469989927776654      3.5                      4.3                      
+18911          1           1.804782299659124        4.5                      3.9                      
+18927          1           1.682760754429906        5.0                      3.9                      
+19086          1           1.2707242431282322       5.0                      3.2                      
+19450          1           1.7298859652201082       5.0                      3.8                      
+19548          1           3.030541326956495        3.5                      3.4                      
+19432          1           0.5382741587831432       3.5                      3.4                      
+19603          1           0.0671284349390665       3.0                      2.7                      
+19155          1           0.05652196050194878      3.5                      3.0                      
+19080          1           0.02912492537716572      2.5                      3.8                      
+19009          1           0.9372631022617645       5.0                      4.2                      
+19101          1           0.1492231349949658       3.5                      3.5                      
+18924          1           2.0278092732558926       2.5                      3.0                      
+19472          1           4.0863322440725405       5.0                      2.9                      
+19520          1           5.997802398027835        2.0                      4.0                      
+19436          1           1.9089573834616373       4.0                      4.3                      
+18946          1           0.7695585930025156       3.0                      4.0                      
+19375          1           2.774463523433293        4.0                      3.7                      
+19035          1           3.082984242738792        4.0                      3.6                      
+18984          1           0.15520091505601977      4.5                      3.7                      
+10426          1           0.37774280872548066      4.5                      3.3                      
+
+========== PEARSON CORRELATION ==========
+
+Pearson: 0.29912608684395636
+
+========== EXECUTION TIME ==========
+
+Execution time: 112.11 seconds
+nonedelizisi@192 task4 % ./run_q4_without.sh   
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/01 13:55:47 INFO SparkContext: Running Spark version 4.2.0
+26/12/01 13:55:47 INFO SparkContext: OS info Mac OS X, 26.6.2, aarch64
+26/12/01 13:55:47 INFO SparkContext: Java version 21.0.12.1
+26/12/01 13:55:47 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 13:55:47 INFO ResourceUtils: ==============================================================
+26/12/01 13:55:47 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/01 13:55:47 INFO ResourceUtils: ==============================================================
+26/12/01 13:55:47 INFO SparkContext: Submitted application: Query4_Without_Nearest_By
+26/12/01 13:55:47 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 13:55:47 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 13:55:47 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 13:55:47 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 13:55:47 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 13:55:47 INFO Utils: Successfully started service 'sparkDriver' on port 5050.
+26/12/01 13:55:47 INFO SparkEnv: Registering MapOutputTracker
+26/12/01 13:55:47 INFO SparkEnv: Registering BlockManagerMaster
+26/12/01 13:55:47 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 13:55:47 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 13:55:47 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 13:55:47 INFO DiskBlockManager: Created local directory at /private/var/folders/3r/76myhp6j3xn3486_h2qx0w3c0000gn/T/blockmgr-1fcf5c0a-a58a-48a6-bcd9-7f6e7093e940
+26/12/01 13:55:47 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 13:55:47 INFO JettyUtils: Start Jetty 192.168.2.16:4040 for SparkUI
+26/12/01 13:55:47 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/01 13:55:47 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 13:55:47 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/01 13:55:47 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 13:55:47 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 13:55:47 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 13:55:47 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 13:55:47 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 13:55:47 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 13:55:47 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://192.168.2.16:7077...
+26/12/01 13:55:48 INFO TransportClientFactory: Successfully created connection to /192.168.2.16:7077 after 9 ms (0 ms spent in bootstraps)
+26/12/01 13:55:48 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261201135548-0001
+26/12/01 13:55:48 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201135548-0001/0 on worker-20261201135022-192.168.2.16-50496 (192.168.2.16:50496) with 1 core(s)
+26/12/01 13:55:48 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201135548-0001/0 on hostPort 192.168.2.16:50496 with 1 core(s), 2.0 GiB RAM
+26/12/01 13:55:48 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201135548-0001/1 on worker-20261201135022-192.168.2.16-50496 (192.168.2.16:50496) with 1 core(s)
+26/12/01 13:55:48 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201135548-0001/1 on hostPort 192.168.2.16:50496 with 1 core(s), 2.0 GiB RAM
+26/12/01 13:55:48 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201135548-0001/2 on worker-20261201135056-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 13:55:48 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201135548-0001/2 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 13:55:48 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201135548-0001/3 on worker-20261201135056-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 13:55:48 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201135548-0001/3 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 13:55:48 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 5051.
+26/12/01 13:55:48 INFO NettyBlockTransferService: Server created on 192.168.2.16:5051
+26/12/01 13:55:48 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/01 13:55:48 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 13:55:48 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5051 with 1048.8 MiB RAM, BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 13:55:48 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 13:55:48 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 13:55:48 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201135548-0001/0 is now RUNNING
+26/12/01 13:55:48 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201135548-0001/1 is now RUNNING
+26/12/01 13:55:48 INFO RollingEventLogFilesWriter: Logging events to file:/Users/nonedelizisi/ergasia_spark/spark-events/eventlog_v2_app-20261201135548-0001/events_1_app-20261201135548-0001.zstd
+26/12/01 13:55:49 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201135548-0001/2 is now RUNNING
+26/12/01 13:55:49 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201135548-0001/3 is now RUNNING
+26/12/01 13:55:49 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:50593) with ID 0, ResourceProfileId 0
+26/12/01 13:55:49 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5052 with 1048.8 MiB RAM, BlockManagerId(0, 192.168.2.16, 5052, None)
+26/12/01 13:55:49 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:50596) with ID 1, ResourceProfileId 0
+26/12/01 13:55:49 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5053 with 1048.8 MiB RAM, BlockManagerId(1, 192.168.2.16, 5053, None)
+26/12/01 13:56:04 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:45808) with ID 3, ResourceProfileId 0
+26/12/01 13:56:04 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:45798) with ID 2, ResourceProfileId 0
+26/12/01 13:56:04 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 1.0
+26/12/01 13:56:04 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5051 with 1048.8 MiB RAM, BlockManagerId(2, 192.168.2.3, 5051, None)
+26/12/01 13:56:04 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5052 with 1048.8 MiB RAM, BlockManagerId(3, 192.168.2.3, 5052, None)
+
+========== EXECUTION PLAN ==========
+
+== Physical Plan ==
+AdaptiveSparkPlan (49)
++- Sort (48)
+   +- Exchange (47)
+      +- BroadcastNestedLoopJoin Cross BuildRight (46)
+         :- HashAggregate (22)
+         :  +- Exchange (21)
+         :     +- HashAggregate (20)
+         :        +- HashAggregate (19)
+         :           +- HashAggregate (18)
+         :              +- Project (17)
+         :                 +- Filter (16)
+         :                    +- Window (15)
+         :                       +- WindowGroupLimit (14)
+         :                          +- Sort (13)
+         :                             +- Exchange (12)
+         :                                +- WindowGroupLimit (11)
+         :                                   +- Sort (10)
+         :                                      +- Project (9)
+         :                                         +- BroadcastNestedLoopJoin Cross BuildRight (8)
+         :                                            :- Project (3)
+         :                                            :  +- Filter (2)
+         :                                            :     +- Scan parquet  (1)
+         :                                            +- BroadcastExchange (7)
+         :                                               +- Project (6)
+         :                                                  +- Filter (5)
+         :                                                     +- Scan parquet  (4)
+         +- BroadcastExchange (45)
+            +- HashAggregate (44)
+               +- Exchange (43)
+                  +- HashAggregate (42)
+                     +- HashAggregate (41)
+                        +- HashAggregate (40)
+                           +- Project (39)
+                              +- Filter (38)
+                                 +- Window (37)
+                                    +- WindowGroupLimit (36)
+                                       +- Sort (35)
+                                          +- Exchange (34)
+                                             +- WindowGroupLimit (33)
+                                                +- Sort (32)
+                                                   +- Project (31)
+                                                      +- BroadcastNestedLoopJoin Cross BuildRight (30)
+                                                         :- Project (25)
+                                                         :  +- Filter (24)
+                                                         :     +- Scan parquet  (23)
+                                                         +- BroadcastExchange (29)
+                                                            +- Project (28)
+                                                               +- Filter (27)
+                                                                  +- Scan parquet  (26)
+
+
+(1) Scan parquet 
+Output [8]: [business_id#0, state#4, postal_code#5, latitude#6, longitude#7, stars#8, is_open#10, categories#12]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(is_open), IsNotNull(categories), EqualTo(state,PA), EqualTo(is_open,1), StringContains(categories,Restaurants), IsNotNull(latitude), IsNotNull(longitude), IsNotNull(stars), IsNotNull(postal_code), IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,state:string,postal_code:string,latitude:double,longitude:double,stars:double,is_open:int,categories:string>
+
+(2) Filter
+Input [8]: [business_id#0, state#4, postal_code#5, latitude#6, longitude#7, stars#8, is_open#10, categories#12]
+Condition : ((((((((((isnotnull(state#4) AND isnotnull(is_open#10)) AND isnotnull(categories#12)) AND (state#4 = PA)) AND (is_open#10 = 1)) AND Contains(categories#12, Restaurants)) AND isnotnull(latitude#6)) AND isnotnull(longitude#7)) AND isnotnull(stars#8)) AND isnotnull(postal_code#5)) AND isnotnull(business_id#0))
+
+(3) Project
+Output [5]: [business_id#0, postal_code#5, latitude#6, longitude#7, stars#8]
+Input [8]: [business_id#0, state#4, postal_code#5, latitude#6, longitude#7, stars#8, is_open#10, categories#12]
+
+(4) Scan parquet 
+Output [8]: [business_id#178, state#182, postal_code#183, latitude#184, longitude#185, stars#186, is_open#188, categories#190]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(is_open), IsNotNull(categories), EqualTo(state,PA), EqualTo(is_open,1), StringContains(categories,Restaurants), IsNotNull(latitude), IsNotNull(longitude), IsNotNull(stars), IsNotNull(postal_code), IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,state:string,postal_code:string,latitude:double,longitude:double,stars:double,is_open:int,categories:string>
+
+(5) Filter
+Input [8]: [business_id#178, state#182, postal_code#183, latitude#184, longitude#185, stars#186, is_open#188, categories#190]
+Condition : ((((((((((isnotnull(state#182) AND isnotnull(is_open#188)) AND isnotnull(categories#190)) AND (state#182 = PA)) AND (is_open#188 = 1)) AND Contains(categories#190, Restaurants)) AND isnotnull(latitude#184)) AND isnotnull(longitude#185)) AND isnotnull(stars#186)) AND isnotnull(postal_code#183)) AND isnotnull(business_id#178))
+
+(6) Project
+Output [4]: [business_id#178, latitude#184, longitude#185, stars#186]
+Input [8]: [business_id#178, state#182, postal_code#183, latitude#184, longitude#185, stars#186, is_open#188, categories#190]
+
+(7) BroadcastExchange
+Input [4]: [business_id#178, latitude#184, longitude#185, stars#186]
+Arguments: IdentityBroadcastMode, [plan_id=137]
+
+(8) BroadcastNestedLoopJoin
+Join type: Cross
+Join condition: NOT (business_id#0 = business_id#178)
+
+(9) Project
+Output [5]: [business_id#0, postal_code#5, stars#8, stars#186 AS neighbor_stars#166, (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#184 - latitude#6)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#6)) * COS(RADIANS(latitude#184))) * pow(SIN((RADIANS((longitude#185 - longitude#7)) / 2.0)), 2.0)))))) AS distance_km#167]
+Input [9]: [business_id#0, postal_code#5, latitude#6, longitude#7, stars#8, business_id#178, latitude#184, longitude#185, stars#186]
+
+(10) Sort
+Input [5]: [business_id#0, postal_code#5, stars#8, neighbor_stars#166, distance_km#167]
+Arguments: [business_id#0 ASC NULLS FIRST, distance_km#167 ASC NULLS FIRST], false, 0
+
+(11) WindowGroupLimit
+Input [5]: [business_id#0, postal_code#5, stars#8, neighbor_stars#166, distance_km#167]
+Arguments: [business_id#0], [distance_km#167 ASC NULLS FIRST], row_number(), 5, Partial
+
+(12) Exchange
+Input [5]: [business_id#0, postal_code#5, stars#8, neighbor_stars#166, distance_km#167]
+Arguments: hashpartitioning(business_id#0, 200), ENSURE_REQUIREMENTS, [plan_id=144]
+
+(13) Sort
+Input [5]: [business_id#0, postal_code#5, stars#8, neighbor_stars#166, distance_km#167]
+Arguments: [business_id#0 ASC NULLS FIRST, distance_km#167 ASC NULLS FIRST], false, 0
+
+(14) WindowGroupLimit
+Input [5]: [business_id#0, postal_code#5, stars#8, neighbor_stars#166, distance_km#167]
+Arguments: [business_id#0], [distance_km#167 ASC NULLS FIRST], row_number(), 5, Final
+
+(15) Window
+Input [5]: [business_id#0, postal_code#5, stars#8, neighbor_stars#166, distance_km#167]
+Arguments: [row_number() windowspecdefinition(business_id#0, distance_km#167 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#149], [business_id#0], [distance_km#167 ASC NULLS FIRST]
+
+(16) Filter
+Input [6]: [business_id#0, postal_code#5, stars#8, neighbor_stars#166, distance_km#167, rn#149]
+Condition : (rn#149 <= 5)
+
+(17) Project
+Output [5]: [business_id#0, postal_code#5, stars#8, neighbor_stars#166, distance_km#167]
+Input [6]: [business_id#0, postal_code#5, stars#8, neighbor_stars#166, distance_km#167, rn#149]
+
+(18) HashAggregate
+Input [5]: [business_id#0, postal_code#5, stars#8, neighbor_stars#166, distance_km#167]
+Keys [2]: [business_id#0, postal_code#5]
+Functions [3]: [partial_max(stars#8), partial_avg(distance_km#167), partial_avg(neighbor_stars#166)]
+Aggregate Attributes [5]: [max#308, sum#309, count#310L, sum#311, count#312L]
+Results [7]: [business_id#0, postal_code#5, max#313, sum#314, count#315L, sum#316, count#317L]
+
+(19) HashAggregate
+Input [7]: [business_id#0, postal_code#5, max#313, sum#314, count#315L, sum#316, count#317L]
+Keys [2]: [business_id#0, postal_code#5]
+Functions [3]: [max(stars#8), avg(distance_km#167), avg(neighbor_stars#166)]
+Aggregate Attributes [3]: [max(stars#8)#193, avg(distance_km#167)#194, avg(neighbor_stars#166)#195]
+Results [4]: [postal_code#5, max(stars#8)#193 AS stars#145, avg(distance_km#167)#194 AS avg_nn_distance_km#146, avg(neighbor_stars#166)#195 AS avg_nn_stars#147]
+
+(20) HashAggregate
+Input [4]: [postal_code#5, stars#145, avg_nn_distance_km#146, avg_nn_stars#147]
+Keys [1]: [postal_code#5]
+Functions [4]: [partial_count(1), partial_avg(avg_nn_distance_km#146), partial_avg(stars#145), partial_avg(avg_nn_stars#147)]
+Aggregate Attributes [7]: [count#294L, sum#295, count#296L, sum#297, count#298L, sum#299, count#300L]
+Results [8]: [postal_code#5, count#301L, sum#302, count#303L, sum#304, count#305L, sum#306, count#307L]
+
+(21) Exchange
+Input [8]: [postal_code#5, count#301L, sum#302, count#303L, sum#304, count#305L, sum#306, count#307L]
+Arguments: hashpartitioning(postal_code#5, 200), ENSURE_REQUIREMENTS, [plan_id=154]
+
+(22) HashAggregate
+Input [8]: [postal_code#5, count#301L, sum#302, count#303L, sum#304, count#305L, sum#306, count#307L]
+Keys [1]: [postal_code#5]
+Functions [4]: [count(1), avg(avg_nn_distance_km#146), avg(stars#145), avg(avg_nn_stars#147)]
+Aggregate Attributes [4]: [count(1)#269L, avg(avg_nn_distance_km#146)#270, avg(stars#145)#271, avg(avg_nn_stars#147)#272]
+Results [5]: [postal_code#5, count(1)#269L AS restaurant_count#134L, avg(avg_nn_distance_km#146)#270 AS avg_nn_distance_km#135, avg(stars#145)#271 AS avg_stars#136, avg(avg_nn_stars#147)#272 AS avg_nn_stars#137]
+
+(23) Scan parquet 
+Output [8]: [business_id#255, state#259, postal_code#260, latitude#261, longitude#262, stars#263, is_open#265, categories#267]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(is_open), IsNotNull(categories), EqualTo(state,PA), EqualTo(is_open,1), StringContains(categories,Restaurants), IsNotNull(latitude), IsNotNull(longitude), IsNotNull(stars), IsNotNull(postal_code), IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,state:string,postal_code:string,latitude:double,longitude:double,stars:double,is_open:int,categories:string>
+
+(24) Filter
+Input [8]: [business_id#255, state#259, postal_code#260, latitude#261, longitude#262, stars#263, is_open#265, categories#267]
+Condition : ((((((((((isnotnull(state#259) AND isnotnull(is_open#265)) AND isnotnull(categories#267)) AND (state#259 = PA)) AND (is_open#265 = 1)) AND Contains(categories#267, Restaurants)) AND isnotnull(latitude#261)) AND isnotnull(longitude#262)) AND isnotnull(stars#263)) AND isnotnull(postal_code#260)) AND isnotnull(business_id#255))
+
+(25) Project
+Output [5]: [business_id#255, postal_code#260, latitude#261, longitude#262, stars#263]
+Input [8]: [business_id#255, state#259, postal_code#260, latitude#261, longitude#262, stars#263, is_open#265, categories#267]
+
+(26) Scan parquet 
+Output [8]: [business_id#236, state#240, postal_code#241, latitude#242, longitude#243, stars#244, is_open#246, categories#248]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(is_open), IsNotNull(categories), EqualTo(state,PA), EqualTo(is_open,1), StringContains(categories,Restaurants), IsNotNull(latitude), IsNotNull(longitude), IsNotNull(stars), IsNotNull(postal_code), IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,state:string,postal_code:string,latitude:double,longitude:double,stars:double,is_open:int,categories:string>
+
+(27) Filter
+Input [8]: [business_id#236, state#240, postal_code#241, latitude#242, longitude#243, stars#244, is_open#246, categories#248]
+Condition : ((((((((((isnotnull(state#240) AND isnotnull(is_open#246)) AND isnotnull(categories#248)) AND (state#240 = PA)) AND (is_open#246 = 1)) AND Contains(categories#248, Restaurants)) AND isnotnull(latitude#242)) AND isnotnull(longitude#243)) AND isnotnull(stars#244)) AND isnotnull(postal_code#241)) AND isnotnull(business_id#236))
+
+(28) Project
+Output [4]: [business_id#236, latitude#242, longitude#243, stars#244]
+Input [8]: [business_id#236, state#240, postal_code#241, latitude#242, longitude#243, stars#244, is_open#246, categories#248]
+
+(29) BroadcastExchange
+Input [4]: [business_id#236, latitude#242, longitude#243, stars#244]
+Arguments: IdentityBroadcastMode, [plan_id=156]
+
+(30) BroadcastNestedLoopJoin
+Join type: Cross
+Join condition: NOT (business_id#255 = business_id#236)
+
+(31) Project
+Output [5]: [business_id#255, postal_code#260, stars#263, stars#244 AS neighbor_stars#224, (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#242 - latitude#261)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#261)) * COS(RADIANS(latitude#242))) * pow(SIN((RADIANS((longitude#243 - longitude#262)) / 2.0)), 2.0)))))) AS distance_km#225]
+Input [9]: [business_id#255, postal_code#260, latitude#261, longitude#262, stars#263, business_id#236, latitude#242, longitude#243, stars#244]
+
+(32) Sort
+Input [5]: [business_id#255, postal_code#260, stars#263, neighbor_stars#224, distance_km#225]
+Arguments: [business_id#255 ASC NULLS FIRST, distance_km#225 ASC NULLS FIRST], false, 0
+
+(33) WindowGroupLimit
+Input [5]: [business_id#255, postal_code#260, stars#263, neighbor_stars#224, distance_km#225]
+Arguments: [business_id#255], [distance_km#225 ASC NULLS FIRST], row_number(), 5, Partial
+
+(34) Exchange
+Input [5]: [business_id#255, postal_code#260, stars#263, neighbor_stars#224, distance_km#225]
+Arguments: hashpartitioning(business_id#255, 200), ENSURE_REQUIREMENTS, [plan_id=163]
+
+(35) Sort
+Input [5]: [business_id#255, postal_code#260, stars#263, neighbor_stars#224, distance_km#225]
+Arguments: [business_id#255 ASC NULLS FIRST, distance_km#225 ASC NULLS FIRST], false, 0
+
+(36) WindowGroupLimit
+Input [5]: [business_id#255, postal_code#260, stars#263, neighbor_stars#224, distance_km#225]
+Arguments: [business_id#255], [distance_km#225 ASC NULLS FIRST], row_number(), 5, Final
+
+(37) Window
+Input [5]: [business_id#255, postal_code#260, stars#263, neighbor_stars#224, distance_km#225]
+Arguments: [row_number() windowspecdefinition(business_id#255, distance_km#225 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#207], [business_id#255], [distance_km#225 ASC NULLS FIRST]
+
+(38) Filter
+Input [6]: [business_id#255, postal_code#260, stars#263, neighbor_stars#224, distance_km#225, rn#207]
+Condition : (rn#207 <= 5)
+
+(39) Project
+Output [4]: [business_id#255, postal_code#260, stars#263, neighbor_stars#224]
+Input [6]: [business_id#255, postal_code#260, stars#263, neighbor_stars#224, distance_km#225, rn#207]
+
+(40) HashAggregate
+Input [4]: [business_id#255, postal_code#260, stars#263, neighbor_stars#224]
+Keys [2]: [business_id#255, postal_code#260]
+Functions [2]: [partial_max(stars#263), partial_avg(neighbor_stars#224)]
+Aggregate Attributes [3]: [max#330, sum#331, count#332L]
+Results [5]: [business_id#255, postal_code#260, max#333, sum#334, count#335L]
+
+(41) HashAggregate
+Input [5]: [business_id#255, postal_code#260, max#333, sum#334, count#335L]
+Keys [2]: [business_id#255, postal_code#260]
+Functions [2]: [max(stars#263), avg(neighbor_stars#224)]
+Aggregate Attributes [2]: [max(stars#263)#251, avg(neighbor_stars#224)#253]
+Results [2]: [max(stars#263)#251 AS stars#203, avg(neighbor_stars#224)#253 AS avg_nn_stars#205]
+
+(42) HashAggregate
+Input [2]: [stars#203, avg_nn_stars#205]
+Keys: []
+Functions [1]: [partial_corr(stars#203, avg_nn_stars#205)]
+Aggregate Attributes [6]: [n#273, xAvg#274, yAvg#275, ck#276, xMk#277, yMk#278]
+Results [6]: [n#279, xAvg#280, yAvg#281, ck#282, xMk#283, yMk#284]
+
+(43) Exchange
+Input [6]: [n#279, xAvg#280, yAvg#281, ck#282, xMk#283, yMk#284]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=173]
+
+(44) HashAggregate
+Input [6]: [n#279, xAvg#280, yAvg#281, ck#282, xMk#283, yMk#284]
+Keys: []
+Functions [1]: [corr(stars#203, avg_nn_stars#205)]
+Aggregate Attributes [1]: [corr(stars#203, avg_nn_stars#205)#285]
+Results [1]: [corr(stars#203, avg_nn_stars#205)#285 AS pearson_correlation#138]
+
+(45) BroadcastExchange
+Input [1]: [pearson_correlation#138]
+Arguments: IdentityBroadcastMode, [plan_id=176]
+
+(46) BroadcastNestedLoopJoin
+Join type: Cross
+Join condition: None
+
+(47) Exchange
+Input [6]: [postal_code#5, restaurant_count#134L, avg_nn_distance_km#135, avg_stars#136, avg_nn_stars#137, pearson_correlation#138]
+Arguments: rangepartitioning(restaurant_count#134L DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=179]
+
+(48) Sort
+Input [6]: [postal_code#5, restaurant_count#134L, avg_nn_distance_km#135, avg_stars#136, avg_nn_stars#137, pearson_correlation#138]
+Arguments: [restaurant_count#134L DESC NULLS LAST], true, 0
+
+(49) AdaptiveSparkPlan
+Output [6]: [postal_code#5, restaurant_count#134L, avg_nn_distance_km#135, avg_stars#136, avg_nn_stars#137, pearson_correlation#138]
+Arguments: isFinalPlan=false
+
+
+
+========== QUERY 4 WITHOUT NEAREST BY ==========
+
+postal_code     count        avg_dist_km               avg_stars                 avg_neighbor_stars       
+----------------------------------------------------------------------------------------------------
+19107           323          0.04361345835667434       3.764705882352941         3.771207430340559        
+19147           260          0.07910599924062194       3.9673076923076924        3.9307692307692315       
+19104           247          0.0928249308936083        3.574898785425101         3.597975708502025        
+19103           240          0.05465088051817822       3.810416666666667         3.7995833333333335       
+19148           181          0.12800521785235858       3.712707182320442         3.7005524861878456       
+19106           139          0.07232872912785152       3.762589928057554         3.7604316546762595       
+19123           130          0.09437416749761766       3.7807692307692307        3.8761538461538443       
+19020           119          0.3557011139518965        3.2983193277310923        3.244537815126051        
+19406           116          0.21432710641619798       3.310344827586207         3.279310344827586        
+19102           105          0.053158021742788636      3.557142857142857         3.619047619047618        
+19130           105          0.12013572778978128       3.876190476190476         3.8580952380952396       
+19380           96           0.3444114416728985        3.609375                  3.587499999999999        
+19145           96           0.1483105969295213        3.6927083333333335        3.7114583333333324       
+19146           95           0.1440807922230446        3.836842105263158         3.903157894736842        
+19125           95           0.14594529550286825       3.963157894736842         3.8957894736842094       
+19382           91           0.4406798352047589        3.5824175824175826        3.613186813186813        
+18901           91           0.2857776897204649        3.631868131868132         3.6582417582417572       
+19063           90           0.26971646933432797       3.6944444444444446        3.658888888888889        
+19446           90           0.25018967623718225       3.6333333333333333        3.5922222222222207       
+19401           88           0.23099687990911566       3.6761363636363638        3.632954545454545        
+19460           85           0.328696022977755         3.488235294117647         3.5105882352941173       
+19464           84           0.4490235111436392        3.3988095238095237        3.3035714285714293       
+19341           84           0.20738291161920175       3.3511904761904763        3.320238095238095        
+19047           82           0.347731108844975         3.3719512195121952        3.439024390243905        
+19067           82           0.34237628685653665       3.591463414634146         3.5378048780487807       
+19087           77           0.1741606938190722        3.7012987012987013        3.702597402597403        
+19149           76           0.1526905613768569        3.210526315789474         3.1671052631578944       
+19403           74           0.3685706868978026        3.574324324324324         3.5527027027027023       
+19355           73           0.31068296720960886       3.6301369863013697        3.6246575342465754       
+19134           73           0.2409506464783347        3.5684931506849313        3.478082191780821        
+19128           72           0.2133547433861927        3.5416666666666665        3.554166666666667        
+19143           72           0.17323394415036886       3.6527777777777777        3.6472222222222217       
+18974           71           0.39216421011117863       3.464788732394366         3.411267605633803        
+19428           71           0.2273671439927984        3.5140845070422535        3.487323943661971        
+19082           70           0.18013820273018916       3.45                      3.5000000000000004       
+19120           70           0.21807927896478896       3.2642857142857142        3.3314285714285714       
+19053           70           0.31957007108760405       3.407142857142857         3.401428571428571        
+19122           69           0.12405653826933821       3.891304347826087         3.960869565217392        
+19003           69           0.10958473806388076       3.7971014492753623        3.844927536231885        
+19153           68           0.18859738183349933       2.7720588235294117        2.8161764705882355       
+18940           66           0.3131298266200466        3.6666666666666665        3.6257575757575755       
+19335           65           0.3697542503398658        3.4923076923076923        3.4753846153846144       
+19114           65           0.2577245450039933        3.2846153846153845        3.256923076923077        
+19348           64           0.4356032584744173        3.734375                  3.7046875                
+19090           64           0.20581893353760047       3.265625                  3.178125                 
+19064           64           0.21945096011946683       3.2734375                 3.2390625                
+19426           62           0.4214789864198046        3.6048387096774195        3.670967741935485        
+19468           62           0.2982156730797253        3.4516129032258065        3.496774193548387        
+19454           62           0.23527225289064743       3.403225806451613         3.47258064516129         
+19002           59           0.13439042911691482       3.7457627118644066        3.6644067796610167       
+19111           58           0.23937274879947298       3.1551724137931036        3.0206896551724127       
+19124           56           0.3563314058232176        3.0357142857142856        3.126785714285714        
+19083           56           0.20120536250338103       3.625                     3.589285714285714        
+19342           55           0.4089990582113232        3.6                       3.485454545454543        
+18938           54           0.23737310272664905       3.6481481481481484        3.7777777777777777       
+19127           53           0.08302092541257886       3.8962264150943398        3.843396226415094        
+19010           53           0.12323914418935408       3.660377358490566         3.6792452830188678       
+19135           53           0.21789073062255843       3.2735849056603774        3.247169811320756        
+19115           52           0.13911047630333756       3.3653846153846154        3.371153846153847        
+19140           51           0.2553959779422975        3.323529411764706         3.2294117647058833       
+19144           51           0.25221645815266364       3.196078431372549         3.2098039215686267       
+19038           50           0.24036779288235585       3.74                      3.662000000000001        
+19116           50           0.24275949018090198       3.56                      3.590000000000001        
+18966           49           0.31718811024686344       3.663265306122449         3.7020408163265306       
+19026           49           0.22140453714351374       3.663265306122449         3.683673469387755        
+19044           47           0.29273025496313093       3.3617021276595747        3.419148936170213        
+19131           47           0.3087237505055854        2.8191489361702127        2.9127659574468088       
+19046           44           0.2024265341023912        3.602272727272727         3.6636363636363627       
+19136           43           0.30918920657186233       3.4651162790697674        3.444186046511627        
+19152           43           0.20908202740100662       3.4186046511627906        3.3674418604651164       
+18976           42           0.24899626360704175       3.5                       3.488095238095238        
+19073           41           0.3002636644631782        3.597560975609756         3.4975609756097557       
+19139           39           0.20398574855325927       3.230769230769231         3.3923076923076927       
+19151           38           0.20559729193384776       2.9078947368421053        3.0184210526315787       
+19118           38           0.20127724648668235       3.710526315789474         3.7789473684210524       
+19014           37           0.2760693816722069        3.5405405405405403        3.5081081081081082       
+19061           37           0.3526551507881417        3.4324324324324325        3.3756756756756756       
+19422           37           0.43287821229235146       3.5                       3.575675675675676        
+19001           36           0.24383035955058485       3.5                       3.5444444444444447       
+19040           36           0.22275072756048223       3.888888888888889         3.7999999999999994       
+19018           36           0.283659411495067         3.4166666666666665        3.291666666666666        
+19007           36           0.47498867542017664       3.5277777777777777        3.6222222222222222       
+19008           35           0.22389510881657418       3.3857142857142857        3.4428571428571426       
+19121           34           0.18481473197333861       3.323529411764706         3.391176470588235        
+19050           34           0.29513236921233377       3.3529411764705883        3.276470588235294        
+19004           33           0.26441246436332616       3.4242424242424243        3.3666666666666667       
+19006           33           0.35367522344056296       3.6515151515151514        3.575757575757576        
+19033           32           0.18902321479513604       3.65625                   3.5593750000000006       
+19027           31           0.1971679848408187        3.7903225806451615        3.8903225806451616       
+19312           30           0.17370801382135304       3.7666666666666666        3.706666666666668        
+19030           30           0.22928380248075472       3.3833333333333333        3.356666666666667        
+19057           30           0.3844797610797712        3.65                      3.4866666666666664       
+18964           30           0.29341094710671817       3.533333333333333         3.4433333333333334       
+19119           30           0.1953200921849119        3.816666666666667         3.8633333333333337       
+19301           29           0.2422627597960326        3.6724137931034484        3.5689655172413794       
+19438           29           0.6813038045229616        3.6206896551724137        3.513793103448276        
+18944           29           0.9782007502863503        3.689655172413793         3.6965517241379313       
+19015           28           0.16502391545875406       3.0                       2.882142857142857        
+19056           28           0.2594991251736846        3.0535714285714284        3.282142857142857        
+19132           27           0.3018230780213966        3.1481481481481484        3.0555555555555562       
+19150           27           0.18774433881369282       3.0185185185185186        2.892592592592593        
+19142           27           0.2790739179654199        3.2962962962962963        3.392592592592593        
+18914           26           0.5304035794719917        3.5961538461538463        3.5423076923076926       
+19462           26           0.32076284549066203       3.25                      3.115384615384616        
+19154           26           0.2737390305140468        3.019230769230769         2.919230769230769        
+19440           25           0.3563919727039586        3.68                      3.8199999999999994       
+18951           24           0.48995750164912866       3.9791666666666665        4.1499999999999995       
+18954           24           0.15639252094467673       3.6666666666666665        3.6291666666666664       
+19512           23           0.3101564176025292        3.891304347826087         3.7869565217391297       
+19465           23           0.7577146488223804        3.6956521739130435        3.6304347826086962       
+19013           23           0.502434324972702         3.347826086956522         3.313043478260869        
+19036           22           0.33558685472510397       3.4318181818181817        3.3590909090909093       
+19141           22           0.327839679277347         2.8863636363636362        3.0090909090909093       
+19138           20           0.22003209460555043       2.95                      2.9549999999999996       
+19425           20           0.5512914569587153        3.8                       3.7449999999999997       
+19072           19           0.13388570613981593       3.763157894736842         3.78421052631579         
+19129           18           0.21815687219161328       3.5555555555555554        3.4722222222222228       
+19473           18           0.631561626175889         3.6944444444444446        3.688888888888889        
+19055           18           0.28359889669363075       3.1944444444444446        3.244444444444444        
+19317           18           0.5489954034290851        3.6666666666666665        3.677777777777777        
+19023           18           0.40210049805954107       3.4722222222222223        3.411111111111112        
+19076           17           0.12955623354536613       3.6176470588235294        3.564705882352942        
+19525           16           0.6148364684609995        2.8125                    2.9375                   
+19029           16           0.3653051858190749        3.84375                   3.975                    
+19095           15           0.33945651770934304       2.933333333333333         2.873333333333333        
+18902           15           0.30775266036113086       3.9                       3.3866666666666663       
+19078           15           0.3563251834569757        3.533333333333333         3.513333333333333        
+19444           15           0.19911388061975513       3.8                       3.8400000000000003       
+19096           15           0.1917718019581599        3.7                       3.4666666666666663       
+19021           15           0.3823486039328127        3.6666666666666665        3.686666666666667        
+19311           14           1.1367118224465735        3.25                      3.4285714285714284       
+19054           14           0.49813762985959864       3.7857142857142856        3.7214285714285715       
+19372           14           0.24125937635084851       2.9642857142857144        3.1142857142857143       
+19031           14           0.19106083954022668       3.4285714285714284        3.442857142857143        
+18960           14           1.151519711073769         3.75                      3.7428571428571424       
+18969           14           0.8902909067342256        3.9642857142857144        3.9571428571428577       
+19032           14           0.20269919668117425       3.75                      3.55                     
+19094           14           0.28209948146617486       3.392857142857143         3.2142857142857144       
+19133           14           0.3487143698317276        3.1785714285714284        3.1999999999999997       
+18936           13           0.3029853420144868        3.423076923076923         3.207692307692308        
+19081           13           0.21641911920797163       3.8076923076923075        3.9307692307692297       
+19405           13           0.29460686365559446       3.6153846153846154        3.63076923076923         
+19025           13           0.3956853316862356        3.1538461538461537        2.976923076923077        
+18947           12           1.2352293654574467        3.5416666666666665        3.641666666666666        
+18929           12           0.39366494145349046       3.7083333333333335        3.725                    
+19475           12           0.7460409472721562        3.6666666666666665        3.625                    
+19137           12           0.4939574282553009        3.125                     2.8083333333333336       
+19474           12           0.24087073810573134       3.8333333333333335        3.816666666666667        
+18073           11           0.9770921716227082        3.0454545454545454        2.8636363636363633       
+18931           10           0.1106018218964484        3.65                      3.4900000000000007       
+19126           10           0.24812222060619976       3.65                      3.59                     
+19034           10           0.518214588173305         3.6                       3.5                      
+19070           9            0.09675723496230153       3.0555555555555554        3.0222222222222217       
+19477           9            0.21898672326479363       3.2777777777777777        3.3666666666666663       
+18917           9            0.3498723102718876        3.611111111111111         3.566666666666666        
+19060           9            0.23880707973811882       3.7777777777777777        3.933333333333334        
+19043           9            0.1976021646827525        2.7777777777777777        3.0444444444444443       
+18915           9            0.399261223556222         3.3333333333333335        3.433333333333333        
+19333           8            0.36709622395217417       3.75                      3.8                      
+19085           8            0.33771230321001316       3.875                     3.7875                   
+18912           8            0.23741894405425817       3.75                      3.75                     
+19456           8            0.3022751051065242        3.25                      3.3124999999999996       
+19320           8            0.9075323811942279        3.125                     3.05                     
+19443           7            0.15928826902562104       3.2857142857142856        3.257142857142857        
+19012           7            0.4288298105604344        3.7142857142857144        3.542857142857143        
+19022           6            0.448480302934426         3.3333333333333335        3.4                      
+19112           6            0.513563087797995         3.5                       3.3666666666666667       
+19075           6            0.26477278283062433       3.5                       3.5000000000000004       
+19079           6            0.4208648867419482        2.75                      3.233333333333334        
+18054           6            1.3577357992343557        4.25                      4.05                     
+19074           5            0.33714928083449686       3.7                       3.6                      
+18977           5            1.943593112871346         4.0                       4.0                      
+19176           5            0.18327802877424695       3.7                       3.5800000000000005       
+19041           4            0.39131034346822313       3.625                     3.725                    
+19343           4            3.390106527940877         3.875                     3.4                      
+18949           4            0.3357897544918207        3.5                       3.2249999999999996       
+19066           4            0.1973949438977139        3.375                     3.2249999999999996       
+18074           4            1.695410748294553         4.0                       3.9                      
+19357           3            1.280416673749435         3.3333333333333335        3.733333333333333        
+18928           3            0.700323826278269         4.0                       3.9                      
+19486           3            1.0544316233668964        3.8333333333333335        4.066666666666666        
+19374           3            1.8461561811712013        3.6666666666666665        3.3000000000000003       
+19470           3            3.025355012507285         3.8333333333333335        3.9333333333333336       
+19442           2            1.3659940610945998        4.5                       3.8                      
+19383           2            0.4252923806776914        4.0                       3.6                      
+19409           2            0.457618563012592         3.75                      3.65                     
+18084           2            0.8720273290715452        4.0                       4.1                      
+18962           2            0.8716179947607616        4.0                       4.1                      
+18932           2            0.2121750483690847        3.0                       4.0                      
+19195           2            0.044890535734518844      3.5                       3.75                     
+19490           2            2.1017087678673683        3.5                       4.2                      
+19492           2            1.3568115507285416        3.75                      3.95                     
+19019           2            0.4955896119301846        4.0                       3.65                     
+19113           2            1.1191450136954622        2.25                      3.6500000000000004       
+19453           2            0.7075995257156054        4.5                       4.2                      
+18925           1            0.02463086376713795       4.5                       3.8                      
+19353           1            0.5613510625824387        3.5                       4.0                      
+18913           1            4.33228644935124          3.5                       3.8                      
+19421           1            3.8623440530241466        4.0                       3.8                      
+19331           1            0.2536342405224297        2.5                       3.6                      
+19395           1            0.8529619252972033        5.0                       3.3                      
+18979           1            0.17396751528905358       2.0                       3.3                      
+19423           1            1.4066542335888275        4.5                       3.7                      
+19437           1            1.9800017430646377        4.5                       3.3                      
+18076           1            2.1629246381612415        4.5                       3.7                      
+19092           1            0.13469989927776654       3.5                       4.3                      
+18911           1            1.804782299659124         4.5                       3.9                      
+18927           1            1.682760754429906         5.0                       3.9                      
+19086           1            1.2707242431282322        5.0                       3.2                      
+19450           1            1.7298859652201082        5.0                       3.8                      
+19548           1            3.030541326956495         3.5                       3.4                      
+19432           1            0.5382741587831432        3.5                       3.4                      
+19603           1            0.0671284349390665        3.0                       2.7                      
+19155           1            0.05652196050194878       3.5                       3.0                      
+19080           1            0.02912492537716572       2.5                       3.8                      
+19009           1            0.9372631022617645        5.0                       4.2                      
+19101           1            0.1492231349949658        3.5                       3.5                      
+18924           1            2.0278092732558926        2.5                       3.0                      
+19472           1            4.0863322440725405        5.0                       2.9                      
+19520           1            5.997802398027835         2.0                       4.0                      
+19436           1            1.9089573834616373        4.0                       4.3                      
+18946           1            0.7695585930025156        3.0                       4.0                      
+19375           1            2.774463523433293         4.0                       3.7                      
+19035           1            3.082984242738792         4.0                       3.6                      
+18984           1            0.15520091505601977       4.5                       3.7                      
+10426           1            0.37774280872548066       4.5                       3.3                      
+
+========== PEARSON CORRELATION ==========
+
+Pearson: 0.2988264713540248
+
+========== EXECUTION TIME ==========
+
+
+Number of postal codes: 226
+Execution time for result.collect(): 46.53 seconds
+nonedelizisi@192 task4 % ./run_q4_without.sh   
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/01 14:05:23 INFO SparkContext: Running Spark version 4.2.0
+26/12/01 14:05:23 INFO SparkContext: OS info Mac OS X, 26.6.2, aarch64
+26/12/01 14:05:23 INFO SparkContext: Java version 21.0.12.1
+26/12/01 14:05:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 14:05:23 INFO ResourceUtils: ==============================================================
+26/12/01 14:05:23 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/01 14:05:23 INFO ResourceUtils: ==============================================================
+26/12/01 14:05:23 INFO SparkContext: Submitted application: Query4_Without_Nearest_By
+26/12/01 14:05:23 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 14:05:23 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 14:05:23 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 14:05:23 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 14:05:23 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 14:05:23 INFO Utils: Successfully started service 'sparkDriver' on port 5050.
+26/12/01 14:05:23 INFO SparkEnv: Registering MapOutputTracker
+26/12/01 14:05:23 INFO SparkEnv: Registering BlockManagerMaster
+26/12/01 14:05:23 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 14:05:23 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 14:05:23 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 14:05:23 INFO DiskBlockManager: Created local directory at /private/var/folders/3r/76myhp6j3xn3486_h2qx0w3c0000gn/T/blockmgr-fff0de46-8ed2-44ae-a2a7-27bb9dd936cd
+26/12/01 14:05:23 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 14:05:24 INFO JettyUtils: Start Jetty 192.168.2.16:4040 for SparkUI
+26/12/01 14:05:24 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/01 14:05:24 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 14:05:24 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/01 14:05:24 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 14:05:24 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 14:05:24 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 14:05:24 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 14:05:24 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 14:05:24 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 14:05:24 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://192.168.2.16:7077...
+26/12/01 14:05:24 INFO TransportClientFactory: Successfully created connection to /192.168.2.16:7077 after 9 ms (0 ms spent in bootstraps)
+26/12/01 14:05:24 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261201140524-0002
+26/12/01 14:05:24 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201140524-0002/0 on worker-20261201135022-192.168.2.16-50496 (192.168.2.16:50496) with 1 core(s)
+26/12/01 14:05:24 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201140524-0002/0 on hostPort 192.168.2.16:50496 with 1 core(s), 2.0 GiB RAM
+26/12/01 14:05:24 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201140524-0002/1 on worker-20261201135022-192.168.2.16-50496 (192.168.2.16:50496) with 1 core(s)
+26/12/01 14:05:24 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201140524-0002/1 on hostPort 192.168.2.16:50496 with 1 core(s), 2.0 GiB RAM
+26/12/01 14:05:24 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201140524-0002/2 on worker-20261201135056-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 14:05:24 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201140524-0002/2 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 14:05:24 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201140524-0002/3 on worker-20261201135056-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 14:05:24 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201140524-0002/3 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 14:05:24 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 5051.
+26/12/01 14:05:24 INFO NettyBlockTransferService: Server created on 192.168.2.16:5051
+26/12/01 14:05:24 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/01 14:05:24 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 14:05:24 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5051 with 1048.8 MiB RAM, BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 14:05:24 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 14:05:24 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 14:05:24 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201140524-0002/0 is now RUNNING
+26/12/01 14:05:24 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201140524-0002/1 is now RUNNING
+26/12/01 14:05:24 INFO RollingEventLogFilesWriter: Logging events to file:/Users/nonedelizisi/ergasia_spark/spark-events/eventlog_v2_app-20261201140524-0002/events_1_app-20261201140524-0002.zstd
+26/12/01 14:05:25 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201140524-0002/3 is now RUNNING
+26/12/01 14:05:25 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201140524-0002/2 is now RUNNING
+26/12/01 14:05:25 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:50736) with ID 0, ResourceProfileId 0
+26/12/01 14:05:25 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5052 with 1048.8 MiB RAM, BlockManagerId(0, 192.168.2.16, 5052, None)
+26/12/01 14:05:25 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:50739) with ID 1, ResourceProfileId 0
+26/12/01 14:05:25 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5053 with 1048.8 MiB RAM, BlockManagerId(1, 192.168.2.16, 5053, None)
+26/12/01 14:05:39 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:45122) with ID 3, ResourceProfileId 0
+26/12/01 14:05:39 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:45136) with ID 2, ResourceProfileId 0
+26/12/01 14:05:39 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 1.0
+26/12/01 14:05:40 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5052 with 1048.8 MiB RAM, BlockManagerId(3, 192.168.2.3, 5052, None)
+26/12/01 14:05:40 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5051 with 1048.8 MiB RAM, BlockManagerId(2, 192.168.2.3, 5051, None)
+
+========== EXECUTION PLAN ==========
+
+== Physical Plan ==
+AdaptiveSparkPlan (49)
++- Sort (48)
+   +- Exchange (47)
+      +- BroadcastNestedLoopJoin Cross BuildRight (46)
+         :- HashAggregate (22)
+         :  +- Exchange (21)
+         :     +- HashAggregate (20)
+         :        +- HashAggregate (19)
+         :           +- HashAggregate (18)
+         :              +- Project (17)
+         :                 +- Filter (16)
+         :                    +- Window (15)
+         :                       +- WindowGroupLimit (14)
+         :                          +- Sort (13)
+         :                             +- Exchange (12)
+         :                                +- WindowGroupLimit (11)
+         :                                   +- Sort (10)
+         :                                      +- Project (9)
+         :                                         +- BroadcastNestedLoopJoin Cross BuildRight (8)
+         :                                            :- Project (3)
+         :                                            :  +- Filter (2)
+         :                                            :     +- Scan parquet  (1)
+         :                                            +- BroadcastExchange (7)
+         :                                               +- Project (6)
+         :                                                  +- Filter (5)
+         :                                                     +- Scan parquet  (4)
+         +- BroadcastExchange (45)
+            +- HashAggregate (44)
+               +- Exchange (43)
+                  +- HashAggregate (42)
+                     +- HashAggregate (41)
+                        +- HashAggregate (40)
+                           +- Project (39)
+                              +- Filter (38)
+                                 +- Window (37)
+                                    +- WindowGroupLimit (36)
+                                       +- Sort (35)
+                                          +- Exchange (34)
+                                             +- WindowGroupLimit (33)
+                                                +- Sort (32)
+                                                   +- Project (31)
+                                                      +- BroadcastNestedLoopJoin Cross BuildRight (30)
+                                                         :- Project (25)
+                                                         :  +- Filter (24)
+                                                         :     +- Scan parquet  (23)
+                                                         +- BroadcastExchange (29)
+                                                            +- Project (28)
+                                                               +- Filter (27)
+                                                                  +- Scan parquet  (26)
+
+
+(1) Scan parquet 
+Output [8]: [business_id#0, state#4, postal_code#5, latitude#6, longitude#7, stars#8, is_open#10, categories#12]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(is_open), IsNotNull(categories), EqualTo(state,PA), EqualTo(is_open,1), StringContains(categories,Restaurants), IsNotNull(latitude), IsNotNull(longitude), IsNotNull(stars), IsNotNull(postal_code), IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,state:string,postal_code:string,latitude:double,longitude:double,stars:double,is_open:int,categories:string>
+
+(2) Filter
+Input [8]: [business_id#0, state#4, postal_code#5, latitude#6, longitude#7, stars#8, is_open#10, categories#12]
+Condition : ((((((((((isnotnull(state#4) AND isnotnull(is_open#10)) AND isnotnull(categories#12)) AND (state#4 = PA)) AND (is_open#10 = 1)) AND Contains(categories#12, Restaurants)) AND isnotnull(latitude#6)) AND isnotnull(longitude#7)) AND isnotnull(stars#8)) AND isnotnull(postal_code#5)) AND isnotnull(business_id#0))
+
+(3) Project
+Output [5]: [business_id#0, postal_code#5, latitude#6, longitude#7, stars#8]
+Input [8]: [business_id#0, state#4, postal_code#5, latitude#6, longitude#7, stars#8, is_open#10, categories#12]
+
+(4) Scan parquet 
+Output [8]: [business_id#178, state#182, postal_code#183, latitude#184, longitude#185, stars#186, is_open#188, categories#190]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(is_open), IsNotNull(categories), EqualTo(state,PA), EqualTo(is_open,1), StringContains(categories,Restaurants), IsNotNull(latitude), IsNotNull(longitude), IsNotNull(stars), IsNotNull(postal_code), IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,state:string,postal_code:string,latitude:double,longitude:double,stars:double,is_open:int,categories:string>
+
+(5) Filter
+Input [8]: [business_id#178, state#182, postal_code#183, latitude#184, longitude#185, stars#186, is_open#188, categories#190]
+Condition : ((((((((((isnotnull(state#182) AND isnotnull(is_open#188)) AND isnotnull(categories#190)) AND (state#182 = PA)) AND (is_open#188 = 1)) AND Contains(categories#190, Restaurants)) AND isnotnull(latitude#184)) AND isnotnull(longitude#185)) AND isnotnull(stars#186)) AND isnotnull(postal_code#183)) AND isnotnull(business_id#178))
+
+(6) Project
+Output [4]: [business_id#178, latitude#184, longitude#185, stars#186]
+Input [8]: [business_id#178, state#182, postal_code#183, latitude#184, longitude#185, stars#186, is_open#188, categories#190]
+
+(7) BroadcastExchange
+Input [4]: [business_id#178, latitude#184, longitude#185, stars#186]
+Arguments: IdentityBroadcastMode, [plan_id=137]
+
+(8) BroadcastNestedLoopJoin
+Join type: Cross
+Join condition: NOT (business_id#0 = business_id#178)
+
+(9) Project
+Output [6]: [business_id#0, postal_code#5, stars#8, business_id#178 AS neighbor_id#165, stars#186 AS neighbor_stars#166, (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#184 - latitude#6)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#6)) * COS(RADIANS(latitude#184))) * pow(SIN((RADIANS((longitude#185 - longitude#7)) / 2.0)), 2.0)))))) AS distance_km#167]
+Input [9]: [business_id#0, postal_code#5, latitude#6, longitude#7, stars#8, business_id#178, latitude#184, longitude#185, stars#186]
+
+(10) Sort
+Input [6]: [business_id#0, postal_code#5, stars#8, neighbor_id#165, neighbor_stars#166, distance_km#167]
+Arguments: [business_id#0 ASC NULLS FIRST, distance_km#167 ASC NULLS FIRST, neighbor_id#165 ASC NULLS FIRST], false, 0
+
+(11) WindowGroupLimit
+Input [6]: [business_id#0, postal_code#5, stars#8, neighbor_id#165, neighbor_stars#166, distance_km#167]
+Arguments: [business_id#0], [distance_km#167 ASC NULLS FIRST, neighbor_id#165 ASC NULLS FIRST], row_number(), 5, Partial
+
+(12) Exchange
+Input [6]: [business_id#0, postal_code#5, stars#8, neighbor_id#165, neighbor_stars#166, distance_km#167]
+Arguments: hashpartitioning(business_id#0, 200), ENSURE_REQUIREMENTS, [plan_id=144]
+
+(13) Sort
+Input [6]: [business_id#0, postal_code#5, stars#8, neighbor_id#165, neighbor_stars#166, distance_km#167]
+Arguments: [business_id#0 ASC NULLS FIRST, distance_km#167 ASC NULLS FIRST, neighbor_id#165 ASC NULLS FIRST], false, 0
+
+(14) WindowGroupLimit
+Input [6]: [business_id#0, postal_code#5, stars#8, neighbor_id#165, neighbor_stars#166, distance_km#167]
+Arguments: [business_id#0], [distance_km#167 ASC NULLS FIRST, neighbor_id#165 ASC NULLS FIRST], row_number(), 5, Final
+
+(15) Window
+Input [6]: [business_id#0, postal_code#5, stars#8, neighbor_id#165, neighbor_stars#166, distance_km#167]
+Arguments: [row_number() windowspecdefinition(business_id#0, distance_km#167 ASC NULLS FIRST, neighbor_id#165 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#149], [business_id#0], [distance_km#167 ASC NULLS FIRST, neighbor_id#165 ASC NULLS FIRST]
+
+(16) Filter
+Input [7]: [business_id#0, postal_code#5, stars#8, neighbor_id#165, neighbor_stars#166, distance_km#167, rn#149]
+Condition : (rn#149 <= 5)
+
+(17) Project
+Output [5]: [business_id#0, postal_code#5, stars#8, neighbor_stars#166, distance_km#167]
+Input [7]: [business_id#0, postal_code#5, stars#8, neighbor_id#165, neighbor_stars#166, distance_km#167, rn#149]
+
+(18) HashAggregate
+Input [5]: [business_id#0, postal_code#5, stars#8, neighbor_stars#166, distance_km#167]
+Keys [2]: [business_id#0, postal_code#5]
+Functions [3]: [partial_max(stars#8), partial_avg(distance_km#167), partial_avg(neighbor_stars#166)]
+Aggregate Attributes [5]: [max#308, sum#309, count#310L, sum#311, count#312L]
+Results [7]: [business_id#0, postal_code#5, max#313, sum#314, count#315L, sum#316, count#317L]
+
+(19) HashAggregate
+Input [7]: [business_id#0, postal_code#5, max#313, sum#314, count#315L, sum#316, count#317L]
+Keys [2]: [business_id#0, postal_code#5]
+Functions [3]: [max(stars#8), avg(distance_km#167), avg(neighbor_stars#166)]
+Aggregate Attributes [3]: [max(stars#8)#193, avg(distance_km#167)#194, avg(neighbor_stars#166)#195]
+Results [4]: [postal_code#5, max(stars#8)#193 AS stars#145, avg(distance_km#167)#194 AS avg_nn_distance_km#146, avg(neighbor_stars#166)#195 AS avg_nn_stars#147]
+
+(20) HashAggregate
+Input [4]: [postal_code#5, stars#145, avg_nn_distance_km#146, avg_nn_stars#147]
+Keys [1]: [postal_code#5]
+Functions [4]: [partial_count(1), partial_avg(avg_nn_distance_km#146), partial_avg(stars#145), partial_avg(avg_nn_stars#147)]
+Aggregate Attributes [7]: [count#294L, sum#295, count#296L, sum#297, count#298L, sum#299, count#300L]
+Results [8]: [postal_code#5, count#301L, sum#302, count#303L, sum#304, count#305L, sum#306, count#307L]
+
+(21) Exchange
+Input [8]: [postal_code#5, count#301L, sum#302, count#303L, sum#304, count#305L, sum#306, count#307L]
+Arguments: hashpartitioning(postal_code#5, 200), ENSURE_REQUIREMENTS, [plan_id=154]
+
+(22) HashAggregate
+Input [8]: [postal_code#5, count#301L, sum#302, count#303L, sum#304, count#305L, sum#306, count#307L]
+Keys [1]: [postal_code#5]
+Functions [4]: [count(1), avg(avg_nn_distance_km#146), avg(stars#145), avg(avg_nn_stars#147)]
+Aggregate Attributes [4]: [count(1)#269L, avg(avg_nn_distance_km#146)#270, avg(stars#145)#271, avg(avg_nn_stars#147)#272]
+Results [5]: [postal_code#5, count(1)#269L AS restaurant_count#134L, avg(avg_nn_distance_km#146)#270 AS avg_nn_distance_km#135, avg(stars#145)#271 AS avg_stars#136, avg(avg_nn_stars#147)#272 AS avg_nn_stars#137]
+
+(23) Scan parquet 
+Output [8]: [business_id#255, state#259, postal_code#260, latitude#261, longitude#262, stars#263, is_open#265, categories#267]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(is_open), IsNotNull(categories), EqualTo(state,PA), EqualTo(is_open,1), StringContains(categories,Restaurants), IsNotNull(latitude), IsNotNull(longitude), IsNotNull(stars), IsNotNull(postal_code), IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,state:string,postal_code:string,latitude:double,longitude:double,stars:double,is_open:int,categories:string>
+
+(24) Filter
+Input [8]: [business_id#255, state#259, postal_code#260, latitude#261, longitude#262, stars#263, is_open#265, categories#267]
+Condition : ((((((((((isnotnull(state#259) AND isnotnull(is_open#265)) AND isnotnull(categories#267)) AND (state#259 = PA)) AND (is_open#265 = 1)) AND Contains(categories#267, Restaurants)) AND isnotnull(latitude#261)) AND isnotnull(longitude#262)) AND isnotnull(stars#263)) AND isnotnull(postal_code#260)) AND isnotnull(business_id#255))
+
+(25) Project
+Output [5]: [business_id#255, postal_code#260, latitude#261, longitude#262, stars#263]
+Input [8]: [business_id#255, state#259, postal_code#260, latitude#261, longitude#262, stars#263, is_open#265, categories#267]
+
+(26) Scan parquet 
+Output [8]: [business_id#236, state#240, postal_code#241, latitude#242, longitude#243, stars#244, is_open#246, categories#248]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(is_open), IsNotNull(categories), EqualTo(state,PA), EqualTo(is_open,1), StringContains(categories,Restaurants), IsNotNull(latitude), IsNotNull(longitude), IsNotNull(stars), IsNotNull(postal_code), IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,state:string,postal_code:string,latitude:double,longitude:double,stars:double,is_open:int,categories:string>
+
+(27) Filter
+Input [8]: [business_id#236, state#240, postal_code#241, latitude#242, longitude#243, stars#244, is_open#246, categories#248]
+Condition : ((((((((((isnotnull(state#240) AND isnotnull(is_open#246)) AND isnotnull(categories#248)) AND (state#240 = PA)) AND (is_open#246 = 1)) AND Contains(categories#248, Restaurants)) AND isnotnull(latitude#242)) AND isnotnull(longitude#243)) AND isnotnull(stars#244)) AND isnotnull(postal_code#241)) AND isnotnull(business_id#236))
+
+(28) Project
+Output [4]: [business_id#236, latitude#242, longitude#243, stars#244]
+Input [8]: [business_id#236, state#240, postal_code#241, latitude#242, longitude#243, stars#244, is_open#246, categories#248]
+
+(29) BroadcastExchange
+Input [4]: [business_id#236, latitude#242, longitude#243, stars#244]
+Arguments: IdentityBroadcastMode, [plan_id=156]
+
+(30) BroadcastNestedLoopJoin
+Join type: Cross
+Join condition: NOT (business_id#255 = business_id#236)
+
+(31) Project
+Output [6]: [business_id#255, postal_code#260, stars#263, business_id#236 AS neighbor_id#223, stars#244 AS neighbor_stars#224, (12742.0 * ASIN(SQRT((pow(SIN((RADIANS((latitude#242 - latitude#261)) / 2.0)), 2.0) + ((COS(RADIANS(latitude#261)) * COS(RADIANS(latitude#242))) * pow(SIN((RADIANS((longitude#243 - longitude#262)) / 2.0)), 2.0)))))) AS distance_km#225]
+Input [9]: [business_id#255, postal_code#260, latitude#261, longitude#262, stars#263, business_id#236, latitude#242, longitude#243, stars#244]
+
+(32) Sort
+Input [6]: [business_id#255, postal_code#260, stars#263, neighbor_id#223, neighbor_stars#224, distance_km#225]
+Arguments: [business_id#255 ASC NULLS FIRST, distance_km#225 ASC NULLS FIRST, neighbor_id#223 ASC NULLS FIRST], false, 0
+
+(33) WindowGroupLimit
+Input [6]: [business_id#255, postal_code#260, stars#263, neighbor_id#223, neighbor_stars#224, distance_km#225]
+Arguments: [business_id#255], [distance_km#225 ASC NULLS FIRST, neighbor_id#223 ASC NULLS FIRST], row_number(), 5, Partial
+
+(34) Exchange
+Input [6]: [business_id#255, postal_code#260, stars#263, neighbor_id#223, neighbor_stars#224, distance_km#225]
+Arguments: hashpartitioning(business_id#255, 200), ENSURE_REQUIREMENTS, [plan_id=163]
+
+(35) Sort
+Input [6]: [business_id#255, postal_code#260, stars#263, neighbor_id#223, neighbor_stars#224, distance_km#225]
+Arguments: [business_id#255 ASC NULLS FIRST, distance_km#225 ASC NULLS FIRST, neighbor_id#223 ASC NULLS FIRST], false, 0
+
+(36) WindowGroupLimit
+Input [6]: [business_id#255, postal_code#260, stars#263, neighbor_id#223, neighbor_stars#224, distance_km#225]
+Arguments: [business_id#255], [distance_km#225 ASC NULLS FIRST, neighbor_id#223 ASC NULLS FIRST], row_number(), 5, Final
+
+(37) Window
+Input [6]: [business_id#255, postal_code#260, stars#263, neighbor_id#223, neighbor_stars#224, distance_km#225]
+Arguments: [row_number() windowspecdefinition(business_id#255, distance_km#225 ASC NULLS FIRST, neighbor_id#223 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#207], [business_id#255], [distance_km#225 ASC NULLS FIRST, neighbor_id#223 ASC NULLS FIRST]
+
+(38) Filter
+Input [7]: [business_id#255, postal_code#260, stars#263, neighbor_id#223, neighbor_stars#224, distance_km#225, rn#207]
+Condition : (rn#207 <= 5)
+
+(39) Project
+Output [4]: [business_id#255, postal_code#260, stars#263, neighbor_stars#224]
+Input [7]: [business_id#255, postal_code#260, stars#263, neighbor_id#223, neighbor_stars#224, distance_km#225, rn#207]
+
+(40) HashAggregate
+Input [4]: [business_id#255, postal_code#260, stars#263, neighbor_stars#224]
+Keys [2]: [business_id#255, postal_code#260]
+Functions [2]: [partial_max(stars#263), partial_avg(neighbor_stars#224)]
+Aggregate Attributes [3]: [max#330, sum#331, count#332L]
+Results [5]: [business_id#255, postal_code#260, max#333, sum#334, count#335L]
+
+(41) HashAggregate
+Input [5]: [business_id#255, postal_code#260, max#333, sum#334, count#335L]
+Keys [2]: [business_id#255, postal_code#260]
+Functions [2]: [max(stars#263), avg(neighbor_stars#224)]
+Aggregate Attributes [2]: [max(stars#263)#251, avg(neighbor_stars#224)#253]
+Results [2]: [max(stars#263)#251 AS stars#203, avg(neighbor_stars#224)#253 AS avg_nn_stars#205]
+
+(42) HashAggregate
+Input [2]: [stars#203, avg_nn_stars#205]
+Keys: []
+Functions [1]: [partial_corr(stars#203, avg_nn_stars#205)]
+Aggregate Attributes [6]: [n#273, xAvg#274, yAvg#275, ck#276, xMk#277, yMk#278]
+Results [6]: [n#279, xAvg#280, yAvg#281, ck#282, xMk#283, yMk#284]
+
+(43) Exchange
+Input [6]: [n#279, xAvg#280, yAvg#281, ck#282, xMk#283, yMk#284]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=173]
+
+(44) HashAggregate
+Input [6]: [n#279, xAvg#280, yAvg#281, ck#282, xMk#283, yMk#284]
+Keys: []
+Functions [1]: [corr(stars#203, avg_nn_stars#205)]
+Aggregate Attributes [1]: [corr(stars#203, avg_nn_stars#205)#285]
+Results [1]: [corr(stars#203, avg_nn_stars#205)#285 AS pearson_correlation#138]
+
+(45) BroadcastExchange
+Input [1]: [pearson_correlation#138]
+Arguments: IdentityBroadcastMode, [plan_id=176]
+
+(46) BroadcastNestedLoopJoin
+Join type: Cross
+Join condition: None
+
+(47) Exchange
+Input [6]: [postal_code#5, restaurant_count#134L, avg_nn_distance_km#135, avg_stars#136, avg_nn_stars#137, pearson_correlation#138]
+Arguments: rangepartitioning(restaurant_count#134L DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=179]
+
+(48) Sort
+Input [6]: [postal_code#5, restaurant_count#134L, avg_nn_distance_km#135, avg_stars#136, avg_nn_stars#137, pearson_correlation#138]
+Arguments: [restaurant_count#134L DESC NULLS LAST], true, 0
+
+(49) AdaptiveSparkPlan
+Output [6]: [postal_code#5, restaurant_count#134L, avg_nn_distance_km#135, avg_stars#136, avg_nn_stars#137, pearson_correlation#138]
+Arguments: isFinalPlan=false
+
+
+
+========== QUERY 4 WITHOUT NEAREST BY ==========
+
+postal_code     count        avg_dist_km               avg_stars                 avg_neighbor_stars       
+----------------------------------------------------------------------------------------------------
+19107           323          0.04361345835667434       3.764705882352941         3.7681114551083597       
+19147           260          0.07910599924062194       3.9673076923076924        3.9307692307692315       
+19104           247          0.0928249308936083        3.574898785425101         3.595546558704454        
+19103           240          0.05465088051817822       3.810416666666667         3.8008333333333337       
+19148           181          0.12800521785235858       3.712707182320442         3.697237569060774        
+19106           139          0.07232872912785152       3.762589928057554         3.7309352517985612       
+19123           130          0.09437416749761766       3.7807692307692307        3.8761538461538443       
+19020           119          0.3557011139518965        3.2983193277310923        3.244537815126051        
+19406           116          0.21432710641619798       3.310344827586207         3.279310344827586        
+19102           105          0.053158021742788636      3.557142857142857         3.627619047619047        
+19130           105          0.12013572778978128       3.876190476190476         3.8580952380952396       
+19380           96           0.3444114416728985        3.609375                  3.587499999999999        
+19145           96           0.1483105969295213        3.6927083333333335        3.7114583333333324       
+19146           95           0.1440807922230446        3.836842105263158         3.903157894736842        
+19125           95           0.14594529550286825       3.963157894736842         3.8957894736842094       
+19382           91           0.4406798352047589        3.5824175824175826        3.6087912087912084       
+18901           91           0.2857776897204649        3.631868131868132         3.6648351648351642       
+19063           90           0.26971646933432797       3.6944444444444446        3.658888888888889        
+19446           90           0.25018967623718225       3.6333333333333333        3.592222222222221        
+19401           88           0.23099687990911566       3.6761363636363638        3.632954545454545        
+19460           85           0.328696022977755         3.488235294117647         3.5105882352941173       
+19464           84           0.4490235111436392        3.3988095238095237        3.3035714285714293       
+19341           84           0.20738291161920175       3.3511904761904763        3.320238095238095        
+19047           82           0.347731108844975         3.3719512195121952        3.439024390243905        
+19067           82           0.34237628685653665       3.591463414634146         3.5378048780487807       
+19087           77           0.1741606938190722        3.7012987012987013        3.702597402597403        
+19149           76           0.1526905613768569        3.210526315789474         3.1671052631578944       
+19403           74           0.3685706868978026        3.574324324324324         3.5527027027027023       
+19355           73           0.31068296720960886       3.6301369863013697        3.6027397260273974       
+19134           73           0.2409506464783347        3.5684931506849313        3.478082191780821        
+19128           72           0.2133547433861927        3.5416666666666665        3.556944444444445        
+19143           72           0.17323394415036886       3.6527777777777777        3.6472222222222217       
+18974           71           0.39216421011117863       3.464788732394366         3.411267605633803        
+19428           71           0.2273671439927984        3.5140845070422535        3.487323943661971        
+19082           70           0.18013820273018916       3.45                      3.5100000000000002       
+19120           70           0.21807927896478896       3.2642857142857142        3.3314285714285714       
+19053           70           0.31957007108760405       3.407142857142857         3.401428571428571        
+19122           69           0.12405653826933821       3.891304347826087         3.959420289855073        
+19003           69           0.10958473806388076       3.7971014492753623        3.8391304347826094       
+19153           68           0.18859738183349933       2.7720588235294117        2.8220588235294124       
+18940           66           0.3131298266200466        3.6666666666666665        3.628787878787879        
+19335           65           0.3697542503398658        3.4923076923076923        3.4753846153846144       
+19114           65           0.2577245450039933        3.2846153846153845        3.2615384615384615       
+19348           64           0.4356032584744173        3.734375                  3.7093749999999996       
+19090           64           0.20581893353760047       3.265625                  3.1703124999999996       
+19064           64           0.21945096011946683       3.2734375                 3.2390625                
+19426           62           0.4214789864198046        3.6048387096774195        3.670967741935485        
+19468           62           0.2982156730797253        3.4516129032258065        3.496774193548387        
+19454           62           0.23527225289064743       3.403225806451613         3.47258064516129         
+19002           59           0.13439042911691482       3.7457627118644066        3.6644067796610167       
+19111           58           0.23937274879947298       3.1551724137931036        3.0206896551724127       
+19124           56           0.3563314058232176        3.0357142857142856        3.126785714285714        
+19083           56           0.20120536250338103       3.625                     3.589285714285714        
+19342           55           0.4089990582113232        3.6                       3.476363636363634        
+18938           54           0.23737310272664905       3.6481481481481484        3.7537037037037035       
+19127           53           0.08302092541257886       3.8962264150943398        3.8452830188679243       
+19010           53           0.12323914418935408       3.660377358490566         3.6792452830188678       
+19135           53           0.21789073062255843       3.2735849056603774        3.247169811320756        
+19115           52           0.13911047630333756       3.3653846153846154        3.371153846153847        
+19140           51           0.2553959779422975        3.323529411764706         3.2294117647058833       
+19144           51           0.25221645815266364       3.196078431372549         3.2098039215686267       
+19038           50           0.24036779288235585       3.74                      3.662000000000001        
+19116           50           0.24275949018090198       3.56                      3.590000000000001        
+18966           49           0.31718811024686344       3.663265306122449         3.7020408163265306       
+19026           49           0.22140453714351374       3.663265306122449         3.683673469387755        
+19044           47           0.29273025496313093       3.3617021276595747        3.419148936170213        
+19131           47           0.3087237505055854        2.8191489361702127        2.9127659574468088       
+19046           44           0.2024265341023912        3.602272727272727         3.6659090909090906       
+19136           43           0.30918920657186233       3.4651162790697674        3.444186046511627        
+19152           43           0.20908202740100662       3.4186046511627906        3.3720930232558146       
+18976           42           0.24899626360704175       3.5                       3.488095238095238        
+19073           41           0.3002636644631782        3.597560975609756         3.4975609756097557       
+19139           39           0.20398574855325927       3.230769230769231         3.4                      
+19151           38           0.20559729193384776       2.9078947368421053        3.0184210526315787       
+19118           38           0.20127724648668235       3.710526315789474         3.7789473684210524       
+19014           37           0.2760693816722069        3.5405405405405403        3.5081081081081082       
+19061           37           0.3526551507881417        3.4324324324324325        3.3756756756756756       
+19422           37           0.43287821229235146       3.5                       3.575675675675676        
+19001           36           0.24383035955058485       3.5                       3.5444444444444447       
+19040           36           0.22275072756048223       3.888888888888889         3.7999999999999994       
+19018           36           0.283659411495067         3.4166666666666665        3.291666666666666        
+19007           36           0.47498867542017664       3.5277777777777777        3.6222222222222222       
+19008           35           0.22389510881657418       3.3857142857142857        3.4428571428571426       
+19121           34           0.18481473197333861       3.323529411764706         3.391176470588235        
+19050           34           0.29513236921233377       3.3529411764705883        3.276470588235294        
+19004           33           0.26441246436332616       3.4242424242424243        3.3666666666666667       
+19006           33           0.35367522344056296       3.6515151515151514        3.575757575757576        
+19033           32           0.18902321479513604       3.65625                   3.5593750000000006       
+19027           31           0.1971679848408187        3.7903225806451615        3.8774193548387097       
+19312           30           0.17370801382135304       3.7666666666666666        3.706666666666668        
+19030           30           0.22928380248075472       3.3833333333333333        3.356666666666667        
+19057           30           0.3844797610797712        3.65                      3.4866666666666664       
+18964           30           0.29341094710671817       3.533333333333333         3.4433333333333334       
+19119           30           0.1953200921849119        3.816666666666667         3.8633333333333337       
+19301           29           0.2422627597960326        3.6724137931034484        3.5620689655172413       
+19438           29           0.6813038045229616        3.6206896551724137        3.513793103448276        
+18944           29           0.9782007502863503        3.689655172413793         3.6965517241379313       
+19015           28           0.16502391545875406       3.0                       2.857142857142857        
+19056           28           0.2594991251736846        3.0535714285714284        3.282142857142857        
+19132           27           0.3018230780213966        3.1481481481481484        3.0555555555555562       
+19150           27           0.18774433881369282       3.0185185185185186        2.892592592592593        
+19142           27           0.2790739179654199        3.2962962962962963        3.392592592592593        
+18914           26           0.5304035794719917        3.5961538461538463        3.5423076923076926       
+19462           26           0.32076284549066203       3.25                      3.115384615384616        
+19154           26           0.2737390305140468        3.019230769230769         2.919230769230769        
+19440           25           0.3563919727039586        3.68                      3.816                    
+18951           24           0.48995750164912866       3.9791666666666665        4.158333333333333        
+18954           24           0.15639252094467673       3.6666666666666665        3.6291666666666664       
+19512           23           0.3101564176025292        3.891304347826087         3.7869565217391297       
+19465           23           0.7577146488223804        3.6956521739130435        3.6304347826086962       
+19013           23           0.502434324972702         3.347826086956522         3.313043478260869        
+19036           22           0.33558685472510397       3.4318181818181817        3.3590909090909093       
+19141           22           0.327839679277347         2.8863636363636362        3.0090909090909093       
+19138           20           0.22003209460555043       2.95                      2.9549999999999996       
+19425           20           0.5512914569587153        3.8                       3.7449999999999997       
+19072           19           0.13388570613981593       3.763157894736842         3.78421052631579         
+19129           18           0.21815687219161328       3.5555555555555554        3.4722222222222228       
+19473           18           0.631561626175889         3.6944444444444446        3.688888888888889        
+19055           18           0.28359889669363075       3.1944444444444446        3.244444444444444        
+19317           18           0.548995403429085         3.6666666666666665        3.677777777777777        
+19023           18           0.40210049805954107       3.4722222222222223        3.411111111111112        
+19076           17           0.12955623354536613       3.6176470588235294        3.564705882352942        
+19525           16           0.6148364684609995        2.8125                    2.9375                   
+19029           16           0.3653051858190749        3.84375                   3.975                    
+19095           15           0.33945651770934304       2.933333333333333         2.873333333333333        
+18902           15           0.30775266036113086       3.9                       3.3866666666666663       
+19078           15           0.3563251834569757        3.533333333333333         3.513333333333333        
+19444           15           0.19911388061975513       3.8                       3.8400000000000003       
+19096           15           0.1917718019581599        3.7                       3.4666666666666663       
+19021           15           0.3823486039328127        3.6666666666666665        3.686666666666667        
+19311           14           1.1367118224465735        3.25                      3.4285714285714284       
+19054           14           0.49813762985959864       3.7857142857142856        3.7214285714285715       
+19372           14           0.24125937635084851       2.9642857142857144        3.1142857142857143       
+19031           14           0.19106083954022668       3.4285714285714284        3.442857142857143        
+18960           14           1.151519711073769         3.75                      3.7428571428571424       
+18969           14           0.8902909067342256        3.9642857142857144        3.9571428571428577       
+19032           14           0.20269919668117428       3.75                      3.6357142857142852       
+19094           14           0.28209948146617486       3.392857142857143         3.2142857142857144       
+19133           14           0.3487143698317276        3.1785714285714284        3.1999999999999997       
+18936           13           0.3029853420144868        3.423076923076923         3.207692307692308        
+19081           13           0.21641911920797163       3.8076923076923075        3.9307692307692297       
+19405           13           0.29460686365559446       3.6153846153846154        3.63076923076923         
+19025           13           0.3956853316862356        3.1538461538461537        2.976923076923077        
+18947           12           1.2352293654574467        3.5416666666666665        3.641666666666666        
+18929           12           0.39366494145349046       3.7083333333333335        3.725                    
+19475           12           0.7460409472721562        3.6666666666666665        3.625                    
+19137           12           0.4939574282553009        3.125                     2.8083333333333336       
+19474           12           0.24087073810573134       3.8333333333333335        3.816666666666667        
+18073           11           0.9770921716227082        3.0454545454545454        2.8636363636363633       
+18931           10           0.1106018218964484        3.65                      3.4900000000000007       
+19126           10           0.24812222060619976       3.65                      3.56                     
+19034           10           0.518214588173305         3.6                       3.5                      
+19070           9            0.09675723496230153       3.0555555555555554        3.011111111111111        
+19477           9            0.21898672326479363       3.2777777777777777        3.3666666666666663       
+18917           9            0.34987231027188753       3.611111111111111         3.566666666666666        
+19060           9            0.23880707973811882       3.7777777777777777        3.933333333333334        
+19043           9            0.1976021646827525        2.7777777777777777        3.0444444444444443       
+18915           9            0.399261223556222         3.3333333333333335        3.4                      
+19333           8            0.36709622395217417       3.75                      3.8                      
+19085           8            0.33771230321001316       3.875                     3.7875                   
+18912           8            0.23741894405425817       3.75                      3.75                     
+19456           8            0.3022751051065242        3.25                      3.3124999999999996       
+19320           8            0.9075323811942279        3.125                     3.05                     
+19443           7            0.15928826902562104       3.2857142857142856        3.257142857142857        
+19012           7            0.4288298105604344        3.7142857142857144        3.542857142857143        
+19022           6            0.448480302934426         3.3333333333333335        3.4                      
+19112           6            0.513563087797995         3.5                       3.3666666666666667       
+19075           6            0.26477278283062433       3.5                       3.5000000000000004       
+19079           6            0.4208648867419482        2.75                      3.233333333333334        
+18054           6            1.3577357992343557        4.25                      4.05                     
+19074           5            0.33714928083449686       3.7                       3.6                      
+18977           5            1.943593112871346         4.0                       4.0                      
+19176           5            0.18327802877424695       3.7                       3.5800000000000005       
+19041           4            0.39131034346822313       3.625                     3.725                    
+19343           4            3.390106527940877         3.875                     3.4                      
+18949           4            0.3357897544918207        3.5                       3.2249999999999996       
+19066           4            0.1973949438977139        3.375                     3.2249999999999996       
+18074           4            1.695410748294553         4.0                       3.9                      
+19357           3            1.280416673749435         3.3333333333333335        3.733333333333333        
+18928           3            0.700323826278269         4.0                       3.9                      
+19486           3            1.0544316233668964        3.8333333333333335        4.066666666666666        
+19374           3            1.8461561811712013        3.6666666666666665        3.3000000000000003       
+19470           3            3.025355012507285         3.8333333333333335        3.9333333333333336       
+19442           2            1.3659940610945998        4.5                       3.8                      
+19383           2            0.4252923806776914        4.0                       3.6                      
+19409           2            0.457618563012592         3.75                      3.65                     
+18084           2            0.8720273290715452        4.0                       4.1                      
+18962           2            0.8716179947607616        4.0                       4.1                      
+18932           2            0.2121750483690847        3.0                       4.1                      
+19195           2            0.044890535734518844      3.5                       3.75                     
+19490           2            2.1017087678673683        3.5                       4.2                      
+19492           2            1.3568115507285416        3.75                      3.95                     
+19019           2            0.4955896119301846        4.0                       3.5999999999999996       
+19113           2            1.1191450136954622        2.25                      3.6500000000000004       
+19453           2            0.7075995257156054        4.5                       4.2                      
+18925           1            0.024630863767137946      4.5                       3.8                      
+19353           1            0.5613510625824387        3.5                       4.0                      
+18913           1            4.33228644935124          3.5                       3.8                      
+19421           1            3.8623440530241466        4.0                       3.8                      
+19331           1            0.2536342405224297        2.5                       3.6                      
+19395           1            0.8529619252972033        5.0                       3.3                      
+18979           1            0.17396751528905358       2.0                       3.3                      
+19423           1            1.4066542335888275        4.5                       3.7                      
+19437           1            1.9800017430646377        4.5                       3.3                      
+18076           1            2.1629246381612415        4.5                       3.7                      
+19092           1            0.13469989927776654       3.5                       4.3                      
+18911           1            1.804782299659124         4.5                       3.9                      
+18927           1            1.682760754429906         5.0                       3.9                      
+19086           1            1.2707242431282322        5.0                       3.2                      
+19450           1            1.7298859652201082        5.0                       3.8                      
+19548           1            3.030541326956495         3.5                       3.4                      
+19432           1            0.5382741587831432        3.5                       3.4                      
+19603           1            0.0671284349390665        3.0                       2.7                      
+19155           1            0.05652196050194878       3.5                       3.0                      
+19080           1            0.02912492537716572       2.5                       3.8                      
+19009           1            0.9372631022617645        5.0                       4.2                      
+19101           1            0.1492231349949658        3.5                       3.5                      
+18924           1            2.0278092732558926        2.5                       3.0                      
+19472           1            4.0863322440725405        5.0                       2.9                      
+19520           1            5.997802398027835         2.0                       4.0                      
+19436           1            1.9089573834616373        4.0                       4.3                      
+18946           1            0.7695585930025156        3.0                       4.0                      
+19375           1            2.774463523433293         4.0                       3.7                      
+19035           1            3.082984242738792         4.0                       3.6                      
+18984           1            0.15520091505601977       4.5                       3.7                      
+10426           1            0.37774280872548066       4.5                       3.3                      
+
+========== PEARSON CORRELATION ==========
+
+Pearson: 0.2985619691006772
+
+========== EXECUTION TIME ==========
+
+
+Number of postal codes: 226
+Execution time for result.collect(): 63.40 seconds
+

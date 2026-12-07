@@ -1,0 +1,996 @@
+Last login: Tue Dec  1 12:44:33 on ttys000
+nonedelizisi@192 ~ % cd ergasia_spark/src/task2
+nonedelizisi@192 task2 % ls
+query2df.py	query2sql.py	run_q2_df.sh	run_q2_sql.sh
+nonedelizisi@192 task2 % chmod +x run_q2_sql.sh
+nonedelizisi@192 task2 % ./run_q2_sql.sh
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/01 12:53:56 INFO SparkContext: Running Spark version 4.2.0
+26/12/01 12:53:56 INFO SparkContext: OS info Mac OS X, 26.6.2, aarch64
+26/12/01 12:53:56 INFO SparkContext: Java version 21.0.12.1
+26/12/01 12:53:56 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 12:53:56 INFO ResourceUtils: ==============================================================
+26/12/01 12:53:56 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/01 12:53:56 INFO ResourceUtils: ==============================================================
+26/12/01 12:53:56 INFO SparkContext: Submitted application: Query2_SQL
+26/12/01 12:53:56 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 12:53:56 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 12:53:56 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 12:53:56 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 12:53:56 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 12:53:57 INFO Utils: Successfully started service 'sparkDriver' on port 5050.
+26/12/01 12:53:57 INFO SparkEnv: Registering MapOutputTracker
+26/12/01 12:53:57 INFO SparkEnv: Registering BlockManagerMaster
+26/12/01 12:53:57 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 12:53:57 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 12:53:57 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 12:53:57 INFO DiskBlockManager: Created local directory at /private/var/folders/3r/76myhp6j3xn3486_h2qx0w3c0000gn/T/blockmgr-c0c6a2de-94d1-4778-b16b-a42a4d85169a
+26/12/01 12:53:57 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 12:53:57 INFO JettyUtils: Start Jetty 192.168.2.16:4040 for SparkUI
+26/12/01 12:53:57 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/01 12:53:57 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 12:53:57 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/01 12:53:57 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 12:53:57 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 12:53:57 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 12:53:57 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 12:53:57 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 12:53:57 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 12:53:57 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://192.168.2.16:7077...
+26/12/01 12:53:57 INFO TransportClientFactory: Successfully created connection to /192.168.2.16:7077 after 9 ms (0 ms spent in bootstraps)
+26/12/01 12:53:57 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261201125357-0020
+26/12/01 12:53:57 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201125357-0020/0 on worker-20261201113344-192.168.2.16-63819 (192.168.2.16:63819) with 1 core(s)
+26/12/01 12:53:57 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201125357-0020/0 on hostPort 192.168.2.16:63819 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:53:57 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201125357-0020/1 on worker-20261201113344-192.168.2.16-63819 (192.168.2.16:63819) with 1 core(s)
+26/12/01 12:53:57 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201125357-0020/1 on hostPort 192.168.2.16:63819 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:53:57 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201125357-0020/2 on worker-20261201113350-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 12:53:57 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201125357-0020/2 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:53:57 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201125357-0020/3 on worker-20261201113350-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 12:53:57 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201125357-0020/3 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:53:57 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 5051.
+26/12/01 12:53:57 INFO NettyBlockTransferService: Server created on 192.168.2.16:5051
+26/12/01 12:53:57 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/01 12:53:57 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:53:57 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5051 with 1048.8 MiB RAM, BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:53:57 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:53:57 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:53:57 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201125357-0020/0 is now RUNNING
+26/12/01 12:53:57 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201125357-0020/1 is now RUNNING
+26/12/01 12:53:57 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201125357-0020/2 is now RUNNING
+26/12/01 12:53:57 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201125357-0020/3 is now RUNNING
+26/12/01 12:53:58 INFO RollingEventLogFilesWriter: Logging events to file:/Users/nonedelizisi/ergasia_spark/spark-events/eventlog_v2_app-20261201125357-0020/events_1_app-20261201125357-0020.zstd
+26/12/01 12:53:58 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:65469) with ID 0, ResourceProfileId 0
+26/12/01 12:53:59 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5052 with 1048.8 MiB RAM, BlockManagerId(0, 192.168.2.16, 5052, None)
+26/12/01 12:53:59 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:65472) with ID 1, ResourceProfileId 0
+26/12/01 12:53:59 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5053 with 1048.8 MiB RAM, BlockManagerId(1, 192.168.2.16, 5053, None)
+26/12/01 12:54:11 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:47252) with ID 2, ResourceProfileId 0
+26/12/01 12:54:11 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:47260) with ID 3, ResourceProfileId 0
+26/12/01 12:54:11 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 1.0
+26/12/01 12:54:11 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5051 with 1048.8 MiB RAM, BlockManagerId(2, 192.168.2.3, 5051, None)
+26/12/01 12:54:11 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5052 with 1048.8 MiB RAM, BlockManagerId(3, 192.168.2.3, 5052, None)
+
+========== SQL PHYSICAL PLAN ==========
+
+== Physical Plan ==
+AdaptiveSparkPlan (36)
++- Sort (35)
+   +- Exchange (34)
+      +- Project (33)
+         +- Filter (32)
+            +- Window (31)
+               +- WindowGroupLimit (30)
+                  +- Sort (29)
+                     +- Exchange (28)
+                        +- WindowGroupLimit (27)
+                           +- Sort (26)
+                              +- Filter (25)
+                                 +- HashAggregate (24)
+                                    +- Exchange (23)
+                                       +- HashAggregate (22)
+                                          +- Project (21)
+                                             +- BroadcastHashJoin Inner BuildLeft (20)
+                                                :- BroadcastExchange (16)
+                                                :  +- Project (15)
+                                                :     +- Filter (14)
+                                                :        +- Generate (13)
+                                                :           +- Project (12)
+                                                :              +- BroadcastHashJoin Inner BuildRight (11)
+                                                :                 :- Filter (2)
+                                                :                 :  +- Scan parquet  (1)
+                                                :                 +- BroadcastExchange (10)
+                                                :                    +- Project (9)
+                                                :                       +- Filter (8)
+                                                :                          +- HashAggregate (7)
+                                                :                             +- Exchange (6)
+                                                :                                +- HashAggregate (5)
+                                                :                                   +- Filter (4)
+                                                :                                      +- Scan parquet  (3)
+                                                +- Project (19)
+                                                   +- Filter (18)
+                                                      +- Scan parquet  (17)
+
+
+(1) Scan parquet 
+Output [3]: [business_id#275, state#279, categories#287]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,state:string,categories:string>
+
+(2) Filter
+Input [3]: [business_id#275, state#279, categories#287]
+Condition : (isnotnull(state#279) AND isnotnull(business_id#275))
+
+(3) Scan parquet 
+Output [1]: [state#293]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state)]
+ReadSchema: struct<state:string>
+
+(4) Filter
+Input [1]: [state#293]
+Condition : isnotnull(state#293)
+
+(5) HashAggregate
+Input [1]: [state#293]
+Keys [1]: [state#293]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#340L]
+Results [2]: [state#293, count#341L]
+
+(6) Exchange
+Input [2]: [state#293, count#341L]
+Arguments: hashpartitioning(state#293, 200), ENSURE_REQUIREMENTS, [plan_id=127]
+
+(7) HashAggregate
+Input [2]: [state#293, count#341L]
+Keys [1]: [state#293]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#43L]
+Results [2]: [state#293, count(1)#43L AS count(1)#303L]
+
+(8) Filter
+Input [2]: [state#293, count(1)#303L]
+Condition : (count(1)#303L >= 1000)
+
+(9) Project
+Output [1]: [state#293]
+Input [2]: [state#293, count(1)#303L]
+
+(10) BroadcastExchange
+Input [1]: [state#293]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=132]
+
+(11) BroadcastHashJoin
+Left keys [1]: [state#279]
+Right keys [1]: [state#293]
+Join type: Inner
+Join condition: None
+
+(12) Project
+Output [3]: [business_id#275, state#279, categories#287]
+Input [4]: [business_id#275, state#279, categories#287, state#293]
+
+(13) Generate
+Input [3]: [business_id#275, state#279, categories#287]
+Arguments: explode(split(categories#287, ,\s*, -1)), [business_id#275, state#279], false, [category#304]
+
+(14) Filter
+Input [3]: [business_id#275, state#279, category#304]
+Condition : NOT (trim(category#304, None) = )
+
+(15) Project
+Output [3]: [business_id#275, state#279, trim(category#304, None) AS category#308]
+Input [3]: [business_id#275, state#279, category#304]
+
+(16) BroadcastExchange
+Input [3]: [business_id#275, state#279, category#308]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=139]
+
+(17) Scan parquet 
+Output [3]: [business_id#311, stars#312, year#318]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_review.parquet]
+PushedFilters: [IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,stars:double>
+
+(18) Filter
+Input [3]: [business_id#311, stars#312, year#318]
+Condition : isnotnull(business_id#311)
+
+(19) Project
+Output [2]: [business_id#311, stars#312]
+Input [3]: [business_id#311, stars#312, year#318]
+
+(20) BroadcastHashJoin
+Left keys [1]: [business_id#275]
+Right keys [1]: [business_id#311]
+Join type: Inner
+Join condition: None
+
+(21) Project
+Output [3]: [state#279, category#308, stars#312]
+Input [5]: [business_id#275, state#279, category#308, business_id#311, stars#312]
+
+(22) HashAggregate
+Input [3]: [state#279, category#308, stars#312]
+Keys [2]: [state#279, category#308]
+Functions [3]: [partial_count(1), partial_avg(stars#312), partial_sum(CASE WHEN (stars#312 = 5.0) THEN 1 ELSE 0 END)]
+Aggregate Attributes [4]: [count#332L, sum#333, count#334L, sum#335L]
+Results [6]: [state#279, category#308, count#336L, sum#337, count#338L, sum#339L]
+
+(23) Exchange
+Input [6]: [state#279, category#308, count#336L, sum#337, count#338L, sum#339L]
+Arguments: hashpartitioning(state#279, category#308, 200), ENSURE_REQUIREMENTS, [plan_id=144]
+
+(24) HashAggregate
+Input [6]: [state#279, category#308, count#336L, sum#337, count#338L, sum#339L]
+Keys [2]: [state#279, category#308]
+Functions [3]: [count(1), avg(stars#312), sum(CASE WHEN (stars#312 = 5.0) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count(1)#44L, avg(stars#312)#53, sum(CASE WHEN (stars#312 = 5.0) THEN 1 ELSE 0 END)#54L]
+Results [5]: [state#279, category#308, count(1)#44L AS review_count#319L, avg(stars#312)#53 AS avg_stars#320, ((100.0 * cast(sum(CASE WHEN (stars#312 = 5.0) THEN 1 ELSE 0 END)#54L as decimal(20,0))) / cast(count(1)#44L as decimal(20,0))) AS percentage_5_stars#321]
+
+(25) Filter
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Condition : (review_count#319L >= 500)
+
+(26) Sort
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279 ASC NULLS FIRST, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], false, 0
+
+(27) WindowGroupLimit
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279], [avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], row_number(), 3, Partial
+
+(28) Exchange
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: hashpartitioning(state#279, 200), ENSURE_REQUIREMENTS, [plan_id=151]
+
+(29) Sort
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279 ASC NULLS FIRST, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], false, 0
+
+(30) WindowGroupLimit
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279], [avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], row_number(), 3, Final
+
+(31) Window
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [row_number() windowspecdefinition(state#279, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#327], [state#279], [avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST]
+
+(32) Filter
+Input [6]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321, rn#327]
+Condition : (rn#327 <= 3)
+
+(33) Project
+Output [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Input [6]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321, rn#327]
+
+(34) Exchange
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: rangepartitioning(state#279 ASC NULLS FIRST, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=158]
+
+(35) Sort
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279 ASC NULLS FIRST, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], true, 0
+
+(36) AdaptiveSparkPlan
+Output [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: isFinalPlan=false
+
+
+
+QUERY 2 SQL RESULTS
+
+state   category                                     # reviews           avg_stars                 % 5-star
+-----------------------------------------------------------------------------------------------------------
+AB      Patisserie/Cake Shop                               808  4.4245049504950495       60.64356435643564%
+AB      Performing Arts                                    513   4.220272904483431       48.53801169590643%
+AB      Food Trucks                                       1088   4.153492647058823       49.54044117647059%
+AZ      Landmarks & Historical Buildings                   610   4.555737704918033       72.13114754098361%
+AZ      Bed & Breakfast                                    511   4.540117416829745       77.88649706457926%
+AZ      Serbo Croatian                                     503   4.536779324055666       71.76938369781312%
+CA      Session Photography                               1184  4.9425675675675675       97.88851351351351%
+CA      Event Photography                                 1195   4.941422594142259       97.90794979079498%
+CA      Photographers                                     1487   4.926025554808339       97.31002017484869%
+DE      Middle Eastern                                     522    4.25095785440613       57.27969348659004%
+DE      Vietnamese                                        1025   4.133658536585366       55.02439024390244%
+DE      Southern                                           541   4.123844731977819       51.75600739371534%
+FL      Cheese Shops                                       763   4.610747051114023       78.37483617300131%
+FL      Dog Walkers                                        585   4.598290598290598       87.35042735042735%
+FL      Escape Games                                      1064   4.583646616541353       79.88721804511278%
+ID      Empanadas                                          601   4.735440931780366       79.53410981697171%
+ID      Argentine                                          529   4.725897920604915       78.44990548204159%
+ID      Party & Event Planning                             612   4.519607843137255       80.22875816993464%
+IL      Bakeries                                          1564   4.063299232736573       57.60869565217391%
+IL      Cafes                                             1192   4.046140939597316       52.60067114093960%
+IL      Desserts                                          1328   4.011295180722891       52.71084337349398%
+IN      Pilates                                            615   4.645528455284553       80.48780487804878%
+IN      Ethiopian                                          847  4.6080283353010625       72.84533648170012%
+IN      Jewelry Repair                                     544  4.5974264705882355       83.08823529411765%
+LA      Bike tours                                        1315  4.8463878326996195       91.48288973384030%
+LA      Rafting/Kayaking                                   570   4.757894736842105       89.29824561403509%
+LA      Cooking Schools                                    826   4.757869249394673       84.26150121065375%
+MO      Botanical Gardens                                  727     4.6767537826685       76.75378266850069%
+MO      Tennis                                             645  4.6248062015503875       73.64341085271318%
+MO      Zoos                                              1511   4.616148246194573       75.90999338186631%
+NJ      Botanical Gardens                                  536   4.649253731343284       76.30597014925373%
+NJ      Religious Organizations                            606   4.481848184818482       70.29702970297030%
+NJ      Food Stands                                        562   4.304270462633452       62.63345195729537%
+NV      Home Window Tinting                                856   4.696261682242991       90.65420560747664%
+NV      Car Window Tinting                                 662    4.68429003021148       90.33232628398792%
+NV      Keys & Locksmiths                                  875   4.660571428571428       89.82857142857143%
+PA      Sugaring                                           810  4.6419753086419755       84.93827160493827%
+PA      Public Markets                                    6169    4.58015885881018       68.34170854271357%
+PA      Jewelry Repair                                    1132  4.5583038869257955       84.62897526501767%
+TN      Team Building Activities                           803   4.770859277708593       87.54669987546700%
+TN      Escape Games                                       605   4.667768595041323       81.98347107438017%
+TN      Bike Rentals                                       699   4.600858369098712       81.97424892703863%
+-----------------------------------------------------------------------------------------------------------
+Number of result rows: 42
+Execution time: 11.751 seconds
+
+Press Enter to continue to the next run (without cache)...^CTraceback (most recent call last):
+  File "/Users/nonedelizisi/ergasia_spark/src/task2/query2sql.py", line 178, in <module>
+    input("\nPress Enter to continue to the next run (without cache)...")
+  File "/Users/nonedelizisi/spark/python/lib/pyspark.zip/pyspark/core/context.py", line 410, in signal_handler
+KeyboardInterrupt
+nonedelizisi@192 task2 % ./run_q2_sql.sh
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/01 12:55:21 INFO SparkContext: Running Spark version 4.2.0
+26/12/01 12:55:21 INFO SparkContext: OS info Mac OS X, 26.6.2, aarch64
+26/12/01 12:55:21 INFO SparkContext: Java version 21.0.12.1
+26/12/01 12:55:21 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 12:55:21 INFO ResourceUtils: ==============================================================
+26/12/01 12:55:21 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/01 12:55:21 INFO ResourceUtils: ==============================================================
+26/12/01 12:55:21 INFO SparkContext: Submitted application: Query2_SQL
+26/12/01 12:55:21 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 12:55:21 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 12:55:21 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 12:55:21 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 12:55:21 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 12:55:22 INFO Utils: Successfully started service 'sparkDriver' on port 5050.
+26/12/01 12:55:22 INFO SparkEnv: Registering MapOutputTracker
+26/12/01 12:55:22 INFO SparkEnv: Registering BlockManagerMaster
+26/12/01 12:55:22 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 12:55:22 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 12:55:22 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 12:55:22 INFO DiskBlockManager: Created local directory at /private/var/folders/3r/76myhp6j3xn3486_h2qx0w3c0000gn/T/blockmgr-7e87bff5-8d0a-4a18-93b8-d4ee94732670
+26/12/01 12:55:22 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 12:55:22 INFO JettyUtils: Start Jetty 192.168.2.16:4040 for SparkUI
+26/12/01 12:55:22 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/01 12:55:22 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 12:55:22 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/01 12:55:22 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 12:55:22 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 12:55:22 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 12:55:22 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 12:55:22 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 12:55:22 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 12:55:22 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://192.168.2.16:7077...
+26/12/01 12:55:22 INFO TransportClientFactory: Successfully created connection to /192.168.2.16:7077 after 9 ms (0 ms spent in bootstraps)
+26/12/01 12:55:22 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261201125522-0021
+26/12/01 12:55:22 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201125522-0021/0 on worker-20261201113344-192.168.2.16-63819 (192.168.2.16:63819) with 1 core(s)
+26/12/01 12:55:22 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201125522-0021/0 on hostPort 192.168.2.16:63819 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:55:22 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201125522-0021/1 on worker-20261201113344-192.168.2.16-63819 (192.168.2.16:63819) with 1 core(s)
+26/12/01 12:55:22 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201125522-0021/1 on hostPort 192.168.2.16:63819 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:55:22 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201125522-0021/2 on worker-20261201113350-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 12:55:22 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201125522-0021/2 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:55:22 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201125522-0021/3 on worker-20261201113350-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 12:55:22 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201125522-0021/3 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:55:22 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 5051.
+26/12/01 12:55:22 INFO NettyBlockTransferService: Server created on 192.168.2.16:5051
+26/12/01 12:55:22 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/01 12:55:22 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:55:22 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5051 with 1048.8 MiB RAM, BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:55:22 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:55:22 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:55:22 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201125522-0021/1 is now RUNNING
+26/12/01 12:55:22 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201125522-0021/0 is now RUNNING
+26/12/01 12:55:22 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201125522-0021/2 is now RUNNING
+26/12/01 12:55:22 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201125522-0021/3 is now RUNNING
+26/12/01 12:55:22 INFO RollingEventLogFilesWriter: Logging events to file:/Users/nonedelizisi/ergasia_spark/spark-events/eventlog_v2_app-20261201125522-0021/events_1_app-20261201125522-0021.zstd
+26/12/01 12:55:23 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:65518) with ID 1, ResourceProfileId 0
+26/12/01 12:55:24 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5052 with 1048.8 MiB RAM, BlockManagerId(1, 192.168.2.16, 5052, None)
+26/12/01 12:55:24 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:65521) with ID 0, ResourceProfileId 0
+26/12/01 12:55:24 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5053 with 1048.8 MiB RAM, BlockManagerId(0, 192.168.2.16, 5053, None)
+26/12/01 12:55:35 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:45554) with ID 3, ResourceProfileId 0
+26/12/01 12:55:35 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:45544) with ID 2, ResourceProfileId 0
+26/12/01 12:55:35 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 1.0
+26/12/01 12:55:36 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5051 with 1048.8 MiB RAM, BlockManagerId(2, 192.168.2.3, 5051, None)
+26/12/01 12:55:36 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5052 with 1048.8 MiB RAM, BlockManagerId(3, 192.168.2.3, 5052, None)
+
+========== SQL PHYSICAL PLAN ==========
+
+== Physical Plan ==
+AdaptiveSparkPlan (36)
++- Sort (35)
+   +- Exchange (34)
+      +- Project (33)
+         +- Filter (32)
+            +- Window (31)
+               +- WindowGroupLimit (30)
+                  +- Sort (29)
+                     +- Exchange (28)
+                        +- WindowGroupLimit (27)
+                           +- Sort (26)
+                              +- Filter (25)
+                                 +- HashAggregate (24)
+                                    +- Exchange (23)
+                                       +- HashAggregate (22)
+                                          +- Project (21)
+                                             +- BroadcastHashJoin Inner BuildLeft (20)
+                                                :- BroadcastExchange (16)
+                                                :  +- Project (15)
+                                                :     +- Filter (14)
+                                                :        +- Generate (13)
+                                                :           +- Project (12)
+                                                :              +- BroadcastHashJoin Inner BuildRight (11)
+                                                :                 :- Filter (2)
+                                                :                 :  +- Scan parquet  (1)
+                                                :                 +- BroadcastExchange (10)
+                                                :                    +- Project (9)
+                                                :                       +- Filter (8)
+                                                :                          +- HashAggregate (7)
+                                                :                             +- Exchange (6)
+                                                :                                +- HashAggregate (5)
+                                                :                                   +- Filter (4)
+                                                :                                      +- Scan parquet  (3)
+                                                +- Project (19)
+                                                   +- Filter (18)
+                                                      +- Scan parquet  (17)
+
+
+(1) Scan parquet 
+Output [3]: [business_id#275, state#279, categories#287]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,state:string,categories:string>
+
+(2) Filter
+Input [3]: [business_id#275, state#279, categories#287]
+Condition : (isnotnull(state#279) AND isnotnull(business_id#275))
+
+(3) Scan parquet 
+Output [1]: [state#293]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state)]
+ReadSchema: struct<state:string>
+
+(4) Filter
+Input [1]: [state#293]
+Condition : isnotnull(state#293)
+
+(5) HashAggregate
+Input [1]: [state#293]
+Keys [1]: [state#293]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#340L]
+Results [2]: [state#293, count#341L]
+
+(6) Exchange
+Input [2]: [state#293, count#341L]
+Arguments: hashpartitioning(state#293, 200), ENSURE_REQUIREMENTS, [plan_id=127]
+
+(7) HashAggregate
+Input [2]: [state#293, count#341L]
+Keys [1]: [state#293]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#43L]
+Results [2]: [state#293, count(1)#43L AS count(1)#303L]
+
+(8) Filter
+Input [2]: [state#293, count(1)#303L]
+Condition : (count(1)#303L >= 1000)
+
+(9) Project
+Output [1]: [state#293]
+Input [2]: [state#293, count(1)#303L]
+
+(10) BroadcastExchange
+Input [1]: [state#293]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=132]
+
+(11) BroadcastHashJoin
+Left keys [1]: [state#279]
+Right keys [1]: [state#293]
+Join type: Inner
+Join condition: None
+
+(12) Project
+Output [3]: [business_id#275, state#279, categories#287]
+Input [4]: [business_id#275, state#279, categories#287, state#293]
+
+(13) Generate
+Input [3]: [business_id#275, state#279, categories#287]
+Arguments: explode(split(categories#287, ,\s*, -1)), [business_id#275, state#279], false, [category#304]
+
+(14) Filter
+Input [3]: [business_id#275, state#279, category#304]
+Condition : NOT (trim(category#304, None) = )
+
+(15) Project
+Output [3]: [business_id#275, state#279, trim(category#304, None) AS category#308]
+Input [3]: [business_id#275, state#279, category#304]
+
+(16) BroadcastExchange
+Input [3]: [business_id#275, state#279, category#308]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=139]
+
+(17) Scan parquet 
+Output [3]: [business_id#311, stars#312, year#318]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_review.parquet]
+PushedFilters: [IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,stars:double>
+
+(18) Filter
+Input [3]: [business_id#311, stars#312, year#318]
+Condition : isnotnull(business_id#311)
+
+(19) Project
+Output [2]: [business_id#311, stars#312]
+Input [3]: [business_id#311, stars#312, year#318]
+
+(20) BroadcastHashJoin
+Left keys [1]: [business_id#275]
+Right keys [1]: [business_id#311]
+Join type: Inner
+Join condition: None
+
+(21) Project
+Output [3]: [state#279, category#308, stars#312]
+Input [5]: [business_id#275, state#279, category#308, business_id#311, stars#312]
+
+(22) HashAggregate
+Input [3]: [state#279, category#308, stars#312]
+Keys [2]: [state#279, category#308]
+Functions [3]: [partial_count(1), partial_avg(stars#312), partial_sum(CASE WHEN (stars#312 = 5.0) THEN 1 ELSE 0 END)]
+Aggregate Attributes [4]: [count#332L, sum#333, count#334L, sum#335L]
+Results [6]: [state#279, category#308, count#336L, sum#337, count#338L, sum#339L]
+
+(23) Exchange
+Input [6]: [state#279, category#308, count#336L, sum#337, count#338L, sum#339L]
+Arguments: hashpartitioning(state#279, category#308, 200), ENSURE_REQUIREMENTS, [plan_id=144]
+
+(24) HashAggregate
+Input [6]: [state#279, category#308, count#336L, sum#337, count#338L, sum#339L]
+Keys [2]: [state#279, category#308]
+Functions [3]: [count(1), avg(stars#312), sum(CASE WHEN (stars#312 = 5.0) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count(1)#44L, avg(stars#312)#53, sum(CASE WHEN (stars#312 = 5.0) THEN 1 ELSE 0 END)#54L]
+Results [5]: [state#279, category#308, count(1)#44L AS review_count#319L, avg(stars#312)#53 AS avg_stars#320, ((100.0 * cast(sum(CASE WHEN (stars#312 = 5.0) THEN 1 ELSE 0 END)#54L as decimal(20,0))) / cast(count(1)#44L as decimal(20,0))) AS percentage_5_stars#321]
+
+(25) Filter
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Condition : (review_count#319L >= 500)
+
+(26) Sort
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279 ASC NULLS FIRST, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], false, 0
+
+(27) WindowGroupLimit
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279], [avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], row_number(), 3, Partial
+
+(28) Exchange
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: hashpartitioning(state#279, 200), ENSURE_REQUIREMENTS, [plan_id=151]
+
+(29) Sort
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279 ASC NULLS FIRST, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], false, 0
+
+(30) WindowGroupLimit
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279], [avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], row_number(), 3, Final
+
+(31) Window
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [row_number() windowspecdefinition(state#279, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#327], [state#279], [avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST]
+
+(32) Filter
+Input [6]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321, rn#327]
+Condition : (rn#327 <= 3)
+
+(33) Project
+Output [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Input [6]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321, rn#327]
+
+(34) Exchange
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: rangepartitioning(state#279 ASC NULLS FIRST, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=158]
+
+(35) Sort
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279 ASC NULLS FIRST, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], true, 0
+
+(36) AdaptiveSparkPlan
+Output [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: isFinalPlan=false
+
+
+
+QUERY 2 SQL RESULTS
+
+state   category                                     # reviews           avg_stars                 % 5-star
+-----------------------------------------------------------------------------------------------------------
+AB      Patisserie/Cake Shop                               808  4.4245049504950495       60.64356435643564%
+AB      Performing Arts                                    513   4.220272904483431       48.53801169590643%
+AB      Food Trucks                                       1088   4.153492647058823       49.54044117647059%
+AZ      Landmarks & Historical Buildings                   610   4.555737704918033       72.13114754098361%
+AZ      Bed & Breakfast                                    511   4.540117416829745       77.88649706457926%
+AZ      Turkish                                            503   4.536779324055666       71.76938369781312%
+CA      Session Photography                               1184  4.9425675675675675       97.88851351351351%
+CA      Event Photography                                 1195   4.941422594142259       97.90794979079498%
+CA      Photographers                                     1487   4.926025554808339       97.31002017484869%
+DE      Middle Eastern                                     522    4.25095785440613       57.27969348659004%
+DE      Vietnamese                                        1025   4.133658536585366       55.02439024390244%
+DE      Southern                                           541   4.123844731977819       51.75600739371534%
+FL      Cheese Shops                                       763   4.610747051114023       78.37483617300131%
+FL      Dog Walkers                                        585   4.598290598290598       87.35042735042735%
+FL      Escape Games                                      1064   4.583646616541353       79.88721804511278%
+ID      Empanadas                                          601   4.735440931780366       79.53410981697171%
+ID      Argentine                                          529   4.725897920604915       78.44990548204159%
+ID      Party & Event Planning                             612   4.519607843137255       80.22875816993464%
+IL      Bakeries                                          1564   4.063299232736573       57.60869565217391%
+IL      Cafes                                             1192   4.046140939597316       52.60067114093960%
+IL      Desserts                                          1328   4.011295180722891       52.71084337349398%
+IN      Pilates                                            615   4.645528455284553       80.48780487804878%
+IN      Ethiopian                                          847  4.6080283353010625       72.84533648170012%
+IN      Jewelry Repair                                     544  4.5974264705882355       83.08823529411765%
+LA      Bike tours                                        1315  4.8463878326996195       91.48288973384030%
+LA      Rafting/Kayaking                                   570   4.757894736842105       89.29824561403509%
+LA      Cooking Schools                                    826   4.757869249394673       84.26150121065375%
+MO      Botanical Gardens                                  727     4.6767537826685       76.75378266850069%
+MO      Tennis                                             645  4.6248062015503875       73.64341085271318%
+MO      Zoos                                              1511   4.616148246194573       75.90999338186631%
+NJ      Botanical Gardens                                  536   4.649253731343284       76.30597014925373%
+NJ      Religious Organizations                            606   4.481848184818482       70.29702970297030%
+NJ      Food Stands                                        562   4.304270462633452       62.63345195729537%
+NV      Home Window Tinting                                856   4.696261682242991       90.65420560747664%
+NV      Car Window Tinting                                 662    4.68429003021148       90.33232628398792%
+NV      Keys & Locksmiths                                  875   4.660571428571428       89.82857142857143%
+PA      Sugaring                                           810  4.6419753086419755       84.93827160493827%
+PA      Public Markets                                    6169    4.58015885881018       68.34170854271357%
+PA      Jewelry Repair                                    1132  4.5583038869257955       84.62897526501767%
+TN      Team Building Activities                           803   4.770859277708593       87.54669987546700%
+TN      Escape Games                                       605   4.667768595041323       81.98347107438017%
+TN      Bike Rentals                                       699   4.600858369098712       81.97424892703863%
+-----------------------------------------------------------------------------------------------------------
+Number of result rows: 42
+Execution time: 12.904 seconds
+nonedelizisi@192 task2 % ./run_q2_sql.sh
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/01 12:56:18 INFO SparkContext: Running Spark version 4.2.0
+26/12/01 12:56:18 INFO SparkContext: OS info Mac OS X, 26.6.2, aarch64
+26/12/01 12:56:18 INFO SparkContext: Java version 21.0.12.1
+26/12/01 12:56:18 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 12:56:18 INFO ResourceUtils: ==============================================================
+26/12/01 12:56:18 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/01 12:56:18 INFO ResourceUtils: ==============================================================
+26/12/01 12:56:18 INFO SparkContext: Submitted application: Query2_SQL
+26/12/01 12:56:18 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 12:56:18 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 12:56:18 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 12:56:18 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 12:56:18 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 12:56:18 INFO Utils: Successfully started service 'sparkDriver' on port 5050.
+26/12/01 12:56:18 INFO SparkEnv: Registering MapOutputTracker
+26/12/01 12:56:18 INFO SparkEnv: Registering BlockManagerMaster
+26/12/01 12:56:18 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 12:56:18 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 12:56:18 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 12:56:18 INFO DiskBlockManager: Created local directory at /private/var/folders/3r/76myhp6j3xn3486_h2qx0w3c0000gn/T/blockmgr-2cb3f78e-45fb-4e3b-8418-fc10e2685fa7
+26/12/01 12:56:18 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 12:56:18 INFO JettyUtils: Start Jetty 192.168.2.16:4040 for SparkUI
+26/12/01 12:56:18 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/01 12:56:18 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 12:56:18 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/01 12:56:18 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 12:56:18 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 12:56:18 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 12:56:18 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 12:56:18 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 12:56:18 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 12:56:18 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://192.168.2.16:7077...
+26/12/01 12:56:18 INFO TransportClientFactory: Successfully created connection to /192.168.2.16:7077 after 9 ms (0 ms spent in bootstraps)
+26/12/01 12:56:19 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261201125619-0022
+26/12/01 12:56:19 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201125619-0022/0 on worker-20261201113344-192.168.2.16-63819 (192.168.2.16:63819) with 1 core(s)
+26/12/01 12:56:19 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201125619-0022/0 on hostPort 192.168.2.16:63819 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:56:19 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201125619-0022/1 on worker-20261201113344-192.168.2.16-63819 (192.168.2.16:63819) with 1 core(s)
+26/12/01 12:56:19 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201125619-0022/1 on hostPort 192.168.2.16:63819 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:56:19 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201125619-0022/2 on worker-20261201113350-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 12:56:19 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201125619-0022/2 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:56:19 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201125619-0022/3 on worker-20261201113350-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 12:56:19 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201125619-0022/3 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:56:19 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 5051.
+26/12/01 12:56:19 INFO NettyBlockTransferService: Server created on 192.168.2.16:5051
+26/12/01 12:56:19 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/01 12:56:19 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:56:19 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5051 with 1048.8 MiB RAM, BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:56:19 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:56:19 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:56:19 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201125619-0022/1 is now RUNNING
+26/12/01 12:56:19 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201125619-0022/0 is now RUNNING
+26/12/01 12:56:19 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201125619-0022/3 is now RUNNING
+26/12/01 12:56:19 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201125619-0022/2 is now RUNNING
+26/12/01 12:56:19 INFO RollingEventLogFilesWriter: Logging events to file:/Users/nonedelizisi/ergasia_spark/spark-events/eventlog_v2_app-20261201125619-0022/events_1_app-20261201125619-0022.zstd
+26/12/01 12:56:20 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:49172) with ID 0, ResourceProfileId 0
+26/12/01 12:56:20 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5052 with 1048.8 MiB RAM, BlockManagerId(0, 192.168.2.16, 5052, None)
+26/12/01 12:56:20 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:49175) with ID 1, ResourceProfileId 0
+26/12/01 12:56:20 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5053 with 1048.8 MiB RAM, BlockManagerId(1, 192.168.2.16, 5053, None)
+26/12/01 12:56:32 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:45594) with ID 3, ResourceProfileId 0
+26/12/01 12:56:32 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:45596) with ID 2, ResourceProfileId 0
+26/12/01 12:56:32 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 1.0
+26/12/01 12:56:32 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5051 with 1048.8 MiB RAM, BlockManagerId(3, 192.168.2.3, 5051, None)
+26/12/01 12:56:33 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5052 with 1048.8 MiB RAM, BlockManagerId(2, 192.168.2.3, 5052, None)
+
+========== SQL PHYSICAL PLAN ==========
+
+== Physical Plan ==
+AdaptiveSparkPlan (36)
++- Sort (35)
+   +- Exchange (34)
+      +- Project (33)
+         +- Filter (32)
+            +- Window (31)
+               +- WindowGroupLimit (30)
+                  +- Sort (29)
+                     +- Exchange (28)
+                        +- WindowGroupLimit (27)
+                           +- Sort (26)
+                              +- Filter (25)
+                                 +- HashAggregate (24)
+                                    +- Exchange (23)
+                                       +- HashAggregate (22)
+                                          +- Project (21)
+                                             +- BroadcastHashJoin Inner BuildLeft (20)
+                                                :- BroadcastExchange (16)
+                                                :  +- Project (15)
+                                                :     +- Filter (14)
+                                                :        +- Generate (13)
+                                                :           +- Project (12)
+                                                :              +- BroadcastHashJoin Inner BuildRight (11)
+                                                :                 :- Filter (2)
+                                                :                 :  +- Scan parquet  (1)
+                                                :                 +- BroadcastExchange (10)
+                                                :                    +- Project (9)
+                                                :                       +- Filter (8)
+                                                :                          +- HashAggregate (7)
+                                                :                             +- Exchange (6)
+                                                :                                +- HashAggregate (5)
+                                                :                                   +- Filter (4)
+                                                :                                      +- Scan parquet  (3)
+                                                +- Project (19)
+                                                   +- Filter (18)
+                                                      +- Scan parquet  (17)
+
+
+(1) Scan parquet 
+Output [3]: [business_id#275, state#279, categories#287]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state), IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,state:string,categories:string>
+
+(2) Filter
+Input [3]: [business_id#275, state#279, categories#287]
+Condition : (isnotnull(state#279) AND isnotnull(business_id#275))
+
+(3) Scan parquet 
+Output [1]: [state#293]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_business.parquet]
+PushedFilters: [IsNotNull(state)]
+ReadSchema: struct<state:string>
+
+(4) Filter
+Input [1]: [state#293]
+Condition : isnotnull(state#293)
+
+(5) HashAggregate
+Input [1]: [state#293]
+Keys [1]: [state#293]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#340L]
+Results [2]: [state#293, count#341L]
+
+(6) Exchange
+Input [2]: [state#293, count#341L]
+Arguments: hashpartitioning(state#293, 200), ENSURE_REQUIREMENTS, [plan_id=127]
+
+(7) HashAggregate
+Input [2]: [state#293, count#341L]
+Keys [1]: [state#293]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#43L]
+Results [2]: [state#293, count(1)#43L AS count(1)#303L]
+
+(8) Filter
+Input [2]: [state#293, count(1)#303L]
+Condition : (count(1)#303L >= 1000)
+
+(9) Project
+Output [1]: [state#293]
+Input [2]: [state#293, count(1)#303L]
+
+(10) BroadcastExchange
+Input [1]: [state#293]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=132]
+
+(11) BroadcastHashJoin
+Left keys [1]: [state#279]
+Right keys [1]: [state#293]
+Join type: Inner
+Join condition: None
+
+(12) Project
+Output [3]: [business_id#275, state#279, categories#287]
+Input [4]: [business_id#275, state#279, categories#287, state#293]
+
+(13) Generate
+Input [3]: [business_id#275, state#279, categories#287]
+Arguments: explode(split(categories#287, ,\s*, -1)), [business_id#275, state#279], false, [category#304]
+
+(14) Filter
+Input [3]: [business_id#275, state#279, category#304]
+Condition : NOT (trim(category#304, None) = )
+
+(15) Project
+Output [3]: [business_id#275, state#279, trim(category#304, None) AS category#308]
+Input [3]: [business_id#275, state#279, category#304]
+
+(16) BroadcastExchange
+Input [3]: [business_id#275, state#279, category#308]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=139]
+
+(17) Scan parquet 
+Output [3]: [business_id#311, stars#312, year#318]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_review.parquet]
+PushedFilters: [IsNotNull(business_id)]
+ReadSchema: struct<business_id:string,stars:double>
+
+(18) Filter
+Input [3]: [business_id#311, stars#312, year#318]
+Condition : isnotnull(business_id#311)
+
+(19) Project
+Output [2]: [business_id#311, stars#312]
+Input [3]: [business_id#311, stars#312, year#318]
+
+(20) BroadcastHashJoin
+Left keys [1]: [business_id#275]
+Right keys [1]: [business_id#311]
+Join type: Inner
+Join condition: None
+
+(21) Project
+Output [3]: [state#279, category#308, stars#312]
+Input [5]: [business_id#275, state#279, category#308, business_id#311, stars#312]
+
+(22) HashAggregate
+Input [3]: [state#279, category#308, stars#312]
+Keys [2]: [state#279, category#308]
+Functions [3]: [partial_count(1), partial_avg(stars#312), partial_sum(CASE WHEN (stars#312 = 5.0) THEN 1 ELSE 0 END)]
+Aggregate Attributes [4]: [count#332L, sum#333, count#334L, sum#335L]
+Results [6]: [state#279, category#308, count#336L, sum#337, count#338L, sum#339L]
+
+(23) Exchange
+Input [6]: [state#279, category#308, count#336L, sum#337, count#338L, sum#339L]
+Arguments: hashpartitioning(state#279, category#308, 200), ENSURE_REQUIREMENTS, [plan_id=144]
+
+(24) HashAggregate
+Input [6]: [state#279, category#308, count#336L, sum#337, count#338L, sum#339L]
+Keys [2]: [state#279, category#308]
+Functions [3]: [count(1), avg(stars#312), sum(CASE WHEN (stars#312 = 5.0) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count(1)#44L, avg(stars#312)#53, sum(CASE WHEN (stars#312 = 5.0) THEN 1 ELSE 0 END)#54L]
+Results [5]: [state#279, category#308, count(1)#44L AS review_count#319L, avg(stars#312)#53 AS avg_stars#320, ((100.0 * cast(sum(CASE WHEN (stars#312 = 5.0) THEN 1 ELSE 0 END)#54L as decimal(20,0))) / cast(count(1)#44L as decimal(20,0))) AS percentage_5_stars#321]
+
+(25) Filter
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Condition : (review_count#319L >= 500)
+
+(26) Sort
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279 ASC NULLS FIRST, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], false, 0
+
+(27) WindowGroupLimit
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279], [avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], row_number(), 3, Partial
+
+(28) Exchange
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: hashpartitioning(state#279, 200), ENSURE_REQUIREMENTS, [plan_id=151]
+
+(29) Sort
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279 ASC NULLS FIRST, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], false, 0
+
+(30) WindowGroupLimit
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279], [avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], row_number(), 3, Final
+
+(31) Window
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [row_number() windowspecdefinition(state#279, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS rn#327], [state#279], [avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST]
+
+(32) Filter
+Input [6]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321, rn#327]
+Condition : (rn#327 <= 3)
+
+(33) Project
+Output [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Input [6]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321, rn#327]
+
+(34) Exchange
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: rangepartitioning(state#279 ASC NULLS FIRST, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=158]
+
+(35) Sort
+Input [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: [state#279 ASC NULLS FIRST, avg_stars#320 DESC NULLS LAST, review_count#319L DESC NULLS LAST], true, 0
+
+(36) AdaptiveSparkPlan
+Output [5]: [state#279, category#308, review_count#319L, avg_stars#320, percentage_5_stars#321]
+Arguments: isFinalPlan=false
+
+
+
+QUERY 2 SQL RESULTS
+
+state   category                                     # reviews           avg_stars                 % 5-star
+-----------------------------------------------------------------------------------------------------------
+AB      Patisserie/Cake Shop                               808  4.4245049504950495       60.64356435643564%
+AB      Performing Arts                                    513   4.220272904483431       48.53801169590643%
+AB      Food Trucks                                       1088   4.153492647058823       49.54044117647059%
+AZ      Landmarks & Historical Buildings                   610   4.555737704918033       72.13114754098361%
+AZ      Bed & Breakfast                                    511   4.540117416829745       77.88649706457926%
+AZ      Serbo Croatian                                     503   4.536779324055666       71.76938369781312%
+CA      Session Photography                               1184  4.9425675675675675       97.88851351351351%
+CA      Event Photography                                 1195   4.941422594142259       97.90794979079498%
+CA      Photographers                                     1487   4.926025554808339       97.31002017484869%
+DE      Middle Eastern                                     522    4.25095785440613       57.27969348659004%
+DE      Vietnamese                                        1025   4.133658536585366       55.02439024390244%
+DE      Southern                                           541   4.123844731977819       51.75600739371534%
+FL      Cheese Shops                                       763   4.610747051114023       78.37483617300131%
+FL      Dog Walkers                                        585   4.598290598290598       87.35042735042735%
+FL      Escape Games                                      1064   4.583646616541353       79.88721804511278%
+ID      Empanadas                                          601   4.735440931780366       79.53410981697171%
+ID      Argentine                                          529   4.725897920604915       78.44990548204159%
+ID      Party & Event Planning                             612   4.519607843137255       80.22875816993464%
+IL      Bakeries                                          1564   4.063299232736573       57.60869565217391%
+IL      Cafes                                             1192   4.046140939597316       52.60067114093960%
+IL      Desserts                                          1328   4.011295180722891       52.71084337349398%
+IN      Pilates                                            615   4.645528455284553       80.48780487804878%
+IN      Ethiopian                                          847  4.6080283353010625       72.84533648170012%
+IN      Jewelry Repair                                     544  4.5974264705882355       83.08823529411765%
+LA      Bike tours                                        1315  4.8463878326996195       91.48288973384030%
+LA      Rafting/Kayaking                                   570   4.757894736842105       89.29824561403509%
+LA      Cooking Schools                                    826   4.757869249394673       84.26150121065375%
+MO      Botanical Gardens                                  727     4.6767537826685       76.75378266850069%
+MO      Tennis                                             645  4.6248062015503875       73.64341085271318%
+MO      Zoos                                              1511   4.616148246194573       75.90999338186631%
+NJ      Botanical Gardens                                  536   4.649253731343284       76.30597014925373%
+NJ      Religious Organizations                            606   4.481848184818482       70.29702970297030%
+NJ      Food Stands                                        562   4.304270462633452       62.63345195729537%
+NV      Home Window Tinting                                856   4.696261682242991       90.65420560747664%
+NV      Car Window Tinting                                 662    4.68429003021148       90.33232628398792%
+NV      Keys & Locksmiths                                  875   4.660571428571428       89.82857142857143%
+PA      Sugaring                                           810  4.6419753086419755       84.93827160493827%
+PA      Public Markets                                    6169    4.58015885881018       68.34170854271357%
+PA      Jewelry Repair                                    1132  4.5583038869257955       84.62897526501767%
+TN      Team Building Activities                           803   4.770859277708593       87.54669987546700%
+TN      Escape Games                                       605   4.667768595041323       81.98347107438017%
+TN      Bike Rentals                                       699   4.600858369098712       81.97424892703863%
+-----------------------------------------------------------------------------------------------------------
+Number of result rows: 42
+Execution time: 11.743 seconds
+nonedelizisi@192 task2 % 

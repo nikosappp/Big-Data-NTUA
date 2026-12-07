@@ -1,0 +1,808 @@
+Last login: Tue Dec  1 12:23:01 on ttys002
+nonedelizisi@192 ~ % cd ergasia_spark/src/task1
+nonedelizisi@192 task1 % ls
+query1_df_cache.py	query1_df.py		query1_sql.py		run_q1_df_text.sh	run_q1_sql_cache.sh
+query1_df_text.py	query1_sql_cache.py	run_q1_df_cache.sh	run_q1_df.sh		run_q1_sql.sh
+nonedelizisi@192 task1 % chmod +x run_q1_sql_cache.sh
+nonedelizisi@192 task1 % ./run_q1_sql_cache.sh
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/01 12:30:33 INFO SparkContext: Running Spark version 4.2.0
+26/12/01 12:30:33 INFO SparkContext: OS info Mac OS X, 26.6.2, aarch64
+26/12/01 12:30:33 INFO SparkContext: Java version 21.0.12.1
+26/12/01 12:30:33 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 12:30:33 INFO ResourceUtils: ==============================================================
+26/12/01 12:30:33 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/01 12:30:33 INFO ResourceUtils: ==============================================================
+26/12/01 12:30:33 INFO SparkContext: Submitted application: AdvDB_Query1_SQL_Cache
+26/12/01 12:30:33 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 12:30:33 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 12:30:33 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 12:30:33 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 12:30:33 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 12:30:33 INFO Utils: Successfully started service 'sparkDriver' on port 5050.
+26/12/01 12:30:34 INFO SparkEnv: Registering MapOutputTracker
+26/12/01 12:30:34 INFO SparkEnv: Registering BlockManagerMaster
+26/12/01 12:30:34 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 12:30:34 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 12:30:34 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 12:30:34 INFO DiskBlockManager: Created local directory at /private/var/folders/3r/76myhp6j3xn3486_h2qx0w3c0000gn/T/blockmgr-a7a4efbb-bc68-46cc-94f9-33198974c802
+26/12/01 12:30:34 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 12:30:34 INFO JettyUtils: Start Jetty 192.168.2.16:4040 for SparkUI
+26/12/01 12:30:34 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/01 12:30:34 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 12:30:34 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/01 12:30:34 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 12:30:34 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 12:30:34 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 12:30:34 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 12:30:34 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 12:30:34 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 12:30:34 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://192.168.2.16:7077...
+26/12/01 12:30:34 INFO TransportClientFactory: Successfully created connection to /192.168.2.16:7077 after 9 ms (0 ms spent in bootstraps)
+26/12/01 12:30:34 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261201123034-0011
+26/12/01 12:30:34 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201123034-0011/0 on worker-20261201113344-192.168.2.16-63819 (192.168.2.16:63819) with 1 core(s)
+26/12/01 12:30:34 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201123034-0011/0 on hostPort 192.168.2.16:63819 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:30:34 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201123034-0011/1 on worker-20261201113344-192.168.2.16-63819 (192.168.2.16:63819) with 1 core(s)
+26/12/01 12:30:34 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201123034-0011/1 on hostPort 192.168.2.16:63819 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:30:34 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201123034-0011/2 on worker-20261201113350-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 12:30:34 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201123034-0011/2 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:30:34 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201123034-0011/3 on worker-20261201113350-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 12:30:34 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201123034-0011/3 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:30:34 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 5051.
+26/12/01 12:30:34 INFO NettyBlockTransferService: Server created on 192.168.2.16:5051
+26/12/01 12:30:34 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/01 12:30:34 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:30:34 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5051 with 1048.8 MiB RAM, BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:30:34 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:30:34 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:30:34 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201123034-0011/1 is now RUNNING
+26/12/01 12:30:34 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201123034-0011/0 is now RUNNING
+26/12/01 12:30:34 INFO RollingEventLogFilesWriter: Logging events to file:/Users/nonedelizisi/ergasia_spark/spark-events/eventlog_v2_app-20261201123034-0011/events_1_app-20261201123034-0011.zstd
+26/12/01 12:30:34 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201123034-0011/3 is now RUNNING
+26/12/01 12:30:34 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201123034-0011/2 is now RUNNING
+26/12/01 12:30:35 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:64875) with ID 0, ResourceProfileId 0
+26/12/01 12:30:35 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5052 with 1048.8 MiB RAM, BlockManagerId(0, 192.168.2.16, 5052, None)
+26/12/01 12:30:35 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:64878) with ID 1, ResourceProfileId 0
+26/12/01 12:30:35 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5053 with 1048.8 MiB RAM, BlockManagerId(1, 192.168.2.16, 5053, None)
+26/12/01 12:30:48 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:45470) with ID 2, ResourceProfileId 0
+26/12/01 12:30:48 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:45456) with ID 3, ResourceProfileId 0
+26/12/01 12:30:48 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 1.0
+26/12/01 12:30:48 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5051 with 1048.8 MiB RAM, BlockManagerId(3, 192.168.2.3, 5051, None)
+26/12/01 12:30:48 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5052 with 1048.8 MiB RAM, BlockManagerId(2, 192.168.2.3, 5052, None)
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- Sort (11)
+   +- Exchange (10)
+      +- HashAggregate (9)
+         +- Exchange (8)
+            +- HashAggregate (7)
+               +- Scan In-memory table filtered_reviews (1)
+                     +- InMemoryRelation (2)
+                           +- * Project (6)
+                              +- * Filter (5)
+                                 +- * ColumnarToRow (4)
+                                    +- Scan parquet  (3)
+
+
+(1) Scan In-memory table filtered_reviews
+Output [3]: [stars#3, useful#4, length_category#10]
+Arguments: [stars#3, useful#4, length_category#10]
+
+(2) InMemoryRelation
+Arguments: [year#9, stars#3, useful#4, length_category#10], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) Scan parquet 
+Output [4]: [stars#3, useful#4, text#7, year#9]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_review.parquet]
+PartitionFilters: [isnotnull(year#9), (year#9 >= 2015), (year#9 <= 2021)]
+PushedFilters: [IsNotNull(useful), GreaterThanOrEqual(useful,1)]
+ReadSchema: struct<stars:double,useful:int,text:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(5) Filter [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+Condition : ((isnotnull(useful#4) AND (useful#4 >= 1)) AND CASE WHEN (length(text#7) < 250) THEN true WHEN (length(text#7) < 750) THEN true WHEN (length(text#7) < 2000) THEN true WHEN (length(text#7) >= 2000) THEN true ELSE false END)
+
+(6) Project [codegen id : 1]
+Output [4]: [year#9, stars#3, useful#4, CASE WHEN (length(text#7) < 250) THEN Σύντομη WHEN (length(text#7) < 750) THEN Μεσαία WHEN (length(text#7) < 2000) THEN Εκτενής WHEN (length(text#7) >= 2000) THEN Πολύ εκτενής END AS length_category#10]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(7) HashAggregate
+Input [3]: [stars#3, useful#4, length_category#10]
+Keys [1]: [length_category#10]
+Functions [3]: [partial_count(1), partial_avg(stars#3), partial_avg(useful#4)]
+Aggregate Attributes [5]: [count#104L, sum#105, count#106L, sum#107, count#108L]
+Results [6]: [length_category#10, count#109L, sum#110, count#111L, sum#112, count#113L]
+
+(8) Exchange
+Input [6]: [length_category#10, count#109L, sum#110, count#111L, sum#112, count#113L]
+Arguments: hashpartitioning(length_category#10, 200), ENSURE_REQUIREMENTS, [plan_id=39]
+
+(9) HashAggregate
+Input [6]: [length_category#10, count#109L, sum#110, count#111L, sum#112, count#113L]
+Keys [1]: [length_category#10]
+Functions [3]: [count(1), avg(stars#3), avg(useful#4)]
+Aggregate Attributes [3]: [count(1)#34L, avg(stars#3)#35, avg(useful#4)#36]
+Results [4]: [length_category#10, count(1)#34L AS review_count#31L, avg(stars#3)#35 AS avg_stars#32, avg(useful#4)#36 AS avg_useful#33]
+
+(10) Exchange
+Input [4]: [length_category#10, review_count#31L, avg_stars#32, avg_useful#33]
+Arguments: rangepartitioning(avg_useful#33 DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=42]
+
+(11) Sort
+Input [4]: [length_category#10, review_count#31L, avg_stars#32, avg_useful#33]
+Arguments: [avg_useful#33 DESC NULLS LAST], true, 0
+
+(12) AdaptiveSparkPlan
+Output [4]: [length_category#10, review_count#31L, avg_stars#32, avg_useful#33]
+Arguments: isFinalPlan=false
+
+
+== Physical Plan ==
+AdaptiveSparkPlan (16)
++- Sort (15)
+   +- Exchange (14)
+      +- Project (13)
+         +- Window (12)
+            +- Sort (11)
+               +- Exchange (10)
+                  +- HashAggregate (9)
+                     +- Exchange (8)
+                        +- HashAggregate (7)
+                           +- Scan In-memory table filtered_reviews (1)
+                                 +- InMemoryRelation (2)
+                                       +- * Project (6)
+                                          +- * Filter (5)
+                                             +- * ColumnarToRow (4)
+                                                +- Scan parquet  (3)
+
+
+(1) Scan In-memory table filtered_reviews
+Output [2]: [year#9, length_category#10]
+Arguments: [year#9, length_category#10]
+
+(2) InMemoryRelation
+Arguments: [year#9, stars#3, useful#4, length_category#10], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) Scan parquet 
+Output [4]: [stars#3, useful#4, text#7, year#9]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_review.parquet]
+PartitionFilters: [isnotnull(year#9), (year#9 >= 2015), (year#9 <= 2021)]
+PushedFilters: [IsNotNull(useful), GreaterThanOrEqual(useful,1)]
+ReadSchema: struct<stars:double,useful:int,text:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(5) Filter [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+Condition : ((isnotnull(useful#4) AND (useful#4 >= 1)) AND CASE WHEN (length(text#7) < 250) THEN true WHEN (length(text#7) < 750) THEN true WHEN (length(text#7) < 2000) THEN true WHEN (length(text#7) >= 2000) THEN true ELSE false END)
+
+(6) Project [codegen id : 1]
+Output [4]: [year#9, stars#3, useful#4, CASE WHEN (length(text#7) < 250) THEN Σύντομη WHEN (length(text#7) < 750) THEN Μεσαία WHEN (length(text#7) < 2000) THEN Εκτενής WHEN (length(text#7) >= 2000) THEN Πολύ εκτενής END AS length_category#10]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(7) HashAggregate
+Input [2]: [year#9, length_category#10]
+Keys [2]: [year#9, length_category#10]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#174L]
+Results [3]: [year#9, length_category#10, count#175L]
+
+(8) Exchange
+Input [3]: [year#9, length_category#10, count#175L]
+Arguments: hashpartitioning(year#9, length_category#10, 200), ENSURE_REQUIREMENTS, [plan_id=67]
+
+(9) HashAggregate
+Input [3]: [year#9, length_category#10, count#175L]
+Keys [2]: [year#9, length_category#10]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#40L]
+Results [4]: [year#9, length_category#10, count(1)#40L AS cat_count#37L, count(1)#40L AS _w0#43L]
+
+(10) Exchange
+Input [4]: [year#9, length_category#10, cat_count#37L, _w0#43L]
+Arguments: hashpartitioning(year#9, 200), ENSURE_REQUIREMENTS, [plan_id=70]
+
+(11) Sort
+Input [4]: [year#9, length_category#10, cat_count#37L, _w0#43L]
+Arguments: [year#9 ASC NULLS FIRST], false, 0
+
+(12) Window
+Input [4]: [year#9, length_category#10, cat_count#37L, _w0#43L]
+Arguments: [sum(_w0#43L) windowspecdefinition(year#9, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS year_total#38L], [year#9]
+
+(13) Project
+Output [5]: [year#9, length_category#10, cat_count#37L, year_total#38L, ((cast(cat_count#37L as double) / cast(year_total#38L as double)) * 100.0) AS percentage#39]
+Input [5]: [year#9, length_category#10, cat_count#37L, _w0#43L, year_total#38L]
+
+(14) Exchange
+Input [5]: [year#9, length_category#10, cat_count#37L, year_total#38L, percentage#39]
+Arguments: rangepartitioning(year#9 ASC NULLS FIRST, CASE WHEN (length_category#10 = Σύντομη) THEN 1 WHEN (length_category#10 = Μεσαία) THEN 2 WHEN (length_category#10 = Εκτενής) THEN 3 ELSE 4 END ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=75]
+
+(15) Sort
+Input [5]: [year#9, length_category#10, cat_count#37L, year_total#38L, percentage#39]
+Arguments: [year#9 ASC NULLS FIRST, CASE WHEN (length_category#10 = Σύντομη) THEN 1 WHEN (length_category#10 = Μεσαία) THEN 2 WHEN (length_category#10 = Εκτενής) THEN 3 ELSE 4 END ASC NULLS FIRST], true, 0
+
+(16) AdaptiveSparkPlan
+Output [5]: [year#9, length_category#10, cat_count#37L, year_total#38L, percentage#39]
+Arguments: isFinalPlan=false
+
+
+RESULT cache time_a=8.39 time_b=1.33 total=9.71
+
+Query 1(a):
+Row(length_category='Πολύ εκτενής', review_count=83489, avg_stars=2.8480039286612606, avg_useful=5.093904586232917)
+Row(length_category='Εκτενής', review_count=611265, avg_stars=3.354425658266055, avg_useful=3.3743008351533295)
+Row(length_category='Μεσαία', review_count=1069445, avg_stars=3.643748860390202, avg_useful=2.1634913436408603)
+Row(length_category='Σύντομη', review_count=412217, avg_stars=3.863076971595058, avg_useful=1.6437677242811433)
+
+Query 1(b):
+Row(year=2015, length_category='Σύντομη', cat_count=62461, year_total=332274, percentage=18.798040171665555)
+Row(year=2015, length_category='Μεσαία', cat_count=158736, year_total=332274, percentage=47.772621390779896)
+Row(year=2015, length_category='Εκτενής', cat_count=96338, year_total=332274, percentage=28.99354147480694)
+Row(year=2015, length_category='Πολύ εκτενής', cat_count=14739, year_total=332274, percentage=4.435796962747611)
+Row(year=2016, length_category='Σύντομη', cat_count=62808, year_total=339902, percentage=18.478267265270578)
+Row(year=2016, length_category='Μεσαία', cat_count=164958, year_total=339902, percentage=48.53104718418839)
+Row(year=2016, length_category='Εκτενής', cat_count=97621, year_total=339902, percentage=28.720337038322814)
+Row(year=2016, length_category='Πολύ εκτενής', cat_count=14515, year_total=339902, percentage=4.270348512218228)
+Row(year=2017, length_category='Σύντομη', cat_count=62611, year_total=337482, percentage=18.55239686857373)
+Row(year=2017, length_category='Μεσαία', cat_count=163927, year_total=337482, percentage=48.57355355248576)
+Row(year=2017, length_category='Εκτενής', cat_count=97304, year_total=337482, percentage=28.83235254028363)
+Row(year=2017, length_category='Πολύ εκτενής', cat_count=13640, year_total=337482, percentage=4.041697038656877)
+Row(year=2018, length_category='Σύντομη', cat_count=67113, year_total=364323, percentage=18.421290997274397)
+Row(year=2018, length_category='Μεσαία', cat_count=179314, year_total=364323, percentage=49.21841333102769)
+Row(year=2018, length_category='Εκτενής', cat_count=104085, year_total=364323, percentage=28.569428776113504)
+Row(year=2018, length_category='Πολύ εκτενής', cat_count=13811, year_total=364323, percentage=3.7908668955844127)
+Row(year=2019, length_category='Σύντομη', cat_count=66427, year_total=357279, percentage=18.592472549464144)
+Row(year=2019, length_category='Μεσαία', cat_count=177833, year_total=357279, percentage=49.77426604978182)
+Row(year=2019, length_category='Εκτενής', cat_count=100363, year_total=357279, percentage=28.090931736821922)
+Row(year=2019, length_category='Πολύ εκτενής', cat_count=12656, year_total=357279, percentage=3.542329663932109)
+Row(year=2020, length_category='Σύντομη', cat_count=44589, year_total=224598, percentage=19.852803675900944)
+Row(year=2020, length_category='Μεσαία', cat_count=113991, year_total=224598, percentage=50.75334597814762)
+Row(year=2020, length_category='Εκτενής', cat_count=58965, year_total=224598, percentage=26.253573050516927)
+Row(year=2020, length_category='Πολύ εκτενής', cat_count=7053, year_total=224598, percentage=3.14027729543451)
+Row(year=2021, length_category='Σύντομη', cat_count=46208, year_total=220558, percentage=20.950498281631134)
+Row(year=2021, length_category='Μεσαία', cat_count=110686, year_total=220558, percentage=50.1845319598473)
+Row(year=2021, length_category='Εκτενής', cat_count=56589, year_total=220558, percentage=25.657196746434046)
+Row(year=2021, length_category='Πολύ εκτενής', cat_count=7075, year_total=220558, percentage=3.2077730120875234)
+nonedelizisi@192 task1 % ./run_q1_sql_cache.sh
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/01 12:31:48 INFO SparkContext: Running Spark version 4.2.0
+26/12/01 12:31:48 INFO SparkContext: OS info Mac OS X, 26.6.2, aarch64
+26/12/01 12:31:48 INFO SparkContext: Java version 21.0.12.1
+26/12/01 12:31:48 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 12:31:48 INFO ResourceUtils: ==============================================================
+26/12/01 12:31:48 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/01 12:31:48 INFO ResourceUtils: ==============================================================
+26/12/01 12:31:48 INFO SparkContext: Submitted application: AdvDB_Query1_SQL_Cache
+26/12/01 12:31:48 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 12:31:48 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 12:31:48 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 12:31:48 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 12:31:48 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 12:31:48 INFO Utils: Successfully started service 'sparkDriver' on port 5050.
+26/12/01 12:31:48 INFO SparkEnv: Registering MapOutputTracker
+26/12/01 12:31:48 INFO SparkEnv: Registering BlockManagerMaster
+26/12/01 12:31:48 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 12:31:48 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 12:31:48 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 12:31:48 INFO DiskBlockManager: Created local directory at /private/var/folders/3r/76myhp6j3xn3486_h2qx0w3c0000gn/T/blockmgr-d642f24c-50c0-4385-b53c-7da00db60f2b
+26/12/01 12:31:48 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 12:31:48 INFO JettyUtils: Start Jetty 192.168.2.16:4040 for SparkUI
+26/12/01 12:31:48 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/01 12:31:48 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 12:31:48 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/01 12:31:48 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 12:31:48 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 12:31:48 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 12:31:48 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 12:31:48 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 12:31:48 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 12:31:48 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://192.168.2.16:7077...
+26/12/01 12:31:49 INFO TransportClientFactory: Successfully created connection to /192.168.2.16:7077 after 9 ms (0 ms spent in bootstraps)
+26/12/01 12:31:49 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261201123149-0012
+26/12/01 12:31:49 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201123149-0012/0 on worker-20261201113344-192.168.2.16-63819 (192.168.2.16:63819) with 1 core(s)
+26/12/01 12:31:49 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201123149-0012/0 on hostPort 192.168.2.16:63819 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:31:49 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201123149-0012/1 on worker-20261201113344-192.168.2.16-63819 (192.168.2.16:63819) with 1 core(s)
+26/12/01 12:31:49 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201123149-0012/1 on hostPort 192.168.2.16:63819 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:31:49 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201123149-0012/2 on worker-20261201113350-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 12:31:49 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201123149-0012/2 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:31:49 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201123149-0012/3 on worker-20261201113350-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 12:31:49 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201123149-0012/3 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:31:49 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 5051.
+26/12/01 12:31:49 INFO NettyBlockTransferService: Server created on 192.168.2.16:5051
+26/12/01 12:31:49 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/01 12:31:49 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:31:49 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5051 with 1048.8 MiB RAM, BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:31:49 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:31:49 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:31:49 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201123149-0012/1 is now RUNNING
+26/12/01 12:31:49 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201123149-0012/0 is now RUNNING
+26/12/01 12:31:49 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201123149-0012/3 is now RUNNING
+26/12/01 12:31:49 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201123149-0012/2 is now RUNNING
+26/12/01 12:31:49 INFO RollingEventLogFilesWriter: Logging events to file:/Users/nonedelizisi/ergasia_spark/spark-events/eventlog_v2_app-20261201123149-0012/events_1_app-20261201123149-0012.zstd
+26/12/01 12:31:50 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:64917) with ID 0, ResourceProfileId 0
+26/12/01 12:31:50 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5052 with 1048.8 MiB RAM, BlockManagerId(0, 192.168.2.16, 5052, None)
+26/12/01 12:31:50 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:64920) with ID 1, ResourceProfileId 0
+26/12/01 12:31:50 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5053 with 1048.8 MiB RAM, BlockManagerId(1, 192.168.2.16, 5053, None)
+26/12/01 12:32:04 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:45760) with ID 2, ResourceProfileId 0
+26/12/01 12:32:04 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:45768) with ID 3, ResourceProfileId 0
+26/12/01 12:32:04 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5051 with 1048.8 MiB RAM, BlockManagerId(2, 192.168.2.3, 5051, None)
+26/12/01 12:32:04 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 1.0
+26/12/01 12:32:04 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5052 with 1048.8 MiB RAM, BlockManagerId(3, 192.168.2.3, 5052, None)
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- Sort (11)
+   +- Exchange (10)
+      +- HashAggregate (9)
+         +- Exchange (8)
+            +- HashAggregate (7)
+               +- Scan In-memory table filtered_reviews (1)
+                     +- InMemoryRelation (2)
+                           +- * Project (6)
+                              +- * Filter (5)
+                                 +- * ColumnarToRow (4)
+                                    +- Scan parquet  (3)
+
+
+(1) Scan In-memory table filtered_reviews
+Output [3]: [stars#3, useful#4, length_category#10]
+Arguments: [stars#3, useful#4, length_category#10]
+
+(2) InMemoryRelation
+Arguments: [year#9, stars#3, useful#4, length_category#10], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) Scan parquet 
+Output [4]: [stars#3, useful#4, text#7, year#9]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_review.parquet]
+PartitionFilters: [isnotnull(year#9), (year#9 >= 2015), (year#9 <= 2021)]
+PushedFilters: [IsNotNull(useful), GreaterThanOrEqual(useful,1)]
+ReadSchema: struct<stars:double,useful:int,text:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(5) Filter [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+Condition : ((isnotnull(useful#4) AND (useful#4 >= 1)) AND CASE WHEN (length(text#7) < 250) THEN true WHEN (length(text#7) < 750) THEN true WHEN (length(text#7) < 2000) THEN true WHEN (length(text#7) >= 2000) THEN true ELSE false END)
+
+(6) Project [codegen id : 1]
+Output [4]: [year#9, stars#3, useful#4, CASE WHEN (length(text#7) < 250) THEN Σύντομη WHEN (length(text#7) < 750) THEN Μεσαία WHEN (length(text#7) < 2000) THEN Εκτενής WHEN (length(text#7) >= 2000) THEN Πολύ εκτενής END AS length_category#10]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(7) HashAggregate
+Input [3]: [stars#3, useful#4, length_category#10]
+Keys [1]: [length_category#10]
+Functions [3]: [partial_count(1), partial_avg(stars#3), partial_avg(useful#4)]
+Aggregate Attributes [5]: [count#104L, sum#105, count#106L, sum#107, count#108L]
+Results [6]: [length_category#10, count#109L, sum#110, count#111L, sum#112, count#113L]
+
+(8) Exchange
+Input [6]: [length_category#10, count#109L, sum#110, count#111L, sum#112, count#113L]
+Arguments: hashpartitioning(length_category#10, 200), ENSURE_REQUIREMENTS, [plan_id=39]
+
+(9) HashAggregate
+Input [6]: [length_category#10, count#109L, sum#110, count#111L, sum#112, count#113L]
+Keys [1]: [length_category#10]
+Functions [3]: [count(1), avg(stars#3), avg(useful#4)]
+Aggregate Attributes [3]: [count(1)#34L, avg(stars#3)#35, avg(useful#4)#36]
+Results [4]: [length_category#10, count(1)#34L AS review_count#31L, avg(stars#3)#35 AS avg_stars#32, avg(useful#4)#36 AS avg_useful#33]
+
+(10) Exchange
+Input [4]: [length_category#10, review_count#31L, avg_stars#32, avg_useful#33]
+Arguments: rangepartitioning(avg_useful#33 DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=42]
+
+(11) Sort
+Input [4]: [length_category#10, review_count#31L, avg_stars#32, avg_useful#33]
+Arguments: [avg_useful#33 DESC NULLS LAST], true, 0
+
+(12) AdaptiveSparkPlan
+Output [4]: [length_category#10, review_count#31L, avg_stars#32, avg_useful#33]
+Arguments: isFinalPlan=false
+
+
+== Physical Plan ==
+AdaptiveSparkPlan (16)
++- Sort (15)
+   +- Exchange (14)
+      +- Project (13)
+         +- Window (12)
+            +- Sort (11)
+               +- Exchange (10)
+                  +- HashAggregate (9)
+                     +- Exchange (8)
+                        +- HashAggregate (7)
+                           +- Scan In-memory table filtered_reviews (1)
+                                 +- InMemoryRelation (2)
+                                       +- * Project (6)
+                                          +- * Filter (5)
+                                             +- * ColumnarToRow (4)
+                                                +- Scan parquet  (3)
+
+
+(1) Scan In-memory table filtered_reviews
+Output [2]: [year#9, length_category#10]
+Arguments: [year#9, length_category#10]
+
+(2) InMemoryRelation
+Arguments: [year#9, stars#3, useful#4, length_category#10], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) Scan parquet 
+Output [4]: [stars#3, useful#4, text#7, year#9]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_review.parquet]
+PartitionFilters: [isnotnull(year#9), (year#9 >= 2015), (year#9 <= 2021)]
+PushedFilters: [IsNotNull(useful), GreaterThanOrEqual(useful,1)]
+ReadSchema: struct<stars:double,useful:int,text:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(5) Filter [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+Condition : ((isnotnull(useful#4) AND (useful#4 >= 1)) AND CASE WHEN (length(text#7) < 250) THEN true WHEN (length(text#7) < 750) THEN true WHEN (length(text#7) < 2000) THEN true WHEN (length(text#7) >= 2000) THEN true ELSE false END)
+
+(6) Project [codegen id : 1]
+Output [4]: [year#9, stars#3, useful#4, CASE WHEN (length(text#7) < 250) THEN Σύντομη WHEN (length(text#7) < 750) THEN Μεσαία WHEN (length(text#7) < 2000) THEN Εκτενής WHEN (length(text#7) >= 2000) THEN Πολύ εκτενής END AS length_category#10]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(7) HashAggregate
+Input [2]: [year#9, length_category#10]
+Keys [2]: [year#9, length_category#10]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#174L]
+Results [3]: [year#9, length_category#10, count#175L]
+
+(8) Exchange
+Input [3]: [year#9, length_category#10, count#175L]
+Arguments: hashpartitioning(year#9, length_category#10, 200), ENSURE_REQUIREMENTS, [plan_id=67]
+
+(9) HashAggregate
+Input [3]: [year#9, length_category#10, count#175L]
+Keys [2]: [year#9, length_category#10]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#40L]
+Results [4]: [year#9, length_category#10, count(1)#40L AS cat_count#37L, count(1)#40L AS _w0#43L]
+
+(10) Exchange
+Input [4]: [year#9, length_category#10, cat_count#37L, _w0#43L]
+Arguments: hashpartitioning(year#9, 200), ENSURE_REQUIREMENTS, [plan_id=70]
+
+(11) Sort
+Input [4]: [year#9, length_category#10, cat_count#37L, _w0#43L]
+Arguments: [year#9 ASC NULLS FIRST], false, 0
+
+(12) Window
+Input [4]: [year#9, length_category#10, cat_count#37L, _w0#43L]
+Arguments: [sum(_w0#43L) windowspecdefinition(year#9, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS year_total#38L], [year#9]
+
+(13) Project
+Output [5]: [year#9, length_category#10, cat_count#37L, year_total#38L, ((cast(cat_count#37L as double) / cast(year_total#38L as double)) * 100.0) AS percentage#39]
+Input [5]: [year#9, length_category#10, cat_count#37L, _w0#43L, year_total#38L]
+
+(14) Exchange
+Input [5]: [year#9, length_category#10, cat_count#37L, year_total#38L, percentage#39]
+Arguments: rangepartitioning(year#9 ASC NULLS FIRST, CASE WHEN (length_category#10 = Σύντομη) THEN 1 WHEN (length_category#10 = Μεσαία) THEN 2 WHEN (length_category#10 = Εκτενής) THEN 3 ELSE 4 END ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=75]
+
+(15) Sort
+Input [5]: [year#9, length_category#10, cat_count#37L, year_total#38L, percentage#39]
+Arguments: [year#9 ASC NULLS FIRST, CASE WHEN (length_category#10 = Σύντομη) THEN 1 WHEN (length_category#10 = Μεσαία) THEN 2 WHEN (length_category#10 = Εκτενής) THEN 3 ELSE 4 END ASC NULLS FIRST], true, 0
+
+(16) AdaptiveSparkPlan
+Output [5]: [year#9, length_category#10, cat_count#37L, year_total#38L, percentage#39]
+Arguments: isFinalPlan=false
+
+
+RESULT cache time_a=9.91 time_b=1.69 total=11.60
+
+Query 1(a):
+Row(length_category='Πολύ εκτενής', review_count=83489, avg_stars=2.8480039286612606, avg_useful=5.093904586232917)
+Row(length_category='Εκτενής', review_count=611265, avg_stars=3.354425658266055, avg_useful=3.3743008351533295)
+Row(length_category='Μεσαία', review_count=1069445, avg_stars=3.643748860390202, avg_useful=2.1634913436408603)
+Row(length_category='Σύντομη', review_count=412217, avg_stars=3.863076971595058, avg_useful=1.6437677242811433)
+
+Query 1(b):
+Row(year=2015, length_category='Σύντομη', cat_count=62461, year_total=332274, percentage=18.798040171665555)
+Row(year=2015, length_category='Μεσαία', cat_count=158736, year_total=332274, percentage=47.772621390779896)
+Row(year=2015, length_category='Εκτενής', cat_count=96338, year_total=332274, percentage=28.99354147480694)
+Row(year=2015, length_category='Πολύ εκτενής', cat_count=14739, year_total=332274, percentage=4.435796962747611)
+Row(year=2016, length_category='Σύντομη', cat_count=62808, year_total=339902, percentage=18.478267265270578)
+Row(year=2016, length_category='Μεσαία', cat_count=164958, year_total=339902, percentage=48.53104718418839)
+Row(year=2016, length_category='Εκτενής', cat_count=97621, year_total=339902, percentage=28.720337038322814)
+Row(year=2016, length_category='Πολύ εκτενής', cat_count=14515, year_total=339902, percentage=4.270348512218228)
+Row(year=2017, length_category='Σύντομη', cat_count=62611, year_total=337482, percentage=18.55239686857373)
+Row(year=2017, length_category='Μεσαία', cat_count=163927, year_total=337482, percentage=48.57355355248576)
+Row(year=2017, length_category='Εκτενής', cat_count=97304, year_total=337482, percentage=28.83235254028363)
+Row(year=2017, length_category='Πολύ εκτενής', cat_count=13640, year_total=337482, percentage=4.041697038656877)
+Row(year=2018, length_category='Σύντομη', cat_count=67113, year_total=364323, percentage=18.421290997274397)
+Row(year=2018, length_category='Μεσαία', cat_count=179314, year_total=364323, percentage=49.21841333102769)
+Row(year=2018, length_category='Εκτενής', cat_count=104085, year_total=364323, percentage=28.569428776113504)
+Row(year=2018, length_category='Πολύ εκτενής', cat_count=13811, year_total=364323, percentage=3.7908668955844127)
+Row(year=2019, length_category='Σύντομη', cat_count=66427, year_total=357279, percentage=18.592472549464144)
+Row(year=2019, length_category='Μεσαία', cat_count=177833, year_total=357279, percentage=49.77426604978182)
+Row(year=2019, length_category='Εκτενής', cat_count=100363, year_total=357279, percentage=28.090931736821922)
+Row(year=2019, length_category='Πολύ εκτενής', cat_count=12656, year_total=357279, percentage=3.542329663932109)
+Row(year=2020, length_category='Σύντομη', cat_count=44589, year_total=224598, percentage=19.852803675900944)
+Row(year=2020, length_category='Μεσαία', cat_count=113991, year_total=224598, percentage=50.75334597814762)
+Row(year=2020, length_category='Εκτενής', cat_count=58965, year_total=224598, percentage=26.253573050516927)
+Row(year=2020, length_category='Πολύ εκτενής', cat_count=7053, year_total=224598, percentage=3.14027729543451)
+Row(year=2021, length_category='Σύντομη', cat_count=46208, year_total=220558, percentage=20.950498281631134)
+Row(year=2021, length_category='Μεσαία', cat_count=110686, year_total=220558, percentage=50.1845319598473)
+Row(year=2021, length_category='Εκτενής', cat_count=56589, year_total=220558, percentage=25.657196746434046)
+Row(year=2021, length_category='Πολύ εκτενής', cat_count=7075, year_total=220558, percentage=3.2077730120875234)
+nonedelizisi@192 task1 % ./run_q1_sql_cache.sh
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/01 12:33:19 INFO SparkContext: Running Spark version 4.2.0
+26/12/01 12:33:19 INFO SparkContext: OS info Mac OS X, 26.6.2, aarch64
+26/12/01 12:33:19 INFO SparkContext: Java version 21.0.12.1
+26/12/01 12:33:19 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 12:33:19 INFO ResourceUtils: ==============================================================
+26/12/01 12:33:19 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/01 12:33:19 INFO ResourceUtils: ==============================================================
+26/12/01 12:33:19 INFO SparkContext: Submitted application: AdvDB_Query1_SQL_Cache
+26/12/01 12:33:19 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 12:33:19 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 12:33:19 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 12:33:19 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 12:33:19 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 12:33:19 INFO Utils: Successfully started service 'sparkDriver' on port 5050.
+26/12/01 12:33:20 INFO SparkEnv: Registering MapOutputTracker
+26/12/01 12:33:20 INFO SparkEnv: Registering BlockManagerMaster
+26/12/01 12:33:20 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/01 12:33:20 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/01 12:33:20 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/01 12:33:20 INFO DiskBlockManager: Created local directory at /private/var/folders/3r/76myhp6j3xn3486_h2qx0w3c0000gn/T/blockmgr-ccf16e20-5094-417e-ae80-87bf45b28418
+26/12/01 12:33:20 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/01 12:33:20 INFO JettyUtils: Start Jetty 192.168.2.16:4040 for SparkUI
+26/12/01 12:33:20 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/01 12:33:20 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/01 12:33:20 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/01 12:33:20 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/01 12:33:20 INFO SecurityManager: Changing view acls to: nonedelizisi
+26/12/01 12:33:20 INFO SecurityManager: Changing modify acls to: nonedelizisi
+26/12/01 12:33:20 INFO SecurityManager: Changing view acls groups to: nonedelizisi
+26/12/01 12:33:20 INFO SecurityManager: Changing modify acls groups to: nonedelizisi
+26/12/01 12:33:20 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: nonedelizisi groups with view permissions: EMPTY; users with modify permissions: nonedelizisi; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/01 12:33:20 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://192.168.2.16:7077...
+26/12/01 12:33:20 INFO TransportClientFactory: Successfully created connection to /192.168.2.16:7077 after 10 ms (0 ms spent in bootstraps)
+26/12/01 12:33:20 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261201123320-0013
+26/12/01 12:33:20 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201123320-0013/0 on worker-20261201113344-192.168.2.16-63819 (192.168.2.16:63819) with 1 core(s)
+26/12/01 12:33:20 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 5051.
+26/12/01 12:33:20 INFO NettyBlockTransferService: Server created on 192.168.2.16:5051
+26/12/01 12:33:20 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201123320-0013/0 on hostPort 192.168.2.16:63819 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:33:20 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201123320-0013/1 on worker-20261201113344-192.168.2.16-63819 (192.168.2.16:63819) with 1 core(s)
+26/12/01 12:33:20 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201123320-0013/1 on hostPort 192.168.2.16:63819 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:33:20 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201123320-0013/2 on worker-20261201113350-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 12:33:20 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201123320-0013/2 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:33:20 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261201123320-0013/3 on worker-20261201113350-192.168.2.3-7078 (192.168.2.3:7078) with 1 core(s)
+26/12/01 12:33:20 INFO StandaloneSchedulerBackend: Granted executor ID app-20261201123320-0013/3 on hostPort 192.168.2.3:7078 with 1 core(s), 2.0 GiB RAM
+26/12/01 12:33:20 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/01 12:33:20 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:33:20 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5051 with 1048.8 MiB RAM, BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:33:20 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:33:20 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 192.168.2.16, 5051, None)
+26/12/01 12:33:20 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201123320-0013/1 is now RUNNING
+26/12/01 12:33:20 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201123320-0013/0 is now RUNNING
+26/12/01 12:33:20 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201123320-0013/2 is now RUNNING
+26/12/01 12:33:20 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261201123320-0013/3 is now RUNNING
+26/12/01 12:33:20 INFO RollingEventLogFilesWriter: Logging events to file:/Users/nonedelizisi/ergasia_spark/spark-events/eventlog_v2_app-20261201123320-0013/events_1_app-20261201123320-0013.zstd
+26/12/01 12:33:21 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:64981) with ID 1, ResourceProfileId 0
+26/12/01 12:33:21 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5052 with 1048.8 MiB RAM, BlockManagerId(1, 192.168.2.16, 5052, None)
+26/12/01 12:33:21 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.16:64984) with ID 0, ResourceProfileId 0
+26/12/01 12:33:22 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.16:5053 with 1048.8 MiB RAM, BlockManagerId(0, 192.168.2.16, 5053, None)
+26/12/01 12:33:34 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:47036) with ID 2, ResourceProfileId 0
+26/12/01 12:33:34 INFO StandaloneSchedulerBackend$StandaloneDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (192.168.2.3:47020) with ID 3, ResourceProfileId 0
+26/12/01 12:33:34 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 1.0
+26/12/01 12:33:34 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5051 with 1048.8 MiB RAM, BlockManagerId(2, 192.168.2.3, 5051, None)
+26/12/01 12:33:34 INFO BlockManagerMasterEndpoint: Registering block manager 192.168.2.3:5052 with 1048.8 MiB RAM, BlockManagerId(3, 192.168.2.3, 5052, None)
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- Sort (11)
+   +- Exchange (10)
+      +- HashAggregate (9)
+         +- Exchange (8)
+            +- HashAggregate (7)
+               +- Scan In-memory table filtered_reviews (1)
+                     +- InMemoryRelation (2)
+                           +- * Project (6)
+                              +- * Filter (5)
+                                 +- * ColumnarToRow (4)
+                                    +- Scan parquet  (3)
+
+
+(1) Scan In-memory table filtered_reviews
+Output [3]: [stars#3, useful#4, length_category#10]
+Arguments: [stars#3, useful#4, length_category#10]
+
+(2) InMemoryRelation
+Arguments: [year#9, stars#3, useful#4, length_category#10], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) Scan parquet 
+Output [4]: [stars#3, useful#4, text#7, year#9]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_review.parquet]
+PartitionFilters: [isnotnull(year#9), (year#9 >= 2015), (year#9 <= 2021)]
+PushedFilters: [IsNotNull(useful), GreaterThanOrEqual(useful,1)]
+ReadSchema: struct<stars:double,useful:int,text:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(5) Filter [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+Condition : ((isnotnull(useful#4) AND (useful#4 >= 1)) AND CASE WHEN (length(text#7) < 250) THEN true WHEN (length(text#7) < 750) THEN true WHEN (length(text#7) < 2000) THEN true WHEN (length(text#7) >= 2000) THEN true ELSE false END)
+
+(6) Project [codegen id : 1]
+Output [4]: [year#9, stars#3, useful#4, CASE WHEN (length(text#7) < 250) THEN Σύντομη WHEN (length(text#7) < 750) THEN Μεσαία WHEN (length(text#7) < 2000) THEN Εκτενής WHEN (length(text#7) >= 2000) THEN Πολύ εκτενής END AS length_category#10]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(7) HashAggregate
+Input [3]: [stars#3, useful#4, length_category#10]
+Keys [1]: [length_category#10]
+Functions [3]: [partial_count(1), partial_avg(stars#3), partial_avg(useful#4)]
+Aggregate Attributes [5]: [count#104L, sum#105, count#106L, sum#107, count#108L]
+Results [6]: [length_category#10, count#109L, sum#110, count#111L, sum#112, count#113L]
+
+(8) Exchange
+Input [6]: [length_category#10, count#109L, sum#110, count#111L, sum#112, count#113L]
+Arguments: hashpartitioning(length_category#10, 200), ENSURE_REQUIREMENTS, [plan_id=39]
+
+(9) HashAggregate
+Input [6]: [length_category#10, count#109L, sum#110, count#111L, sum#112, count#113L]
+Keys [1]: [length_category#10]
+Functions [3]: [count(1), avg(stars#3), avg(useful#4)]
+Aggregate Attributes [3]: [count(1)#34L, avg(stars#3)#35, avg(useful#4)#36]
+Results [4]: [length_category#10, count(1)#34L AS review_count#31L, avg(stars#3)#35 AS avg_stars#32, avg(useful#4)#36 AS avg_useful#33]
+
+(10) Exchange
+Input [4]: [length_category#10, review_count#31L, avg_stars#32, avg_useful#33]
+Arguments: rangepartitioning(avg_useful#33 DESC NULLS LAST, 200), ENSURE_REQUIREMENTS, [plan_id=42]
+
+(11) Sort
+Input [4]: [length_category#10, review_count#31L, avg_stars#32, avg_useful#33]
+Arguments: [avg_useful#33 DESC NULLS LAST], true, 0
+
+(12) AdaptiveSparkPlan
+Output [4]: [length_category#10, review_count#31L, avg_stars#32, avg_useful#33]
+Arguments: isFinalPlan=false
+
+
+== Physical Plan ==
+AdaptiveSparkPlan (16)
++- Sort (15)
+   +- Exchange (14)
+      +- Project (13)
+         +- Window (12)
+            +- Sort (11)
+               +- Exchange (10)
+                  +- HashAggregate (9)
+                     +- Exchange (8)
+                        +- HashAggregate (7)
+                           +- Scan In-memory table filtered_reviews (1)
+                                 +- InMemoryRelation (2)
+                                       +- * Project (6)
+                                          +- * Filter (5)
+                                             +- * ColumnarToRow (4)
+                                                +- Scan parquet  (3)
+
+
+(1) Scan In-memory table filtered_reviews
+Output [2]: [year#9, length_category#10]
+Arguments: [year#9, length_category#10]
+
+(2) InMemoryRelation
+Arguments: [year#9, stars#3, useful#4, length_category#10], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) Scan parquet 
+Output [4]: [stars#3, useful#4, text#7, year#9]
+Batched: true
+Location: InMemoryFileIndex [file:/tmp/ergasia_spark/parquet/yelp_review.parquet]
+PartitionFilters: [isnotnull(year#9), (year#9 >= 2015), (year#9 <= 2021)]
+PushedFilters: [IsNotNull(useful), GreaterThanOrEqual(useful,1)]
+ReadSchema: struct<stars:double,useful:int,text:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(5) Filter [codegen id : 1]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+Condition : ((isnotnull(useful#4) AND (useful#4 >= 1)) AND CASE WHEN (length(text#7) < 250) THEN true WHEN (length(text#7) < 750) THEN true WHEN (length(text#7) < 2000) THEN true WHEN (length(text#7) >= 2000) THEN true ELSE false END)
+
+(6) Project [codegen id : 1]
+Output [4]: [year#9, stars#3, useful#4, CASE WHEN (length(text#7) < 250) THEN Σύντομη WHEN (length(text#7) < 750) THEN Μεσαία WHEN (length(text#7) < 2000) THEN Εκτενής WHEN (length(text#7) >= 2000) THEN Πολύ εκτενής END AS length_category#10]
+Input [4]: [stars#3, useful#4, text#7, year#9]
+
+(7) HashAggregate
+Input [2]: [year#9, length_category#10]
+Keys [2]: [year#9, length_category#10]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#174L]
+Results [3]: [year#9, length_category#10, count#175L]
+
+(8) Exchange
+Input [3]: [year#9, length_category#10, count#175L]
+Arguments: hashpartitioning(year#9, length_category#10, 200), ENSURE_REQUIREMENTS, [plan_id=67]
+
+(9) HashAggregate
+Input [3]: [year#9, length_category#10, count#175L]
+Keys [2]: [year#9, length_category#10]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#40L]
+Results [4]: [year#9, length_category#10, count(1)#40L AS cat_count#37L, count(1)#40L AS _w0#43L]
+
+(10) Exchange
+Input [4]: [year#9, length_category#10, cat_count#37L, _w0#43L]
+Arguments: hashpartitioning(year#9, 200), ENSURE_REQUIREMENTS, [plan_id=70]
+
+(11) Sort
+Input [4]: [year#9, length_category#10, cat_count#37L, _w0#43L]
+Arguments: [year#9 ASC NULLS FIRST], false, 0
+
+(12) Window
+Input [4]: [year#9, length_category#10, cat_count#37L, _w0#43L]
+Arguments: [sum(_w0#43L) windowspecdefinition(year#9, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS year_total#38L], [year#9]
+
+(13) Project
+Output [5]: [year#9, length_category#10, cat_count#37L, year_total#38L, ((cast(cat_count#37L as double) / cast(year_total#38L as double)) * 100.0) AS percentage#39]
+Input [5]: [year#9, length_category#10, cat_count#37L, _w0#43L, year_total#38L]
+
+(14) Exchange
+Input [5]: [year#9, length_category#10, cat_count#37L, year_total#38L, percentage#39]
+Arguments: rangepartitioning(year#9 ASC NULLS FIRST, CASE WHEN (length_category#10 = Σύντομη) THEN 1 WHEN (length_category#10 = Μεσαία) THEN 2 WHEN (length_category#10 = Εκτενής) THEN 3 ELSE 4 END ASC NULLS FIRST, 200), ENSURE_REQUIREMENTS, [plan_id=75]
+
+(15) Sort
+Input [5]: [year#9, length_category#10, cat_count#37L, year_total#38L, percentage#39]
+Arguments: [year#9 ASC NULLS FIRST, CASE WHEN (length_category#10 = Σύντομη) THEN 1 WHEN (length_category#10 = Μεσαία) THEN 2 WHEN (length_category#10 = Εκτενής) THEN 3 ELSE 4 END ASC NULLS FIRST], true, 0
+
+(16) AdaptiveSparkPlan
+Output [5]: [year#9, length_category#10, cat_count#37L, year_total#38L, percentage#39]
+Arguments: isFinalPlan=false
+
+
+RESULT cache time_a=8.92 time_b=2.02 total=10.94
+
+Query 1(a):
+Row(length_category='Πολύ εκτενής', review_count=83489, avg_stars=2.8480039286612606, avg_useful=5.093904586232917)
+Row(length_category='Εκτενής', review_count=611265, avg_stars=3.354425658266055, avg_useful=3.3743008351533295)
+Row(length_category='Μεσαία', review_count=1069445, avg_stars=3.643748860390202, avg_useful=2.1634913436408603)
+Row(length_category='Σύντομη', review_count=412217, avg_stars=3.863076971595058, avg_useful=1.6437677242811433)
+
+Query 1(b):
+Row(year=2015, length_category='Σύντομη', cat_count=62461, year_total=332274, percentage=18.798040171665555)
+Row(year=2015, length_category='Μεσαία', cat_count=158736, year_total=332274, percentage=47.772621390779896)
+Row(year=2015, length_category='Εκτενής', cat_count=96338, year_total=332274, percentage=28.99354147480694)
+Row(year=2015, length_category='Πολύ εκτενής', cat_count=14739, year_total=332274, percentage=4.435796962747611)
+Row(year=2016, length_category='Σύντομη', cat_count=62808, year_total=339902, percentage=18.478267265270578)
+Row(year=2016, length_category='Μεσαία', cat_count=164958, year_total=339902, percentage=48.53104718418839)
+Row(year=2016, length_category='Εκτενής', cat_count=97621, year_total=339902, percentage=28.720337038322814)
+Row(year=2016, length_category='Πολύ εκτενής', cat_count=14515, year_total=339902, percentage=4.270348512218228)
+Row(year=2017, length_category='Σύντομη', cat_count=62611, year_total=337482, percentage=18.55239686857373)
+Row(year=2017, length_category='Μεσαία', cat_count=163927, year_total=337482, percentage=48.57355355248576)
+Row(year=2017, length_category='Εκτενής', cat_count=97304, year_total=337482, percentage=28.83235254028363)
+Row(year=2017, length_category='Πολύ εκτενής', cat_count=13640, year_total=337482, percentage=4.041697038656877)
+Row(year=2018, length_category='Σύντομη', cat_count=67113, year_total=364323, percentage=18.421290997274397)
+Row(year=2018, length_category='Μεσαία', cat_count=179314, year_total=364323, percentage=49.21841333102769)
+Row(year=2018, length_category='Εκτενής', cat_count=104085, year_total=364323, percentage=28.569428776113504)
+Row(year=2018, length_category='Πολύ εκτενής', cat_count=13811, year_total=364323, percentage=3.7908668955844127)
+Row(year=2019, length_category='Σύντομη', cat_count=66427, year_total=357279, percentage=18.592472549464144)
+Row(year=2019, length_category='Μεσαία', cat_count=177833, year_total=357279, percentage=49.77426604978182)
+Row(year=2019, length_category='Εκτενής', cat_count=100363, year_total=357279, percentage=28.090931736821922)
+Row(year=2019, length_category='Πολύ εκτενής', cat_count=12656, year_total=357279, percentage=3.542329663932109)
+Row(year=2020, length_category='Σύντομη', cat_count=44589, year_total=224598, percentage=19.852803675900944)
+Row(year=2020, length_category='Μεσαία', cat_count=113991, year_total=224598, percentage=50.75334597814762)
+Row(year=2020, length_category='Εκτενής', cat_count=58965, year_total=224598, percentage=26.253573050516927)
+Row(year=2020, length_category='Πολύ εκτενής', cat_count=7053, year_total=224598, percentage=3.14027729543451)
+Row(year=2021, length_category='Σύντομη', cat_count=46208, year_total=220558, percentage=20.950498281631134)
+Row(year=2021, length_category='Μεσαία', cat_count=110686, year_total=220558, percentage=50.1845319598473)
+Row(year=2021, length_category='Εκτενής', cat_count=56589, year_total=220558, percentage=25.657196746434046)
+Row(year=2021, length_category='Πολύ εκτενής', cat_count=7075, year_total=220558, percentage=3.2077730120875234)
+nonedelizisi@192 task1 % 
