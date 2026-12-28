@@ -1,0 +1,22 @@
+Query 3 - στρατηγικές join για το anti-join του (ε), με hint και explain
+Ημερομηνία: 27/12/2026
+Περιβάλλον: WSL2, pyspark σε local mode (όχι στο cluster)
+Παράγεται μόνο το φυσικό πλάνο. Το ερώτημα δεν εκτελείται, άρα δεν υπάρχουν χρόνοι.
+Το hint μπαίνει στις κριτικές (δεξιός πίνακας του left anti join).
+
+=== Εντολές ===
+$SPARK_HOME/bin/pyspark --master "local[4]" --driver-memory 4g
+
+P = "file:///tmp/ergasia_spark/parquet/"
+u = spark.read.parquet(P + "yelp_user.parquet").select("user_id", "yelping_since")
+r = spark.read.parquet(P + "yelp_review.parquet").select("user_id")
+for h in ["none", "broadcast", "merge", "shuffle_hash", "shuffle_replicate_nl"]:
+    d = u.join(r if h == "none" else r.hint(h), "user_id", "left_anti")
+    print(h, "->", [l.strip() for l in d._jdf.queryExecution().executedPlan().toString().split("\n") if "LeftAnti" in l])
+
+=== Έξοδος ===
+none -> ['+- SortMergeJoin [user_id#37], [user_id#61], LeftAnti']
+broadcast -> ['+- BroadcastHashJoin [user_id#37], [user_id#61], LeftAnti, BuildRight, false, false']
+merge -> ['+- SortMergeJoin [user_id#37], [user_id#61], LeftAnti']
+shuffle_hash -> ['+- ShuffledHashJoin [user_id#37], [user_id#61], LeftAnti, BuildRight']
+shuffle_replicate_nl -> ['+- SortMergeJoin [user_id#37], [user_id#61], LeftAnti']
